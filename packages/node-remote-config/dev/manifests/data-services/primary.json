@@ -6737,6 +6737,34 @@
       "denomination": "other",
       "rateFeed": false
     },
+    "MEMORA_LAMPORTS": {
+      "source": [
+        "memora-solana-mainnet"
+      ],
+      "comment": "the vault balance may jump by any amount, only the hard limits bound it",
+      "deviationCheck": {
+        "deviationWithRecentValues": {
+          "maxPercent": 100000000,
+          "maxDelayMilliseconds": 120000
+        }
+      },
+      "denomination": "other",
+      "rateFeed": false
+    },
+    "MEMORA_SLOT": {
+      "source": [
+        "memora-solana-mainnet"
+      ],
+      "denomination": "other",
+      "rateFeed": false
+    },
+    "MEMORA_BLOCK_TS": {
+      "source": [
+        "memora-solana-mainnet"
+      ],
+      "denomination": "other",
+      "rateFeed": false
+    },
     "SOLX_DEVNET_CANTON": {
       "source": [
         "memora-canton-devnet"
@@ -6844,10 +6872,15 @@
       "ggAVAX",
       "sAVAX"
     ],
-    "__MEMORA__": [
+    "__MEMORA_DEVNET__": [
       "MEMORA_DEVNET_LAMPORTS",
       "MEMORA_DEVNET_SLOT",
       "MEMORA_DEVNET_BLOCK_TIMESTAMP"
+    ],
+    "__MEMORA__": [
+      "MEMORA_LAMPORTS",
+      "MEMORA_SLOT",
+      "MEMORA_BLOCK_TS"
     ]
   }
 }
