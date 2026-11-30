@@ -4917,6 +4917,40 @@
       ],
       "maxStaleCacheMilliseconds": 43200000
     },
+    "mzONRE_FUNDAMENTAL": {
+      "source": [
+        "accountable-mzonre"
+      ],
+      "denomination": "USD",
+      "rateFeed": true,
+      "deviationCheck": {
+        "deviationWithRecentValues": {
+          "maxPercent": 100000000,
+          "maxDelayMilliseconds": 120000
+        }
+      },
+      "types": [
+        "stale-cache-risk"
+      ],
+      "maxStaleCacheMilliseconds": 43200000
+    },
+    "mzONRE_TOTAL_SUPPLY": {
+      "source": [
+        "accountable-mzonre-total-supply"
+      ],
+      "denomination": "other",
+      "rateFeed": false,
+      "deviationCheck": {
+        "deviationWithRecentValues": {
+          "maxPercent": 100000000,
+          "maxDelayMilliseconds": 120000
+        }
+      },
+      "types": [
+        "stale-cache-risk"
+      ],
+      "maxStaleCacheMilliseconds": 43200000
+    },
     "DLF_FUNDAMENTAL": {
       "source": [
         "accountable-dlf"
