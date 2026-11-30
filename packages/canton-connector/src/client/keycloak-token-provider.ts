@@ -1,13 +1,19 @@
 import { loggerFactory, RedstoneCommon } from "@redstone-finance/utils";
 import { createHash } from "node:crypto";
 import { decodeJwtPayload } from "../utils/utils";
-import { KeycloakTokenProviderParams, makeKeycloakParams } from "./KeycloakTokenProviderParams";
+import {
+  isClientCredentialsParams,
+  KeycloakClientCredentialsParams,
+  KeycloakTokenProviderParams,
+  makeKeycloakParams,
+} from "./KeycloakTokenProviderParams";
 
 const EXPIRATION_MARGIN_MS = RedstoneCommon.secsToMs(30);
 
 const HEADERS = { "Content-Type": "application/x-www-form-urlencoded" };
 const GRANT_TYPE_REFRESH_TOKEN = "refresh_token" as const;
 const GRANT_TYPE_PASSWORD = "password" as const;
+const GRANT_TYPE_CLIENT_CREDENTIALS = "client_credentials" as const;
 
 const RETRY_CONFIG = { maxRetries: 3, waitBetweenMs: 100 };
 
@@ -21,10 +27,29 @@ type GetTokenRequest = {
       totp?: string;
     }
   | {
+      grant_type: typeof GRANT_TYPE_CLIENT_CREDENTIALS;
+      client_secret: string;
+      scope?: string;
+    }
+  | {
       grant_type: typeof GRANT_TYPE_REFRESH_TOKEN;
       refresh_token: string;
+      client_secret?: string;
     }
 );
+
+type Credentials =
+  | {
+      grantType: typeof GRANT_TYPE_PASSWORD;
+      username: string;
+      password: string;
+      getTotp?: GetTotpFn;
+    }
+  | {
+      grantType: typeof GRANT_TYPE_CLIENT_CREDENTIALS;
+      clientSecret: string;
+      scope?: string;
+    };
 
 type GetTokenResponse = {
   access_token: string;
@@ -40,6 +65,10 @@ export type KeycloakTokenProviderOptions = KeycloakTokenProviderParams & {
   walletGetTotp?: GetTotpFn;
 };
 
+export type KeycloakAuthOptions = KeycloakTokenProviderOptions | KeycloakClientCredentialsParams;
+
+export type KeycloakAuthInput = KeycloakAuthOptions | string;
+
 export class KeycloakTokenProvider {
   private static logger = loggerFactory("keycloak-token-provider");
   private static instances: { [key: string]: KeycloakTokenProvider | undefined } = {};
@@ -52,27 +81,29 @@ export class KeycloakTokenProvider {
   private timer?: NodeJS.Timeout;
   private refreshingPromise?: Promise<string>;
 
-  static getInstance(opts?: KeycloakTokenProviderOptions) {
-    const resolvedOpts: KeycloakTokenProviderOptions = opts ?? makeKeycloakParams();
-    const { url, realm, clientId, username, password, getTotp } = resolvedOpts;
+  static getInstance(opts?: KeycloakAuthOptions) {
+    const resolvedOpts: KeycloakAuthOptions = opts ?? makeKeycloakParams();
+    const { url, realm, clientId } = resolvedOpts;
 
     const tokenUrl = `${url}/auth/realms/${realm}/protocol/openid-connect/token`;
+    const credentials: Credentials = isClientCredentialsParams(resolvedOpts)
+      ? {
+          grantType: GRANT_TYPE_CLIENT_CREDENTIALS,
+          clientSecret: resolvedOpts.clientSecret,
+          scope: resolvedOpts.scope,
+        }
+      : {
+          grantType: GRANT_TYPE_PASSWORD,
+          username: resolvedOpts.username,
+          password: resolvedOpts.password,
+          getTotp: resolvedOpts.getTotp,
+        };
 
-    const key = [
-      tokenUrl,
-      clientId,
-      username,
-      createHash("sha256").update(password).digest("hex"),
-      getTotp ? "interactive-totp" : "",
-    ].join("#");
-
-    this.instances[key] ??= new KeycloakTokenProvider(
-      tokenUrl,
-      clientId,
-      username,
-      password,
-      getTotp
+    const key = [tokenUrl, clientId, ...KeycloakTokenProvider.credentialsKey(credentials)].join(
+      "#"
     );
+
+    this.instances[key] ??= new KeycloakTokenProvider(tokenUrl, clientId, credentials);
 
     return this.instances[key];
   }
@@ -80,9 +111,7 @@ export class KeycloakTokenProvider {
   private constructor(
     private readonly tokenUrl: string,
     private readonly clientId: string,
-    private readonly username: string,
-    private readonly password: string,
-    private readonly getTotp?: GetTotpFn
+    private readonly credentials: Credentials
   ) {}
 
   async getToken() {
@@ -100,6 +129,11 @@ export class KeycloakTokenProvider {
   dispose() {
     clearTimeout(this.timer);
     this.timer = undefined;
+  }
+
+  static disposeAll() {
+    Object.values(this.instances).forEach((instance) => instance?.dispose());
+    this.instances = {};
   }
 
   private async refresh() {
@@ -133,21 +167,43 @@ export class KeycloakTokenProvider {
           grant_type: GRANT_TYPE_REFRESH_TOKEN,
           client_id: this.clientId,
           refresh_token: this.refreshToken,
+          ...this.clientSecretParam(),
         });
       } catch {
         this.refreshToken = undefined;
       }
     }
 
-    const totp = await this.getTotp?.();
+    return await this.requestToken(await this.makeGrantRequest());
+  }
 
-    return await this.requestToken({
+  private async makeGrantRequest() {
+    const { credentials } = this;
+
+    if (credentials.grantType === GRANT_TYPE_CLIENT_CREDENTIALS) {
+      return {
+        grant_type: GRANT_TYPE_CLIENT_CREDENTIALS,
+        client_id: this.clientId,
+        client_secret: credentials.clientSecret,
+        ...(credentials.scope ? { scope: credentials.scope } : {}),
+      };
+    }
+
+    const totp = await credentials.getTotp?.();
+
+    return {
       grant_type: GRANT_TYPE_PASSWORD,
       client_id: this.clientId,
-      username: this.username,
-      password: this.password,
+      username: credentials.username,
+      password: credentials.password,
       ...(totp ? { totp } : {}),
-    });
+    };
+  }
+
+  private clientSecretParam() {
+    return this.credentials.grantType === GRANT_TYPE_CLIENT_CREDENTIALS
+      ? { client_secret: this.credentials.clientSecret }
+      : {};
   }
 
   private scheduleRefresh(expiresIn: number) {
@@ -211,5 +267,23 @@ export class KeycloakTokenProvider {
     } catch {
       KeycloakTokenProvider.logger.debug(`[${context}] token=...${token.slice(-12)}`);
     }
+  }
+
+  private static credentialsKey(credentials: Credentials) {
+    return credentials.grantType === GRANT_TYPE_CLIENT_CREDENTIALS
+      ? [
+          GRANT_TYPE_CLIENT_CREDENTIALS,
+          KeycloakTokenProvider.hashSecret(credentials.clientSecret),
+          credentials.scope ?? "",
+        ]
+      : [
+          credentials.username,
+          KeycloakTokenProvider.hashSecret(credentials.password),
+          credentials.getTotp ? "interactive-totp" : "",
+        ];
+  }
+
+  private static hashSecret(secret: string) {
+    return createHash("sha256").update(secret).digest("hex");
   }
 }

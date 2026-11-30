@@ -16,4 +16,5 @@ export * from "./client/CantonTransferService";
 export * from "./client/CantonValidatorClient";
 export * from "./client/keycloak-token-provider";
 export * from "./client/KeycloakTokenProviderParams";
+export * from "./client/make-keycloak-auth-params";
 export * from "./utils/utils";

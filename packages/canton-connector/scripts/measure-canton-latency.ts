@@ -45,6 +45,7 @@ import {
   KeycloakTokenProvider,
   KeycloakTokenProviderOptions,
   makeInterfaceFilterByParty,
+  makeKeycloakAuthParams,
   makeKeycloakParams,
   WRITE_PRICES_CHOICE,
 } from "../src";
@@ -133,7 +134,7 @@ function makeScriptJsonApi(interactive = false) {
   const { baseUrl, clientId } = readJsonApiSetup();
   const auth = RedstoneCommon.getFromEnv("CANTON_AUTH", z.string().optional());
   const options = auth
-    ? makeKeycloakParams(auth)
+    ? makeKeycloakAuthParams(auth)
     : interactive
       ? makeInteractiveKeycloakOptions()
       : makeKeycloakParams();

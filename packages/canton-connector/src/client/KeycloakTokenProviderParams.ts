@@ -1,7 +1,6 @@
 import { RedstoneCommon } from "@redstone-finance/utils";
 import z from "zod";
 
-export type KeycloakTokenProviderParams = z.infer<typeof KeycloakTokenProviderParamsSchema>;
 const KeycloakTokenProviderParamsSchema = z.object({
   url: z.url(),
   realm: z.string(),
@@ -13,21 +12,42 @@ const KeycloakTokenProviderParamsSchema = z.object({
   walletPassword: z.string().optional(),
 });
 
+export const KeycloakClientCredentialsParamsSchema = z.strictObject({
+  url: z.url(),
+  realm: z.string(),
+  clientId: z.string(),
+  clientSecret: z.string(),
+  scope: z.string().optional(),
+});
+
+export const Base64JsonSchema = z
+  .string()
+  .transform((s) => Buffer.from(s, "base64").toString())
+  .transform((s) => JSON.parse(s) as object);
+
+export type KeycloakTokenProviderParams = z.infer<typeof KeycloakTokenProviderParamsSchema>;
+
+export type KeycloakClientCredentialsParams = z.infer<typeof KeycloakClientCredentialsParamsSchema>;
+
+export type KeycloakAuthParams = KeycloakTokenProviderParams | KeycloakClientCredentialsParams;
+
+export function isClientCredentialsParams(
+  params: object
+): params is KeycloakClientCredentialsParams {
+  return "clientSecret" in params;
+}
+
 export function makeKeycloakParams(
   opts?: KeycloakTokenProviderParams | string
 ): KeycloakTokenProviderParams {
-  const schema = z
-    .string()
-    .transform((s) => Buffer.from(s, "base64").toString())
-    .transform((s) => JSON.parse(s) as object)
-    .pipe(KeycloakTokenProviderParamsSchema);
+  const schema = Base64JsonSchema.pipe(KeycloakTokenProviderParamsSchema);
 
   const options = typeof opts === "string" ? schema.parse(opts) : opts;
 
   return options ?? readKeycloakParams();
 }
 
-export function encodeKeycloakParams(opts = readKeycloakParams()) {
+export function encodeKeycloakParams(opts: KeycloakAuthParams = readKeycloakParams()) {
   return Buffer.from(JSON.stringify(opts)).toString("base64");
 }
 

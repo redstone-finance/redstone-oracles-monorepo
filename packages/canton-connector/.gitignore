@@ -2,4 +2,5 @@
 **/log
 ai-audits/
 caps-deploy/out/
-*[Tt]oken*
+/token.txt
+/refresh_token.txt

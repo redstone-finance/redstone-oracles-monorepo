@@ -13,8 +13,13 @@ import { CantonRpcOpNormalizer } from "./CantonRpcOpNormalizer";
 import { ScanCantonApi } from "./CantonScanApiClient";
 import { CantonTransferService } from "./CantonTransferService";
 import { CantonValidatorClient, ValidatorCantonApi } from "./CantonValidatorClient";
-import { KeycloakTokenProvider, KeycloakTokenProviderOptions } from "./keycloak-token-provider";
-import { makeKeycloakParams } from "./KeycloakTokenProviderParams";
+import {
+  KeycloakAuthInput,
+  KeycloakAuthOptions,
+  KeycloakTokenProvider,
+} from "./keycloak-token-provider";
+import { isClientCredentialsParams } from "./KeycloakTokenProviderParams";
+import { makeKeycloakAuthParams } from "./make-keycloak-auth-params";
 
 const SINGLE_EXECUTION_TIMEOUT_MS = 20_000;
 const ALL_EXECUTIONS_TIMEOUT_MS = 45_000;
@@ -27,17 +32,20 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
   private walletClientId?: string;
   private shouldBuildTransferService = false;
 
-  withDefaultAuth(opts?: KeycloakTokenProviderOptions | string) {
+  withDefaultAuth(opts?: KeycloakAuthInput) {
     return this.chainId !== networkToChainId("localnet") ? this.withKeycloakAuth(opts) : this;
   }
 
-  withKeycloakAuth(opts?: KeycloakTokenProviderOptions | string) {
-    const parsedOpts: KeycloakTokenProviderOptions =
-      typeof opts === "string" || opts === undefined ? makeKeycloakParams(opts) : opts;
+  withKeycloakAuth(opts?: KeycloakAuthInput) {
+    const parsedOpts: KeycloakAuthOptions = makeKeycloakAuthParams(opts);
 
     const tokenProvider = KeycloakTokenProvider.getInstance(parsedOpts);
     this.tokenProviders[parsedOpts.clientId] = tokenProvider.getToken.bind(tokenProvider);
     this.defaultClientId = parsedOpts.clientId;
+
+    if (isClientCredentialsParams(parsedOpts)) {
+      return this;
+    }
 
     if (parsedOpts.walletClientId) {
       const walletParsedOpts = {

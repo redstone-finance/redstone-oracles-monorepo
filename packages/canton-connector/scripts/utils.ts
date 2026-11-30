@@ -8,8 +8,10 @@ import {
   CantonNetwork,
   CantonNetworks,
   CantonValidatorClient,
+  KeycloakAuthInput,
   KeycloakTokenProvider,
   KeycloakTokenProviderOptions,
+  makeKeycloakAuthParams,
   makeKeycloakParams,
   networkToChainId,
   TokenProvider,
@@ -60,7 +62,7 @@ export function makePartyId(partyName: string) {
 }
 
 export function makeDefaultClient() {
-  const keycloakParams = makeKeycloakParams(readCantonAuth());
+  const keycloakParams = makeKeycloakAuthParams(readCantonAuth());
 
   return makeDefaultClientWithValidator(false, keycloakParams).client;
 }
@@ -71,21 +73,21 @@ export function makeDefaultScriptClient() {
 
 export function makeDefaultClientWithValidator(
   mustValidatorClientBeDefined: true,
-  keycloakOptions?: KeycloakTokenProviderOptions | string
+  keycloakOptions?: KeycloakAuthInput
 ): {
   client: CantonClient;
   validatorClient: CantonValidatorClient;
 };
 export function makeDefaultClientWithValidator(
   mustValidatorClientBeDefined?: false,
-  keycloakOptions?: KeycloakTokenProviderOptions | string
+  keycloakOptions?: KeycloakAuthInput
 ): {
   client: CantonClient;
   validatorClient?: CantonValidatorClient;
 };
 export function makeDefaultClientWithValidator(
   mustValidatorClientBeDefined = false,
-  keycloakOptions: KeycloakTokenProviderOptions | string = makeScriptKeycloakOptions()
+  keycloakOptions: KeycloakAuthInput = makeScriptKeycloakOptions()
 ) {
   const builder = new CantonClientBuilder()
     .withChainId(networkToChainId(readNetwork()))
