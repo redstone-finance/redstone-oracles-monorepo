@@ -1,7 +1,8 @@
 import {
+  DataPackage,
+  NumericDataPoint,
   RedstonePayload,
   SignedDataPackage,
-  SignedDataPackagePlainObj,
 } from "@redstone-finance/protocol";
 
 const MOCK_SIGNATURE =
@@ -9,81 +10,28 @@ const MOCK_SIGNATURE =
 
 export const MOCK_TIMESTAMP = 1654353400000;
 
-const ethSignedDataPackagesObjects: (SignedDataPackagePlainObj & {
-  dataServiceId: string;
-  signerAddress: string;
-})[] = [
-  {
-    dataPoints: [{ dataFeedId: "ETH", value: 1000 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "ETH",
-    signerAddress: "0x1",
-  },
-  {
-    dataPoints: [{ dataFeedId: "ETH", value: 1000 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "ETH",
-    signerAddress: "0x2",
-  },
-  {
-    dataPoints: [{ dataFeedId: "ETH", value: 990 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "ETH",
-    signerAddress: "0x2",
-  },
-  {
-    dataPoints: [{ dataFeedId: "ETH", value: 1002 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "ETH",
-    signerAddress: "0x2",
-  },
-];
+// Each mock package is signed by a different key, so every package has a unique signer (as in prod)
+const MOCK_PRIVATE_KEYS = [1, 2, 3, 4].map((i) => `0x${i.toString(16).repeat(64)}`);
 
-const btcSignedDataPackagesObjects: (SignedDataPackagePlainObj & {
-  dataServiceId: string;
-  signerAddress: string;
-})[] = [
-  {
-    dataPoints: [{ dataFeedId: "BTC", value: 20000 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "BTC",
-    signerAddress: "0x1",
-  },
-  {
-    dataPoints: [{ dataFeedId: "BTC", value: 20000 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "BTC",
-    signerAddress: "0x2",
-  },
-  {
-    dataPoints: [{ dataFeedId: "BTC", value: 20000 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "BTC",
-    signerAddress: "0x2",
-  },
-  {
-    dataPoints: [{ dataFeedId: "BTC", value: 20000 }],
-    timestampMilliseconds: MOCK_TIMESTAMP,
-    signature: MOCK_SIGNATURE,
-    dataServiceId: "service-1",
-    dataPackageId: "BTC",
-    signerAddress: "0x2",
-  },
-];
+const makeSignedMockObjects = (dataFeedId: string, values: number[]) =>
+  values.map((value, index) => {
+    const signedDataPackage = new DataPackage(
+      [new NumericDataPoint({ dataFeedId, value })],
+      MOCK_TIMESTAMP,
+      dataFeedId
+    ).sign(MOCK_PRIVATE_KEYS[index]);
+
+    return {
+      ...signedDataPackage.toObj(),
+      dataServiceId: "service-1",
+      signerAddress: signedDataPackage.getSignerAddress(),
+    };
+  });
+
+const ethSignedDataPackagesObjects = makeSignedMockObjects("ETH", [1000, 1000, 990, 1002]);
+const btcSignedDataPackagesObjects = makeSignedMockObjects("BTC", [20000, 20000, 20000, 20000]);
+
+export const MOCK_SIGNER_ADDRESSES = ethSignedDataPackagesObjects.map((dp) => dp.signerAddress);
 
 export const mockSignedDataPackages = {
   ETH: ethSignedDataPackagesObjects,

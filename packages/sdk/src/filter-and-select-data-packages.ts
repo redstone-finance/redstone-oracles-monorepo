@@ -94,15 +94,20 @@ function validateDataPackagesResponse(
     throw new DataFeedPackageError(message, dataFeedId, DataFeedPackageErrorType.MissingDataFeed);
   }
 
-  // filter out packages with not expected signers
+  // filter out packages with not expected signers and keep only one package per recovered signer
+  const seenSigners = new Set<string>();
   dataFeedPackages = dataFeedPackages.filter((dp) => {
     if (reqParams.skipSignatureVerification) {
       return true;
     }
 
     const signer = maybeGetSigner(dp);
+    if (!signer || !reqParams.authorizedSigners.includes(signer) || seenSigners.has(signer)) {
+      return false;
+    }
+    seenSigners.add(signer);
 
-    return signer ? reqParams.authorizedSigners.includes(signer) : false;
+    return true;
   });
 
   if (dataFeedPackages.length === 0) {

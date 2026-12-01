@@ -1,9 +1,10 @@
+import { DataPackage, NumericDataPoint, SignedDataPackage } from "@redstone-finance/protocol";
 import {
   DataPackagesRequestParams,
   DataPackagesResponse,
   filterAndSelectDataPackages,
 } from "../src";
-import { makeMockSignedDataPackage } from "./mocks/mock-packages";
+import { makeMockSignedDataPackage, MOCK_TIMESTAMP } from "./mocks/mock-packages";
 import { makeReqParamsFactory } from "./mocks/mock-req-params";
 
 const getReqParams = (): DataPackagesRequestParams => ({
@@ -117,6 +118,64 @@ describe("filterAndSelectDataPackages", () => {
         makeReqParams({ dataPackagesIds: ["ETH", "BTC"], aggregateErrors: true })
       )
     ).toThrow(AggregateError);
+  });
+
+  describe("with signature verification", () => {
+    const PRIVATE_KEYS = [
+      "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "0x3333333333333333333333333333333333333333333333333333333333333333",
+    ];
+
+    const signPackage = (value: number, privateKey: string) =>
+      new DataPackage(
+        [new NumericDataPoint({ dataFeedId: "ETH", value })],
+        MOCK_TIMESTAMP,
+        "ETH"
+      ).sign(privateKey);
+
+    const signers = PRIVATE_KEYS.map((pk) => signPackage(1, pk).getSignerAddress());
+
+    const makeVerifiedReqParams = (uniqueSignersCount: number) =>
+      makeReqParams({
+        skipSignatureVerification: false,
+        authorizedSigners: signers,
+        uniqueSignersCount,
+        maxTimestampDeviationMS: undefined,
+      });
+
+    it("should count a duplicated signer only once", () => {
+      const duplicated = signPackage(1000, PRIVATE_KEYS[0]);
+      const response: DataPackagesResponse = {
+        ETH: [
+          duplicated,
+          SignedDataPackage.fromObj(duplicated.toObj()),
+          signPackage(1010, PRIVATE_KEYS[1]),
+        ],
+      };
+
+      expect(() => filterAndSelectDataPackages(response, makeVerifiedReqParams(3))).toThrow(
+        "Too few data packages with unique signers for the data feed: ETH"
+      );
+    });
+
+    it("should select unique signers when a duplicate is closest to median", () => {
+      const duplicated = signPackage(1000, PRIVATE_KEYS[0]);
+      const response: DataPackagesResponse = {
+        ETH: [
+          duplicated,
+          SignedDataPackage.fromObj(duplicated.toObj()),
+          signPackage(1010, PRIVATE_KEYS[1]),
+          signPackage(1020, PRIVATE_KEYS[2]),
+        ],
+      };
+
+      const result = filterAndSelectDataPackages(response, makeVerifiedReqParams(3));
+      const selectedSigners = result["ETH"]!.map((dp) => dp.getSignerAddress());
+
+      expect(selectedSigners).toHaveLength(3);
+      expect(new Set(selectedSigners)).toEqual(new Set(signers));
+    });
   });
 
   it("should throw TooFewSigners when not enough packages", () => {
