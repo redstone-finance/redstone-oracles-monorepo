@@ -678,6 +678,53 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@aws-sdk/client-kms@npm:^3.696.0":
+  version: 3.1044.0
+  resolution: "@aws-sdk/client-kms@npm:3.1044.0"
+  dependencies:
+    "@aws-crypto/sha256-browser": "npm:5.2.0"
+    "@aws-crypto/sha256-js": "npm:5.2.0"
+    "@aws-sdk/core": "npm:^3.974.8"
+    "@aws-sdk/credential-provider-node": "npm:^3.972.39"
+    "@aws-sdk/middleware-host-header": "npm:^3.972.10"
+    "@aws-sdk/middleware-logger": "npm:^3.972.10"
+    "@aws-sdk/middleware-recursion-detection": "npm:^3.972.11"
+    "@aws-sdk/middleware-user-agent": "npm:^3.972.38"
+    "@aws-sdk/region-config-resolver": "npm:^3.972.13"
+    "@aws-sdk/types": "npm:^3.973.8"
+    "@aws-sdk/util-endpoints": "npm:^3.996.8"
+    "@aws-sdk/util-user-agent-browser": "npm:^3.972.10"
+    "@aws-sdk/util-user-agent-node": "npm:^3.973.24"
+    "@smithy/config-resolver": "npm:^4.4.17"
+    "@smithy/core": "npm:^3.23.17"
+    "@smithy/fetch-http-handler": "npm:^5.3.17"
+    "@smithy/hash-node": "npm:^4.2.14"
+    "@smithy/invalid-dependency": "npm:^4.2.14"
+    "@smithy/middleware-content-length": "npm:^4.2.14"
+    "@smithy/middleware-endpoint": "npm:^4.4.32"
+    "@smithy/middleware-retry": "npm:^4.5.7"
+    "@smithy/middleware-serde": "npm:^4.2.20"
+    "@smithy/middleware-stack": "npm:^4.2.14"
+    "@smithy/node-config-provider": "npm:^4.3.14"
+    "@smithy/node-http-handler": "npm:^4.6.1"
+    "@smithy/protocol-http": "npm:^5.3.14"
+    "@smithy/smithy-client": "npm:^4.12.13"
+    "@smithy/types": "npm:^4.14.1"
+    "@smithy/url-parser": "npm:^4.2.14"
+    "@smithy/util-base64": "npm:^4.3.2"
+    "@smithy/util-body-length-browser": "npm:^4.2.2"
+    "@smithy/util-body-length-node": "npm:^4.2.3"
+    "@smithy/util-defaults-mode-browser": "npm:^4.3.49"
+    "@smithy/util-defaults-mode-node": "npm:^4.2.54"
+    "@smithy/util-endpoints": "npm:^3.4.2"
+    "@smithy/util-middleware": "npm:^4.2.14"
+    "@smithy/util-retry": "npm:^4.3.6"
+    "@smithy/util-utf8": "npm:^4.2.2"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/4e7aff0050351f84ee7b0e4bd3846e175d70dab570888f364f59a7333a68af1ba387fb63e1cd7bd1ca5218bd41ff4ff6a0d371777deb14e10a2bd30f1b6c1a1a
+  languageName: node
+  linkType: hard
+
 "@aws-sdk/client-lambda@npm:^3.563.0, @aws-sdk/client-lambda@npm:^3.696.0":
   version: 3.1114.0
   resolution: "@aws-sdk/client-lambda@npm:3.1114.0"
@@ -9398,6 +9445,22 @@ __metadata:
     dotenv: "npm:^16.0.3"
     lodash: "npm:^4.17.23"
     prompts: "npm:^2.4.2"
+    zod: "npm:^4.1.12"
+  languageName: unknown
+  linkType: soft
+
+"@redstone-finance/lambda-settle-pauser@workspace:packages/lambda/lambda-settle-pauser":
+  version: 0.0.0-use.local
+  resolution: "@redstone-finance/lambda-settle-pauser@workspace:packages/lambda/lambda-settle-pauser"
+  dependencies:
+    "@aws-sdk/client-kms": "npm:^3.696.0"
+    "@redstone-finance/chain-configs": "workspace:*"
+    "@redstone-finance/internal-utils": "workspace:*"
+    "@redstone-finance/rpc-providers": "workspace:*"
+    "@redstone-finance/signing": "workspace:*"
+    "@redstone-finance/utils": "workspace:*"
+    "@types/aws-lambda": "npm:^8.10.145"
+    aws-sdk-client-mock: "npm:3.1.0"
     zod: "npm:^4.1.12"
   languageName: unknown
   linkType: soft

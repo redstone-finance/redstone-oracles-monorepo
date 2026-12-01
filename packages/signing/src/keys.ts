@@ -27,6 +27,10 @@ export function addressFromPrivateKey(privateKey: string) {
   return computeAddress(publicKeyFromPrivateKey(privateKey));
 }
 
+export function addressFromPublicKey(publicKey: BytesLike) {
+  return computeAddress(publicKey);
+}
+
 export function generateKeypair(options?: KeyGenerationOptions): Keypair {
   const { privateKey, publicKey, address } = Wallet.createRandom(options);
 
