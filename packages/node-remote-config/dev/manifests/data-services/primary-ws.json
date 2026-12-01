@@ -11150,6 +11150,14 @@
         "rwa"
       ]
     },
+    "XAG---24_7": {
+      "source": [],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
     "XAG.T": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -11246,6 +11254,14 @@
           "maxDelayMilliseconds": 120000
         }
       },
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
+    "XAU---24_7": {
+      "source": [],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -11773,6 +11789,14 @@
       "customWeightsForWeightedMedian": {
         "ws-perp-binance-usdt": 2
       },
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
+    "XBR.Y---24_7": {
+      "source": [],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
