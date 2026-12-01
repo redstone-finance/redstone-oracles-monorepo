@@ -1,6 +1,5 @@
 {
   "adapterContractType": "multi-feed",
-  "isHidden": true,
   "chain": {
     "name": "canton-mainnet",
     "id": "canton/1"
