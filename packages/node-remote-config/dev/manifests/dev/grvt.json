@@ -179,7 +179,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -191,7 +192,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,

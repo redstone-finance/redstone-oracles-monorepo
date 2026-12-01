@@ -316,7 +316,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -343,7 +344,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -355,7 +357,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -519,7 +522,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -531,7 +535,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -543,7 +548,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -555,7 +561,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -567,7 +574,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -579,7 +587,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -591,7 +600,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -603,7 +613,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -615,7 +626,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -627,7 +639,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -639,7 +652,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -651,7 +665,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -663,7 +678,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -675,7 +691,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -687,7 +704,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -699,7 +717,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -711,7 +730,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -723,7 +743,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -735,7 +756,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -747,7 +769,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -759,7 +782,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -771,7 +795,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -783,7 +808,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -795,7 +821,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -807,7 +834,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -819,7 +847,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -831,7 +860,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -843,7 +873,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -855,7 +886,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -867,7 +899,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -879,7 +912,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -891,7 +925,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -903,7 +938,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -915,7 +951,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -927,7 +964,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -939,7 +977,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -951,7 +990,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -963,7 +1003,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -975,7 +1016,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -987,7 +1029,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -999,7 +1042,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1011,7 +1055,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1023,7 +1068,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1035,7 +1081,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1047,7 +1094,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1059,7 +1107,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1071,7 +1120,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1083,7 +1133,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1095,7 +1146,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1107,7 +1159,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1119,7 +1172,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1131,7 +1185,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1143,7 +1198,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1155,7 +1211,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1167,7 +1224,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1179,7 +1237,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1191,7 +1250,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1203,7 +1263,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1215,7 +1276,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1227,7 +1289,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1239,7 +1302,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1251,7 +1315,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1263,7 +1328,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1275,7 +1341,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1287,7 +1354,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1299,7 +1367,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1311,7 +1380,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1323,7 +1393,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1335,7 +1406,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1347,7 +1419,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1359,7 +1432,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1371,7 +1445,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1383,7 +1458,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1395,7 +1471,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1407,7 +1484,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1419,7 +1497,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1431,7 +1510,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1443,7 +1523,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1455,7 +1536,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1467,7 +1549,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1479,7 +1562,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1491,7 +1575,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1503,7 +1588,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1515,7 +1601,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1527,7 +1614,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1539,7 +1627,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1551,7 +1640,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1563,7 +1653,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1575,7 +1666,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1587,7 +1679,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1599,7 +1692,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1611,7 +1705,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1623,7 +1718,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1635,7 +1731,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1647,7 +1744,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1659,7 +1757,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1671,7 +1770,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -1816,7 +1916,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -3003,7 +3104,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "USD",
       "rateFeed": false,
@@ -3760,7 +3862,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3772,7 +3875,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3784,7 +3888,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3796,7 +3901,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3808,7 +3914,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3820,7 +3927,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3832,7 +3940,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3844,7 +3953,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3856,7 +3966,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3868,7 +3979,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3880,7 +3992,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3892,7 +4005,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3904,7 +4018,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3916,7 +4031,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3928,7 +4044,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3940,7 +4057,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3952,7 +4070,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3964,7 +4083,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3976,7 +4096,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -3988,7 +4109,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -4000,7 +4122,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -4012,7 +4135,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "HKD",
       "rateFeed": false,
@@ -4024,7 +4148,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4036,7 +4161,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4048,7 +4174,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4060,7 +4187,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4072,7 +4200,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4084,7 +4213,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4096,7 +4226,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4108,7 +4239,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4120,7 +4252,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4132,7 +4265,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4144,7 +4278,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4156,7 +4291,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4168,7 +4304,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4180,7 +4317,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4192,7 +4330,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4204,7 +4343,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4216,7 +4356,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4228,7 +4369,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4240,7 +4382,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4252,7 +4395,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "TWD",
       "rateFeed": false,
@@ -4264,7 +4408,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4276,7 +4421,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4288,7 +4434,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4300,7 +4447,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4312,7 +4460,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4324,7 +4473,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4336,7 +4486,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4348,7 +4499,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4360,7 +4512,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4372,7 +4525,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4384,7 +4538,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4396,7 +4551,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
@@ -4408,7 +4564,8 @@
       "source": [],
       "priceAggregator": "redstoneX",
       "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
+        "priceValidationSources": [],
+        "disableRebasing": true
       },
       "denomination": "JPY",
       "rateFeed": false,
