@@ -148,7 +148,7 @@
         "https://base.meowrpc.com",
         "https://base.llamarpc.com"
       ],
-      "avgBlockTimeMs": 2000,
+      "avgBlockTimeMs": 200,
       "multicall3": {
         "address": "0xaD6CC5a465E5c8284a49eC9eD10EFE275460678c",
         "type": "RedstoneMulticall3",
@@ -167,7 +167,7 @@
         "https://sepolia.base.org",
         "https://base-sepolia.drpc.org"
       ],
-      "avgBlockTimeMs": 2000,
+      "avgBlockTimeMs": 200,
       "multicall3": {
         "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
         "type": "Multicall3"
