@@ -100,32 +100,6 @@
         "rwa"
       ]
     },
-    "ANT_PERP": {
-      "source": [],
-      "priceAggregator": "twapValidatedGeomean",
-      "localCacheTTL": "1h",
-      "twapValidatedGeomeanAggregatorConfig": {
-        "twapFeed": "ANT_PERP-TWAP-60",
-        "maxDeviationPercent": 5,
-        "medianClamps": 25
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "pre-ipo"
-      ]
-    },
-    "ANT_PERP-TWAP-60": {
-      "source": [
-        "twap-local-lenient"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
     "ANT": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -156,18 +130,6 @@
         "fallbackToValidationSources": true,
         "disableRebasing": true
       },
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
-    "ANT---PRE_AFTER_MCAP": {
-      "source": [],
       "broadcasters": [
         "influx",
         "s3"
@@ -278,28 +240,6 @@
       "rateFeed": false
     },
     "MID_io:ANTH_EMA_HALF_5M": {
-      "source": [
-        "ema"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
-    "MID_io:ANTH_EMA_HALF_30M": {
-      "source": [
-        "ema"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
-    "MARK_io:ANTH_EMA_HALF_1H": {
       "source": [
         "ema"
       ],

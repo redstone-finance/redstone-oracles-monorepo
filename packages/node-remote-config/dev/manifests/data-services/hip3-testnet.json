@@ -431,34 +431,6 @@
         "snoozed"
       ]
     },
-    "MID_ani:DOG2_EMA_HALF_30M": {
-      "source": [
-        "ema"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "snoozed"
-      ]
-    },
-    "MARK_ani:DOG2_EMA_HALF_1H": {
-      "source": [
-        "ema"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "snoozed"
-      ]
-    },
     "ENTROPY_DEPTH_ani:DOG2": {
       "source": [
         "ws-hyperliquid-perps-ani"
@@ -754,35 +726,13 @@
         "snoozed"
       ]
     },
-    "ANT_PERP": {
-      "source": [],
-      "priceAggregator": "twapValidatedGeomean",
-      "localCacheTTL": "1h",
-      "twapValidatedGeomeanAggregatorConfig": {
-        "twapFeed": "ANT_PERP-TWAP-60",
-        "maxDeviationPercent": 5,
-        "medianClamps": 25
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "pre-ipo"
-      ]
-    },
-    "ANT_PERP-TWAP-60": {
-      "source": [
-        "twap-local-lenient"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
     "ANT": {
       "source": [],
-      "fixedValue": 16.4,
+      "priceAggregator": "redstoneX",
+      "redstoneXAggregatorConfig": {
+        "priceValidationSources": [],
+        "fallbackToValidationSources": true
+      },
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -805,18 +755,6 @@
         "fallbackToValidationSources": true,
         "disableRebasing": true
       },
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
-    "ANT---PRE_AFTER_MCAP": {
-      "source": [],
       "broadcasters": [
         "influx",
         "s3"
@@ -927,28 +865,6 @@
       "rateFeed": false
     },
     "MID_io:ANTH_EMA_HALF_5M": {
-      "source": [
-        "ema"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
-    "MID_io:ANTH_EMA_HALF_30M": {
-      "source": [
-        "ema"
-      ],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
-    "MARK_io:ANTH_EMA_HALF_1H": {
       "source": [
         "ema"
       ],
