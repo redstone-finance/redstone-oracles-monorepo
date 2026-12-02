@@ -60,6 +60,10 @@ export abstract class Executor<R> {
     }
   }
 
+  protected static isEligibleBox<R>({ description, isEligible }: FnBox<R>) {
+    return !description || !isEligible || isEligible(description);
+  }
+
   private static makeLogData<R>(func: FnBox<R>) {
     const prefix = `[${func.name}] Promise #${func.index}`;
     const suffix = func.description ? ` (${func.description})` : "";
@@ -67,10 +71,6 @@ export abstract class Executor<R> {
       `${prefix} ${result} in ${durationMs.toFixed(1)} [ms]`;
 
     return { prefix, message, suffix };
-  }
-
-  private static isEligibleBox<R>({ description, isEligible }: FnBox<R>) {
-    return !description || !isEligible || isEligible(description);
   }
 
   abstract execute(functions: FnBox<R>[]): Promise<R>;

@@ -10,8 +10,9 @@ export class FallbackExecutor<R> extends Executor<R> {
 
   public async execute(functions: FnBox<R>[]): Promise<R> {
     const errors = [];
+    const eligible = functions.filter(Executor.isEligibleBox);
 
-    for (const func of Executor.inDelegateOrder(functions)) {
+    for (const func of Executor.inDelegateOrder(eligible)) {
       try {
         return await Executor.execFn(func, this.timeoutMs);
       } catch (error) {
