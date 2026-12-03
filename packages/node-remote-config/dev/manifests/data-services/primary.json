@@ -642,7 +642,8 @@
         "uniswap-v3-ethereum-weth-100",
         "uniswap-v3-ethereum-weth-500",
         "uniswap-v4-ethereum-eth-100",
-        "uniswap-v4-ethereum-eth-200"
+        "uniswap-v4-ethereum-eth-200",
+        "uniswap-v4-ethereum-wsteth-100"
       ],
       "denomination": "USD",
       "rateFeed": false
