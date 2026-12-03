@@ -26,6 +26,10 @@ export function getPolishHolidays(year: number): string[] {
     `${year}-12-26`,
   ];
 
+  if (year >= 2025) {
+    holidays.push(`${year}-12-24`);
+  }
+
   const easter = EASTER_DATES[year];
   if (easter) {
     holidays.push(easter);
