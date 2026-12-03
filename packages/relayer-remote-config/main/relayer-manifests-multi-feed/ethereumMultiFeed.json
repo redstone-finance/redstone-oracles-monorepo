@@ -13,7 +13,8 @@
   "feedsToBeUpdatedTogether": [
     ["mzUSD_FUNDAMENTAL", "mzUSD_TOTAL_SUPPLY"],
     ["mzPRIME_FUNDAMENTAL", "mzPRIME_TOTAL_SUPPLY"],
-    ["mzHUMA_FUNDAMENTAL", "mzHUMA_TOTAL_SUPPLY"]
+    ["mzHUMA_FUNDAMENTAL", "mzHUMA_TOTAL_SUPPLY"],
+    ["mzONRE_FUNDAMENTAL", "mzONRE_TOTAL_SUPPLY"]
   ],
   "priceFeeds": {
     "LBTC_FUNDAMENTAL": {
@@ -632,6 +633,18 @@
     },
     "mzHUMA_TOTAL_SUPPLY": {
       "priceFeedAddress": "0x9CA8ea38841b98920E4e187E5927CB2e26F646A2",
+      "updateTriggersOverrides": {
+        "cron": ["5 12 * * *"]
+      }
+    },
+    "mzONRE_FUNDAMENTAL": {
+      "priceFeedAddress": "0xaa55274b838c12Fed0Cd573F8870DA4570DD1a4C",
+      "updateTriggersOverrides": {
+        "cron": ["5 12 * * *"]
+      }
+    },
+    "mzONRE_TOTAL_SUPPLY": {
+      "priceFeedAddress": "0xD5Bd78D5d2e151E9F6b1EBdF52B8b8E8683267eC",
       "updateTriggersOverrides": {
         "cron": ["5 12 * * *"]
       }
