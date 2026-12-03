@@ -397,21 +397,6 @@
         "rwa"
       ]
     },
-    "SECZ_VIEW": {
-      "source": [],
-      "priceAggregator": "primarySource",
-      "primarySourceAggregatorConfig": {
-        "primarySource": "",
-        "maxAcceptableDeviation": 4,
-        "lowerClampPercent": 0.1,
-        "upperClampPercent": 0.1
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "TSLA": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -657,10 +642,6 @@
     },
     "AGPU---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -1261,10 +1242,6 @@
     },
     "BWET---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -1690,10 +1667,6 @@
     },
     "CYPH---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -1939,10 +1912,6 @@
     },
     "EIDO---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -2143,10 +2112,6 @@
     },
     "FWDI---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -2297,10 +2262,6 @@
     },
     "GPRO---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -2759,10 +2720,6 @@
     },
     "KSTR---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -4413,10 +4370,6 @@
     },
     "STM---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -4492,10 +4445,6 @@
     },
     "TBT---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -4846,10 +4795,6 @@
     },
     "URNM---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5175,10 +5120,6 @@
     },
     "ZCSH---EXTENDED": {
       "source": [],
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5845,6 +5786,14 @@
       "types": [
         "rwa",
         "ui-no-display"
+      ]
+    },
+    "BRKB---EXTENDED": {
+      "source": [],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
       ]
     },
     "BSP---PRE_AFTER": {
@@ -9196,6 +9145,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -9203,6 +9156,53 @@
       ]
     },
     "URTH---REGULAR": {
+      "source": [],
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
+    "URTH---PRE_AFTER": {
+      "source": [],
+      "priceAggregator": "redstoneX",
+      "redstoneXAggregatorConfig": {
+        "priceValidationSources": [],
+        "disableRebasing": true
+      },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa",
+        "ui-no-display"
+      ]
+    },
+    "URTH---OVERNIGHT": {
+      "source": [],
+      "priceAggregator": "redstoneX",
+      "redstoneXAggregatorConfig": {
+        "priceValidationSources": [],
+        "disableRebasing": true
+      },
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
+    },
+    "URTH---EXTENDED": {
       "source": [],
       "denomination": "USD",
       "rateFeed": false,
@@ -10786,6 +10786,20 @@
         "rwa"
       ]
     },
+    "OPENAI_PERP_MCAP": {
+      "source": [
+        "ws-perp-binance-usdt",
+        "ws-perp-bitget-usdt",
+        "ws-perp-bybit-usdt",
+        "ws-perp-gate-usdt",
+        "ws-perp-mexc-usdt"
+      ],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "pre-ipo"
+      ]
+    },
     "ORCL_PERP": {
       "source": [],
       "priceAggregator": "constantWeightMedian",
@@ -12220,6 +12234,53 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
+    "CURR---PRE_AFTER": {
+      "source": [],
+      "priceAggregator": "redstoneX",
+      "redstoneXAggregatorConfig": {
+        "priceValidationSources": [],
+        "disableRebasing": true
+      },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa",
+        "ui-no-display"
+      ]
+    },
+    "CURR---OVERNIGHT": {
+      "source": [],
+      "priceAggregator": "redstoneX",
+      "redstoneXAggregatorConfig": {
+        "priceValidationSources": [],
+        "disableRebasing": true
+      },
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
+    },
+    "CURR---EXTENDED": {
+      "source": [],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
