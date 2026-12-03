@@ -1,0 +1,24 @@
+{
+  "chain": {
+    "name": "alpen",
+    "id": 29032
+  },
+  "updateTriggers": {
+    "deviationPercentage": 0.05,
+    "timeSinceLastUpdateInMilliseconds": 86400000
+  },
+  "adapterContract": "0x982F269E1527262AeBd396Acaf8d91962Bb19403",
+  "adapterContractType": "multi-feed",
+  "dataServiceId": "redstone-primary-prod",
+  "priceFeeds": {
+    "BTC": {
+      "priceFeedAddress": "0x86F9a062eF57F9385FB3f32e1a05c7B43E33A394"
+    },
+    "USDC": {
+      "priceFeedAddress": "0x493E669D75aB1C26A34Fea7C9924D9d8AF11eFCE"
+    },
+    "aUSD": {
+      "priceFeedAddress": "0xcd8D2799037318f0c1D20852a6Cb41BC0C009434"
+    }
+  }
+}
