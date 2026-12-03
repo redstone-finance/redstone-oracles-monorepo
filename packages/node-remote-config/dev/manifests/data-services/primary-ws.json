@@ -419,6 +419,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -432,6 +436,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5234,6 +5242,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5248,6 +5260,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5262,6 +5278,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5276,6 +5296,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5290,6 +5314,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5304,6 +5332,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5318,6 +5350,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5332,6 +5368,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5454,6 +5494,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5486,6 +5530,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5554,6 +5602,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5568,6 +5620,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5582,6 +5638,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5596,6 +5656,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5610,6 +5674,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5624,6 +5692,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5656,6 +5728,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5670,6 +5746,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5702,6 +5782,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5752,6 +5836,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5802,6 +5890,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5834,6 +5926,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5884,6 +5980,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5898,6 +5998,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5930,6 +6034,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5944,6 +6052,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5958,6 +6070,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -5990,6 +6106,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6004,6 +6124,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6018,6 +6142,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6086,6 +6214,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6100,6 +6232,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6150,6 +6286,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6218,6 +6358,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6232,6 +6376,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6246,6 +6394,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6260,6 +6412,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6292,6 +6448,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6360,6 +6520,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6410,6 +6574,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6442,6 +6610,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6474,6 +6646,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6542,6 +6718,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6556,6 +6736,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6606,6 +6790,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6620,6 +6808,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6634,6 +6826,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6684,6 +6880,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6698,6 +6898,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6712,6 +6916,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6726,6 +6934,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6884,6 +7096,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6898,6 +7114,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6912,6 +7132,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6944,6 +7168,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -6994,6 +7222,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7026,6 +7258,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7058,6 +7294,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7072,6 +7312,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7104,6 +7348,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7136,6 +7384,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7150,6 +7402,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7200,6 +7456,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7250,6 +7510,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7282,6 +7546,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7296,6 +7564,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7310,6 +7582,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7396,6 +7672,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7500,6 +7780,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7532,6 +7816,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7564,6 +7852,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7668,6 +7960,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7700,6 +7996,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7714,6 +8014,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7728,6 +8032,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7760,6 +8068,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7774,6 +8086,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7878,6 +8194,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7910,6 +8230,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -7996,6 +8320,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8028,6 +8356,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8042,6 +8374,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8056,6 +8392,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8070,6 +8410,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8138,6 +8482,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8170,6 +8518,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8202,6 +8554,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8288,6 +8644,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8301,6 +8661,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8314,6 +8678,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8327,6 +8695,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8340,6 +8712,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8353,6 +8729,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8366,6 +8746,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8379,6 +8763,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8392,6 +8780,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -8405,6 +8797,10 @@
         "priceValidationSources": [],
         "disableRebasing": true
       },
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "denomination": "USD",
       "rateFeed": false,
       "types": [
