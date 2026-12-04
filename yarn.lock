@@ -9817,6 +9817,7 @@ __metadata:
     msw: "npm:^2.4.10"
     node-schedule: "npm:^2.1.1"
     open: "npm:^10.2.0"
+    prettier: "npm:^3"
     prompts: "npm:^2.4.2"
     sort-deep-object-arrays: "npm:^1.1.2"
     zod: "npm:^4.1.12"
