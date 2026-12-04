@@ -3,7 +3,7 @@ import { ParallelExecutor } from "./ParallelExecutor";
 
 export class AgreementExecutor<R> extends ParallelExecutor<R> {
   constructor(
-    private readonly quorumNumber: number,
+    protected readonly quorumNumber: number,
     timeoutMs: number | undefined,
     protected shouldResolveUnagreedToUndefined = false
   ) {
