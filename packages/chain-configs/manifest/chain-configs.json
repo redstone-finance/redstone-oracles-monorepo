@@ -1422,6 +1422,21 @@
       "defaultMaxPriorityFeePerGas": 100000,
       "twoDimensionalFees": false,
       "isMainnet": true
+    },
+    "seiGigaTestnet": {
+      "name": "Sei Giga Testnet",
+      "networkId": 1330,
+      "currencySymbol": "SEI",
+      "publicRpcUrls": ["https://rpc.giga-testnet-1.platform.sei.io"],
+      "avgBlockTimeMs": 200,
+      "multicall3": {
+        "address": "0xaD6CC5a465E5c8284a49eC9eD10EFE275460678c",
+        "type": "RedstoneMulticall3",
+        "gasLimitPerCall": 1000000
+      },
+      "isAuctionModel": false,
+      "twoDimensionalFees": false,
+      "isMainnet": false
     }
   },
   "temporaryConfigUpdates": {

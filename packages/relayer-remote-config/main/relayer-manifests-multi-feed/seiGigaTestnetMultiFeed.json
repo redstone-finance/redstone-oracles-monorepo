@@ -1,0 +1,27 @@
+{
+  "chain": {
+    "name": "seiGigaTestnet",
+    "id": 1330
+  },
+  "updateTriggers": {
+    "deviationPercentage": 0.5,
+    "timeSinceLastUpdateInMilliseconds": 21600000
+  },
+  "adapterContract": "0x4112279d665d25005e3c0f5029ca7a02A0214c9E",
+  "adapterContractType": "multi-feed",
+  "dataServiceId": "redstone-primary-prod",
+  "priceFeeds": {
+    "SEI": {
+      "priceFeedAddress": "0xD56c50A539B91f95e8Cbbd5E4Ef195A79a5eC98d"
+    },
+    "USDC": {
+      "priceFeedAddress": "0xc6E75D5db7Ce5faa53D1315cd476BeD3b0B63923"
+    },
+    "USDT": {
+      "priceFeedAddress": "0x08f889327C18c1B10B0E0542Ddb0e3F59EFE2996"
+    },
+    "BTC": {
+      "priceFeedAddress": "0xbdE278c261c5C95b1520Add0cEEE3d1C55aEC49B"
+    }
+  }
+}
