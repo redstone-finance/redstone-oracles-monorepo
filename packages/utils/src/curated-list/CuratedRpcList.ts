@@ -148,7 +148,7 @@ export class CuratedRpcList {
         `Not enough healthy eligible providers, have to release one from quarantine`
       );
 
-      this.freeOneRpcFromQuarantine();
+      this.freeOneRpcFromQuarantine(isEligible);
 
       return this.getBestProviders(isEligible);
     }
@@ -156,8 +156,8 @@ export class CuratedRpcList {
     return healthyProviders;
   }
 
-  freeOneRpcFromQuarantine() {
-    const providersInQuarantine = this.getProvidersInQuarantine();
+  freeOneRpcFromQuarantine(isEligible: Eligibility = () => true) {
+    const providersInQuarantine = this.getProvidersInQuarantine(isEligible);
 
     const weights = providersInQuarantine.map((v) => 1 / v[1].quarantineCounter);
 
@@ -181,8 +181,10 @@ export class CuratedRpcList {
     }
   }
 
-  private getProvidersInQuarantine() {
-    return Object.entries(this.state).filter(([_, { inQuarantine }]) => inQuarantine);
+  private getProvidersInQuarantine(isEligible: Eligibility = () => true) {
+    return Object.entries(this.state).filter(
+      ([rpc, { inQuarantine }]) => inQuarantine && isEligible(rpc)
+    );
   }
 
   private getCalledProviders() {

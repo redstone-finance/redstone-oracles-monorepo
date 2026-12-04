@@ -175,9 +175,12 @@ describe("Curated rpc list", () => {
   it("releases rpcs from quarantine until enough eligible ones are healthy", () => {
     const list = createList(["X", "A", "B"], 0.1, 2);
 
+    list.scoreRpc("X", { error: true });
     list.scoreRpc("A", { error: true });
     clock.tick(10);
+    list.state["A"].quarantineCounter = Infinity;
 
     expect(list.getBestProviders((rpc) => rpc !== "X")).toStrictEqual(["A", "B"]);
+    expect(list.state["X"].inQuarantine).toBe(true);
   });
 });
