@@ -8655,6 +8655,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@redstone-finance/lambda-api-key-authorizer@workspace:packages/lambda/lambda-api-key-authorizer":
+  version: 0.0.0-use.local
+  resolution: "@redstone-finance/lambda-api-key-authorizer@workspace:packages/lambda/lambda-api-key-authorizer"
+  dependencies:
+    "@redstone-finance/internal-utils": "workspace:*"
+    "@redstone-finance/utils": "workspace:*"
+    "@types/aws-lambda": "npm:^8.10.145"
+    zod: "npm:^4.1.12"
+  languageName: unknown
+  linkType: soft
+
 "@redstone-finance/lambda-arweave-uploader@workspace:packages/lambda/lambda-arweave-uploader":
   version: 0.0.0-use.local
   resolution: "@redstone-finance/lambda-arweave-uploader@workspace:packages/lambda/lambda-arweave-uploader"
