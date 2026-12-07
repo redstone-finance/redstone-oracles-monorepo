@@ -27,6 +27,43 @@ describe("stringifyError", () => {
 
     expect(stringifyError(error, true)).toBe("getAmountOut failed cause: boom");
   });
+
+  it("keeps the message of a non-ethers error with an ethers error code", () => {
+    // like gRPC's RpcError (@protobuf-ts/runtime-rpc): a string code, no reason or shortMessage
+    const error = Object.assign(new Error("Transaction is too large"), {
+      name: "RpcError",
+      code: "INVALID_ARGUMENT",
+    });
+
+    expect(stringifyError(error, true)).toBe(
+      '[Ethers 5.7 Error][code: "INVALID_ARGUMENT"][message: "Transaction is too large"]'
+    );
+  });
+
+  it("keeps both the props and the message of an ethers-5-like provider error", () => {
+    // like rpc-providers' Ethers5LikeError: code, url and method, no reason
+    const error = Object.assign(new Error("insufficient funds for gas * price + value"), {
+      code: "INSUFFICIENT_FUNDS",
+      url: "https://rpc.example",
+      method: "send",
+    });
+
+    expect(stringifyError(error, true)).toBe(
+      '[Ethers 5.7 Error][code: "INSUFFICIENT_FUNDS"][url: "https://rpc.example"][method: "send"]' +
+        '[message: "insufficient funds for gas * price + value"]'
+    );
+  });
+
+  it("formats ethers 5 errors by their props", () => {
+    const error = Object.assign(new Error("invalid BigNumber value (argument=...)"), {
+      reason: "invalid BigNumber value",
+      code: "INVALID_ARGUMENT",
+    });
+
+    expect(stringifyError(error, true)).toBe(
+      '[Ethers 5.7 Error][code: "INVALID_ARGUMENT"][reason: "invalid BigNumber value"]'
+    );
+  });
 });
 
 describe("assertThenReturnOrFail", () => {

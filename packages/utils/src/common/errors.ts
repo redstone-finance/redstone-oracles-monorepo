@@ -2,7 +2,12 @@ import axios, { AxiosError } from "axios";
 import { LogLevels } from "consola";
 import { getLogLevel, loggerFactory } from "../logger";
 import { sanitizeLogMessage } from "../logger/sanitize-token";
-import { ETHERS_ERROR_PROPS, isEthers_5_7_Error, type Ethers_5_7_Error } from "./EthersError";
+import {
+  ETHERS_ERROR_PROPS,
+  hasEthersReason,
+  isEthers_5_7_Error,
+  type Ethers_5_7_Error,
+} from "./EthersError";
 import { JSONstringify, stringify } from "./misc";
 import { isDefined } from "./objects";
 
@@ -115,6 +120,7 @@ function stringifyErrorUnsanitized(e: unknown, noStack = false): string {
         ETHERS_ERROR_PROPS.filter((prop) => isDefined(error[prop]))
           .map((prop) => `[${prop}: "${stringify(error[prop])}"]`)
           .join("") +
+        (hasEthersReason(error) ? "" : `[message: "${error.message}"]`) +
         showStack(error.stack)
       );
     } else if (error instanceof Error) {

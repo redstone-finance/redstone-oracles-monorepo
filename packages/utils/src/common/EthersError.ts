@@ -1,4 +1,5 @@
 import { ErrorCode } from "@ethersproject/logger";
+import { isDefined } from "./objects";
 
 export interface EthersError {
   code: ErrorCode;
@@ -40,4 +41,8 @@ export function isEthers_5_7_Error(error: unknown): error is Ethers_5_7_Error {
     typeof error.code === "string" &&
     ethers_5_7_errorCodes.includes(error.code)
   );
+}
+
+export function hasEthersReason(error: Ethers_5_7_Error) {
+  return isDefined(error.reason) || isDefined(error.shortMessage);
 }
