@@ -21,11 +21,14 @@
     "archive-caps-rounds": "yarn global:tsx scripts/archive-caps-rounds.ts",
     "measure-canton-latency": "yarn global:tsx scripts/measure-canton-latency.ts",
     "check-cc-balances": "yarn global:tsx scripts/check-cc-balances.ts",
-    "check-cc-transfer": "yarn global:tsx scripts/check-cc-transfer.ts"
+    "check-cc-transfer": "yarn global:tsx scripts/check-cc-transfer.ts",
+    "send-cc-to-party": "yarn global:tsx scripts/send-cc-to-party.ts",
+    "inspect-transfer-context": "yarn global:tsx scripts/inspect-transfer-context.ts",
+    "dry-run-transfer": "yarn global:tsx scripts/dry-run-transfer.ts"
   },
   "dependencies": {
-    "@canton-network/core-token-standard-service": "1.14.0",
-    "@canton-network/wallet-sdk": "1.6.0",
+    "@canton-network/core-token-standard-service": "2.4.0",
+    "@canton-network/wallet-sdk": "1.7.0",
     "@redstone-finance/multichain-kit": "workspace:*",
     "@redstone-finance/protocol": "workspace:*",
     "@redstone-finance/sdk": "workspace:*",

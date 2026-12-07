@@ -137,6 +137,8 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
       {
         exerciseChoices: MultiExecutor.ExecutionMode.FALLBACK,
         sendAmulet: MultiExecutor.ExecutionMode.FALLBACK,
+        describeTransferContext: MultiExecutor.ExecutionMode.FALLBACK,
+        dryRunTransfer: MultiExecutor.ExecutionMode.FALLBACK,
         transfer: MultiExecutor.ExecutionMode.FALLBACK,
         getActiveContractsData: MultiExecutor.ExecutionMode.FALLBACK,
         getActiveContractData: MultiExecutor.ExecutionMode.FALLBACK,

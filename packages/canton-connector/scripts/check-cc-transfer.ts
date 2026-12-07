@@ -126,8 +126,11 @@ async function main() {
     console.log();
   }
 
-  console.log(`sender:    ${nodeDefs.participantPartyId}`);
-  console.log(`recipient: ${nodeDefs.primaryFaLockingPartyId}`);
+  console.log(
+    `configured parties - sender: ${nodeDefs.participantPartyId}, ` +
+      `default recipient: ${nodeDefs.primaryFaLockingPartyId} ` +
+      `(from canton-defs.json, NOT the parties of the updates above)`
+  );
 }
 
 main().catch((error: unknown) => {

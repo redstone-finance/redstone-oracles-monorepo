@@ -1898,333 +1898,300 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@canton-network/core-acs-reader@npm:1.22.0":
-  version: 1.22.0
-  resolution: "@canton-network/core-acs-reader@npm:1.22.0"
+"@canton-network/core-acs-reader@npm:1.26.0":
+  version: 1.26.0
+  resolution: "@canton-network/core-acs-reader@npm:1.26.0"
   dependencies:
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-provider-ledger": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    dayjs: "npm:^1.11.21"
-    openapi-fetch: "npm:^0.17.0"
-    pino: "npm:^10.3.1"
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-provider-ledger": "npm:1.18.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@logtape/logtape": "npm:^2.4.1"
     typescript-lru-cache: "npm:^2.0.0"
-  checksum: 10c0/f1736748e0b628aa41cdc958ad6ebe066efb26278237a166ced52301649c537a917d75480df66606f26b7ee5248402ed3b2dcdf5a7682fc7eea68cf12fa47338
+  checksum: 10c0/c17cea0f870e3d67538bea03fae256dcb4ca7c854c8a05ad2073f6d3cdb8226aa25dcb6e4dfc17b9218a4e05f4f057f085a87e7d12abf38fd99c8da1a6e5f6b8
   languageName: node
   linkType: hard
 
-"@canton-network/core-amulet-service@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-amulet-service@npm:1.14.0"
+"@canton-network/core-amulet-service@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-amulet-service@npm:2.4.0"
   dependencies:
-    "@canton-network/core-ledger-client": "npm:1.14.0"
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-splice-client": "npm:1.14.0"
-    "@canton-network/core-token-standard-service": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    dayjs: "npm:^1.11.21"
+    "@canton-network/core-splice-client": "npm:2.4.0"
+    "@canton-network/core-token-standard-service": "npm:2.4.0"
+    "@canton-network/core-types": "npm:2.4.0"
     decimal.js: "npm:^10.6.0"
-    openapi-fetch: "npm:^0.17.0"
-    pino: "npm:^10.3.1"
-  checksum: 10c0/bcddb2227dd4b2cf159c1fc437efc360fcddcb897431bbe209eea819d828c6c9ac34f580c111c0d7b1338de0545445ef3ca7f0c5ce99778edc2206dfd2d886fc
+  checksum: 10c0/aef95071c0b9dd51e24bc51e4739696eece28d79fc3da6e8597f5433be6a1d86c6fcca3ba2d8c3efd17cbc97de51cebcfe3aa30c85b5ec071d570b671154681f
   languageName: node
   linkType: hard
 
-"@canton-network/core-asyncapi-client@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-asyncapi-client@npm:1.14.0"
+"@canton-network/core-asyncapi-client@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-asyncapi-client@npm:2.4.0"
   dependencies:
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    pino: "npm:^10.3.1"
-  checksum: 10c0/e970cd68166f8d5297ed3caabab8ae4568a4a37092073d2cefea80e578bb2c8a0cc51911b707716fcbb8dffd5412716113090a35f48a8930d3effe7856fd5ed7
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    "@logtape/logtape": "npm:^2.4.1"
+  checksum: 10c0/765f2d29f14b08bce6badfbc08a6466f119b7c6b28127b222bb620e5f559c03c661624a912e7edfbd3005f9fc7f921d97fd83bc72369d4c4b56e1811d6d99798
   languageName: node
   linkType: hard
 
-"@canton-network/core-ledger-client-types@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-ledger-client-types@npm:1.14.0"
+"@canton-network/core-ledger-client-types@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-ledger-client-types@npm:2.4.0"
   dependencies:
-    "@canton-network/core-types": "npm:1.14.0"
-    dayjs: "npm:^1.11.21"
-    openapi-fetch: "npm:^0.17.0"
-    pino: "npm:^10.3.1"
-  checksum: 10c0/e8b37c64e348d5b69dfc6eef4df19df43ebd4bccbaab734181aed31723b5c1e9ae874a05abe390aacd579b144e0cf94e294078adb7def6e2ebf343d764b706b1
+    "@canton-network/core-types": "npm:2.4.0"
+  checksum: 10c0/8f7c24fc6a1293b0a43a367f6f1b3b25509188f7e62e4777673e18e6dcab1e7bb12c4bfdfa4fd7e0283683a84ee5e66904b6fb610b4aeaa56c1996f4d355173a
   languageName: node
   linkType: hard
 
-"@canton-network/core-ledger-client@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-ledger-client@npm:1.14.0"
+"@canton-network/core-ledger-client@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-ledger-client@npm:2.4.0"
   dependencies:
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-ledger-proto": "npm:1.13.0"
-    "@canton-network/core-splice-client": "npm:1.14.0"
-    "@canton-network/core-token-standard": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    dayjs: "npm:^1.11.21"
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-ledger-proto": "npm:1.17.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    "@logtape/logtape": "npm:^2.4.1"
     openapi-fetch: "npm:^0.17.0"
-    pino: "npm:^10.3.1"
-    typescript-lru-cache: "npm:^2.0.0"
-  checksum: 10c0/00837ab133145090115b3740766db87d2b626c22dca658e53dab250829b979751858099a7d38377b1f6a4e51c2830ac14a03eac4f438da79b959fc0816b0d550
+  checksum: 10c0/4a51d42127bae56acf210c295904818ff0860078fede381c0543ea8a458e83ffbe356cb0c076f806b0d5523a2b0b32794f1cce4eef685d731b1e81f2960c19b2
   languageName: node
   linkType: hard
 
-"@canton-network/core-ledger-proto@npm:1.13.0":
-  version: 1.13.0
-  resolution: "@canton-network/core-ledger-proto@npm:1.13.0"
+"@canton-network/core-ledger-proto@npm:1.17.0":
+  version: 1.17.0
+  resolution: "@canton-network/core-ledger-proto@npm:1.17.0"
   dependencies:
     "@protobuf-ts/runtime": "npm:^2.11.1"
     "@protobuf-ts/runtime-rpc": "npm:^2.11.1"
-  checksum: 10c0/2ad0dadd9f575ae5c561633282524b7cb1de67c07301d945e04567184d3b4c880c25e00cde25a523fb32f0cbd93fab9f0080268163c9fd68084a1db6ba59c5d4
+  checksum: 10c0/867c40af98e7dc46e4e720eec4156239040400d9e6045cdb0c978c86c979e6b0f985182b46222719d4aa39ea5ce0a295b824e6fb15166587c41853495801e5b9
   languageName: node
   linkType: hard
 
-"@canton-network/core-provider-dapp@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-provider-dapp@npm:1.14.0"
+"@canton-network/core-provider-dapp@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-provider-dapp@npm:1.18.0"
   dependencies:
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-rpc-transport": "npm:1.14.0"
-    "@canton-network/core-splice-provider": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-dapp-remote-rpc-client": "npm:1.14.0"
-    "@canton-network/core-wallet-dapp-rpc-client": "npm:1.14.0"
-  checksum: 10c0/345997c1d3ebdb86fcc2875355967c41de20ab1fde4e302b396b89f7d3b1f091707cbfd7a1273a75d69f65582d9a6c57b8996e62f09defeab926870c86daff88
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-rpc-transport": "npm:1.18.0"
+    "@canton-network/core-splice-provider": "npm:1.18.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-dapp-remote-rpc-client": "npm:1.18.0"
+    "@canton-network/core-wallet-dapp-rpc-client": "npm:1.18.0"
+  checksum: 10c0/9a88dcd34cadfaf482df44fc7592f43c5b74200d7bbd00254c2f34b59d694b136be3872307a6e659ad8f03b81ae5a39b2be37726f076a4b2fc05b0ae06cdc905
   languageName: node
   linkType: hard
 
-"@canton-network/core-provider-ledger@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-provider-ledger@npm:1.14.0"
+"@canton-network/core-provider-ledger@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-provider-ledger@npm:1.18.0"
   dependencies:
-    "@canton-network/core-ledger-client": "npm:1.14.0"
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-splice-provider": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    pino: "npm:^10.3.1"
-  checksum: 10c0/ce805a58249d10c8f7eb16450359cf25b171c76bb59f51066b12f17271a4cde7b3eb151eb92bbab4ba6e21670f51c2671f067374e5a233faf5b3b4fae1eae0ff
+    "@canton-network/core-ledger-client": "npm:2.4.0"
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-splice-provider": "npm:1.18.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+  checksum: 10c0/e8285f385d3dc628192eb2c05374950835de3103f428c78c3fdebca042a3b9befdae11ef0c77e172cd88b64a496c59453ce289de00cae57b61ce848d3c9b0a2a
   languageName: node
   linkType: hard
 
-"@canton-network/core-rpc-errors@npm:1.13.0":
-  version: 1.13.0
-  resolution: "@canton-network/core-rpc-errors@npm:1.13.0"
+"@canton-network/core-rpc-errors@npm:1.17.0":
+  version: 1.17.0
+  resolution: "@canton-network/core-rpc-errors@npm:1.17.0"
   dependencies:
     "@metamask/rpc-errors": "npm:^7.0.3"
-  checksum: 10c0/62ef8359376c77c44cf09fe58708556f277fc1e3d05c168830e1fd9ba148e6c9e3826a9b2a03e9bf4eda92977955100d25052a0647525141c97e2de1c9599082
+  checksum: 10c0/23133326acd240233bbeafc8b126757005064e8650f345d8d9c0d7855f308da2422b26551b5db0b09721505ff5a35119cd445292cfe629e52b65cd33c8c97238
   languageName: node
   linkType: hard
 
-"@canton-network/core-rpc-transport@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-rpc-transport@npm:1.14.0"
+"@canton-network/core-rpc-transport@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-rpc-transport@npm:1.18.0"
   dependencies:
-    "@canton-network/core-rpc-errors": "npm:1.13.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    uuid: "npm:^14.0.1"
-  checksum: 10c0/a6a6234d752bdaaf5bd7aa498ae3d067010c1b187f4015eae3f4fc8a795da8ba5d3c204ce6abb7c36821fa8ce775c4255fc8f69fb821c4017b82b2486b755e23
+    "@canton-network/core-rpc-errors": "npm:1.17.0"
+    "@canton-network/core-types": "npm:2.4.0"
+  checksum: 10c0/acfda658361f2466ed5020b50114930cdb992bce4bd1c7015f9e8eb12aa1445283c111c5434ed56e55a0694b794c8482eb6ca93cedcb16d5e85b25a62a6cdc3d
   languageName: node
   linkType: hard
 
-"@canton-network/core-signing-lib@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-signing-lib@npm:1.14.0"
+"@canton-network/core-signing-lib@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-signing-lib@npm:1.18.0"
   dependencies:
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    fs-extra: "npm:^11.3.6"
-    lodash: "npm:^4.18.1"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
     tweetnacl: "npm:^1.0.3"
     tweetnacl-util: "npm:^0.15.1"
-    zod: "npm:^4.4.3"
-  checksum: 10c0/af59d67f113946a289912d80eb40846d4fe2b44f59949b5cc84968fe7d79461f2a64ec11a93954e26296f29d022002de9c8343cd0d25145b27034369ab55faf4
+    zod: "npm:^4.6.7"
+  checksum: 10c0/61c44517716bd4769e99d1b667a84d04a5b92a182088cedd64da30513c08dca9ea2c32182fae29a6504f5f9436273ac86a9cfee3cd9a0e2d658de8707b2e10e1
   languageName: node
   linkType: hard
 
-"@canton-network/core-splice-client@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-splice-client@npm:1.14.0"
+"@canton-network/core-splice-client@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-splice-client@npm:2.4.0"
   dependencies:
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    "@logtape/logtape": "npm:^2.4.1"
     openapi-fetch: "npm:^0.17.0"
-    uuid: "npm:^14.0.1"
-    zod: "npm:^4.4.3"
-  checksum: 10c0/aed51876ac3086d8a3c5d93c5d28b5085e7d812a64e01f5d30eccd0b9aa1d918c07faf545e0c3ca5300972c023b5d473df5fa7f556c2fc585f546ac7f5aab8f5
+  checksum: 10c0/3c8e134e2a8e06d0a8ceb0a7b1244501e303b2e245a02ed2e47b0f3608c41d56b7ea9996a3918330dd007371b113e308442af57cf60cdd39d1be3effc3a30882
   languageName: node
   linkType: hard
 
-"@canton-network/core-splice-provider@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-splice-provider@npm:1.14.0"
+"@canton-network/core-splice-provider@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-splice-provider@npm:1.18.0"
   dependencies:
-    "@canton-network/core-rpc-transport": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-dapp-remote-rpc-client": "npm:1.14.0"
-    "@canton-network/core-wallet-dapp-rpc-client": "npm:1.14.0"
-  checksum: 10c0/a5a425e4cabbcbea629447a1c7c084e1a3f090df88bb4a5b560f01f5d08e5d0ec2929ff1633b3f3c768b8193f9af0f58cdb5d8cd83d23df2df41946e3577f4af
+    "@canton-network/core-types": "npm:2.4.0"
+  checksum: 10c0/8543a01bca4db7814c248bdd3fdbc18fb1f6b85db52523ac020530d60164e100c9108981d076bcb4b3e8e2d5ba0c45dce08f8f27a4003ad007c305afe6b85451
   languageName: node
   linkType: hard
 
-"@canton-network/core-token-standard-service@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-token-standard-service@npm:1.14.0"
+"@canton-network/core-token-standard-service@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-token-standard-service@npm:2.4.0"
   dependencies:
-    "@canton-network/core-acs-reader": "npm:1.22.0"
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-provider-ledger": "npm:1.14.0"
-    "@canton-network/core-splice-client": "npm:1.14.0"
-    "@canton-network/core-token-standard": "npm:1.14.0"
-    "@canton-network/core-token-standard-v2": "npm:1.2.0"
-    "@canton-network/core-tx-parser": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    dayjs: "npm:^1.11.21"
+    "@canton-network/core-acs-reader": "npm:1.26.0"
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-provider-ledger": "npm:1.18.0"
+    "@canton-network/core-token-standard": "npm:1.18.0"
+    "@canton-network/core-token-standard-v2": "npm:1.6.0"
+    "@canton-network/core-tx-parser": "npm:1.18.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    "@logtape/logtape": "npm:^2.4.1"
     decimal.js: "npm:^10.6.0"
-    openapi-fetch: "npm:^0.17.0"
-    pino: "npm:^10.3.1"
-    typescript-lru-cache: "npm:^2.0.0"
-  checksum: 10c0/becf01690141cfe5b28a896ee035ba393e3bf3b486fcd542034c706f291c67f7299d03c34fd81a2bd31ec1d2a4701531eda320517f398044435108e751ab8a2f
+  checksum: 10c0/d24dfa08461dfdb8dbca56a7a7a47a91b451f76df4133e779fcaafdd4308de9f74c0787acffa958bebb948f4dc91530df856dce17b609dd30ce66bbbee6c31ac
   languageName: node
   linkType: hard
 
-"@canton-network/core-token-standard-v2@npm:1.2.0":
-  version: 1.2.0
-  resolution: "@canton-network/core-token-standard-v2@npm:1.2.0"
-  dependencies:
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    "@daml/types": "npm:^3.5.2"
-    "@mojotech/json-type-validation": "npm:^3.1.0"
-    lodash: "npm:^4.18.1"
-    openapi-fetch: "npm:^0.17.0"
-    uuid: "npm:^14.0.1"
-    zod: "npm:^4.4.3"
-  checksum: 10c0/c8cda5b85279b58bc60bfc972bd86014aff4a06978898ea2cbe12362c8c6b202d014037382d1aab95c00c33776b0d58c667fa12ae412c0d63b4b96f906e3fb50
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-token-standard@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-token-standard@npm:1.14.0"
-  dependencies:
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    "@daml/types": "npm:^3.5.2"
-    "@mojotech/json-type-validation": "npm:^3.1.0"
-    lodash: "npm:^4.18.1"
-    openapi-fetch: "npm:^0.17.0"
-    uuid: "npm:^14.0.1"
-    zod: "npm:^4.4.3"
-  checksum: 10c0/cbc3da5e811462ea54417ce8392e4172c8f205bc06bee543cc2167ea8c90f82a2c304c032ccf95010097c885f763fd08657fff4bb04c6e4854467c3d2aae7d9a
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-tx-parser@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-tx-parser@npm:1.14.0"
-  dependencies:
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-ledger-proto": "npm:1.13.0"
-    "@canton-network/core-provider-ledger": "npm:1.14.0"
-    "@canton-network/core-splice-client": "npm:1.14.0"
-    "@canton-network/core-token-standard": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    bignumber.js: "npm:^10.0.2"
-    dayjs: "npm:^1.11.21"
-    openapi-fetch: "npm:^0.17.0"
-    pino: "npm:^10.3.1"
-  checksum: 10c0/0c9014671446a8a561ae9ddc069eca15e103d150685c4b592ec9a191ffa78f358f5f3b503843ecf3c88d018ab165ee3b2d701b2dba71778b58d3a96f3cd49b80
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-tx-visualizer@npm:1.13.0":
-  version: 1.13.0
-  resolution: "@canton-network/core-tx-visualizer@npm:1.13.0"
-  dependencies:
-    "@canton-network/core-ledger-proto": "npm:1.13.0"
-    "@types/node": "npm:^25.9.4"
-    camelcase-keys: "npm:^10.0.2"
-  checksum: 10c0/2b84c9028105a7d5cb95a1589770f7c1020a00a67c24d1478c53790b3f8571df0b30b7c0db9e296b15ab77aa54c6d7fcb39f55fef8e2803d1130c7a915880646
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-types@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-types@npm:1.14.0"
-  dependencies:
-    "@daml/types": "npm:^3.5.2"
-    uuid: "npm:^14.0.1"
-    zod: "npm:^4.4.3"
-  checksum: 10c0/a61df0c69a7887923ed4dc8aa77c3cc0960793eede90cfd78753dd84edb47d5aa1e405eeaca5da03eaf89da65a5953cd59ab9c5e337e22b2fe3b75edb716e29c
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-wallet-auth@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-wallet-auth@npm:1.14.0"
-  dependencies:
-    "@canton-network/core-rpc-errors": "npm:1.13.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    jose: "npm:^5.10.0"
-    zod: "npm:^4.4.3"
-  checksum: 10c0/7032c3a0daad7ab6e21135583d21374f868c19f0b52aa87d0f36252883a9aa7318dbac0df5dbf095cef4bc209e28c5bcd81d29d8eba254afe0d3eb3fef4a2be2
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-wallet-dapp-remote-rpc-client@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-wallet-dapp-remote-rpc-client@npm:1.14.0"
-  dependencies:
-    "@canton-network/core-rpc-transport": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-  checksum: 10c0/b307070e6b5640b56cb1edb5dfe54d25b1f17a652336404ebff696584ce3cc229998a43ef016d5408696b061118fddfbef75501ca3e2997b94361a26d0f674e7
-  languageName: node
-  linkType: hard
-
-"@canton-network/core-wallet-dapp-rpc-client@npm:1.14.0":
-  version: 1.14.0
-  resolution: "@canton-network/core-wallet-dapp-rpc-client@npm:1.14.0"
-  dependencies:
-    "@canton-network/core-rpc-transport": "npm:1.14.0"
-    "@canton-network/core-types": "npm:1.14.0"
-  checksum: 10c0/141657cbdd530c2e3798a942c14af2e7b4d1ad04d89638c64a777e817cd9ea5d495f5d0275cfaacd371c4050efa5bf5f593e1330e8864ea795c3ae2e8ec0ab87
-  languageName: node
-  linkType: hard
-
-"@canton-network/wallet-sdk@npm:1.6.0":
+"@canton-network/core-token-standard-v2@npm:1.6.0":
   version: 1.6.0
-  resolution: "@canton-network/wallet-sdk@npm:1.6.0"
+  resolution: "@canton-network/core-token-standard-v2@npm:1.6.0"
   dependencies:
-    "@canton-network/core-acs-reader": "npm:1.22.0"
-    "@canton-network/core-amulet-service": "npm:1.14.0"
-    "@canton-network/core-asyncapi-client": "npm:1.14.0"
-    "@canton-network/core-ledger-client-types": "npm:1.14.0"
-    "@canton-network/core-ledger-proto": "npm:1.13.0"
-    "@canton-network/core-provider-dapp": "npm:1.14.0"
-    "@canton-network/core-provider-ledger": "npm:1.14.0"
-    "@canton-network/core-signing-lib": "npm:1.14.0"
-    "@canton-network/core-splice-client": "npm:1.14.0"
-    "@canton-network/core-splice-provider": "npm:1.14.0"
-    "@canton-network/core-token-standard": "npm:1.14.0"
-    "@canton-network/core-token-standard-service": "npm:1.14.0"
-    "@canton-network/core-token-standard-v2": "npm:1.2.0"
-    "@canton-network/core-tx-parser": "npm:1.14.0"
-    "@canton-network/core-tx-visualizer": "npm:1.13.0"
-    "@canton-network/core-types": "npm:1.14.0"
-    "@canton-network/core-wallet-auth": "npm:1.14.0"
-    decimal.js: "npm:^10.6.0"
-    jose: "npm:^5.10.0"
-    pino: "npm:^10.3.1"
-    pino-pretty: "npm:^13.1.3"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    "@daml/types": "npm:^3.7.0"
+    "@mojotech/json-type-validation": "npm:^3.1.0"
+    openapi-fetch: "npm:^0.17.0"
+  checksum: 10c0/5a2d3c7b31977fcbf925c7227fdd268b66bec8ada41a615b68b45630eff96615abab2eaac5777a873f93d043bdd10d008d94a4b7853c5301b67f721ba47ca3cb
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-token-standard@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-token-standard@npm:1.18.0"
+  dependencies:
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    "@daml/types": "npm:^3.7.0"
+    "@mojotech/json-type-validation": "npm:^3.1.0"
+    openapi-fetch: "npm:^0.17.0"
+  checksum: 10c0/cb39abbf71484038aaa9e3d21019daea461d3b7359c019188f39deeebf869032bbb5d6eee67b9b23bf4dde8184c81a1de16cdcda6db61a91b8543b89b225a27c
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-tx-hashing@npm:1.2.0":
+  version: 1.2.0
+  resolution: "@canton-network/core-tx-hashing@npm:1.2.0"
+  dependencies:
+    "@canton-network/core-ledger-proto": "npm:1.17.0"
+  checksum: 10c0/0314dee16fa4727b5d7ee9cf794fd3c94544bd48fa67efd76042d0b3194aeb6ca4d445bd680438fce2e2c4a7fa9d63b6544b0ef4731750282dbf50dcf297c428
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-tx-parser@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-tx-parser@npm:1.18.0"
+  dependencies:
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-provider-ledger": "npm:1.18.0"
+    "@canton-network/core-token-standard": "npm:1.18.0"
+    "@canton-network/core-token-standard-v2": "npm:1.6.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    bignumber.js: "npm:^11.1.5"
+  checksum: 10c0/b20f07fd64c696093534d097293c20b7aa35dc71f46dc95d1bd0b1941ea800030e6ec1f9d5b0bf176be52e5b08a3e002c8cf9f2dc566d85ab87f04bb7984bb60
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-tx-visualizer@npm:1.17.0":
+  version: 1.17.0
+  resolution: "@canton-network/core-tx-visualizer@npm:1.17.0"
+  dependencies:
+    "@canton-network/core-ledger-proto": "npm:1.17.0"
+    "@canton-network/core-tx-hashing": "npm:1.2.0"
+  checksum: 10c0/4110bfa1ce284f84c0cdb9a5b9fcd1e287da6702baaedd21935823f9ad7ecf25d85568fdc932d6cf2e74dd8a6367c894f604d8e2e83727a97af51e32033eacd0
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-types@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-types@npm:2.4.0"
+  dependencies:
+    "@daml/types": "npm:^3.7.0"
+    zod: "npm:^4.6.7"
+  checksum: 10c0/1bbbbef95922563cb60222b4b45aff5d1e33fe4f0982718418e2d9287d6be0cd4fe242435ba65dd84365ef1d2fd0681543cbeacd9b5153bd3d31ab3132be35bc
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-wallet-auth@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@canton-network/core-wallet-auth@npm:2.4.0"
+  dependencies:
+    "@canton-network/core-rpc-errors": "npm:1.17.0"
+    "@logtape/logtape": "npm:^2.4.1"
+    jose: "npm:^6.2.16"
     typescript-lru-cache: "npm:^2.0.0"
-    uuid: "npm:^14.0.1"
-  checksum: 10c0/06ad452aded79aa265cbd8b403e381a5aaf73386507aa97f032eedc2e398cf9dbd563554b90c02bea3303c5e8e51c1aef47f48ce47fe2623f7db38535e3af692
+    zod: "npm:^4.6.7"
+  checksum: 10c0/2c01f1cba421f0df3020af9ecc110786e050a6e646ac4bd3b49dfcc743175b84e674a04c59a5c0f187fb682ec09dc010a963802165e971ce6f996eb3cce1075a
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-wallet-dapp-remote-rpc-client@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-wallet-dapp-remote-rpc-client@npm:1.18.0"
+  dependencies:
+    "@canton-network/core-rpc-transport": "npm:1.18.0"
+    "@canton-network/core-types": "npm:2.4.0"
+  checksum: 10c0/d7dee1d911ac239b8b84f654105157047734395b45f3c7d702a9aeb5744a75e0794e52fbeffd8020839d60bee966016c25e961f9cbd40c69673bb0f8682c3495
+  languageName: node
+  linkType: hard
+
+"@canton-network/core-wallet-dapp-rpc-client@npm:1.18.0":
+  version: 1.18.0
+  resolution: "@canton-network/core-wallet-dapp-rpc-client@npm:1.18.0"
+  dependencies:
+    "@canton-network/core-rpc-transport": "npm:1.18.0"
+    "@canton-network/core-types": "npm:2.4.0"
+  checksum: 10c0/b2e82fcb400678d8e4e1c7589fc65868f731d6799b1d92bd9165d8d5895d7c676d820e23198e8b100099d3e5dbca9cf40373bb151c4f39ef42d702b48f56f9db
+  languageName: node
+  linkType: hard
+
+"@canton-network/wallet-sdk@npm:1.7.0":
+  version: 1.7.0
+  resolution: "@canton-network/wallet-sdk@npm:1.7.0"
+  dependencies:
+    "@canton-network/core-acs-reader": "npm:1.26.0"
+    "@canton-network/core-amulet-service": "npm:2.4.0"
+    "@canton-network/core-asyncapi-client": "npm:2.4.0"
+    "@canton-network/core-ledger-client-types": "npm:2.4.0"
+    "@canton-network/core-ledger-proto": "npm:1.17.0"
+    "@canton-network/core-provider-dapp": "npm:1.18.0"
+    "@canton-network/core-provider-ledger": "npm:1.18.0"
+    "@canton-network/core-signing-lib": "npm:1.18.0"
+    "@canton-network/core-splice-client": "npm:2.4.0"
+    "@canton-network/core-splice-provider": "npm:1.18.0"
+    "@canton-network/core-token-standard": "npm:1.18.0"
+    "@canton-network/core-token-standard-service": "npm:2.4.0"
+    "@canton-network/core-token-standard-v2": "npm:1.6.0"
+    "@canton-network/core-tx-hashing": "npm:1.2.0"
+    "@canton-network/core-tx-parser": "npm:1.18.0"
+    "@canton-network/core-tx-visualizer": "npm:1.17.0"
+    "@canton-network/core-types": "npm:2.4.0"
+    "@canton-network/core-wallet-auth": "npm:2.4.0"
+    decimal.js: "npm:^10.6.0"
+    pino: "npm:^10.4.0"
+    pino-pretty: "npm:^13.2.0"
+  checksum: 10c0/82ec7243636e82e9669809e6384b255628a925632b5276c84b6b0db2338ed7adfd34ca7f2b0478aa7fdcdce33ab0bf5fb7dd176ba2d7aeef43a96d55727a6eb2
   languageName: node
   linkType: hard
 
@@ -2713,14 +2680,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@daml/types@npm:^3.5.2":
-  version: 3.6.2
-  resolution: "@daml/types@npm:3.6.2"
+"@daml/types@npm:^3.7.0":
+  version: 3.7.4
+  resolution: "@daml/types@npm:3.7.4"
   dependencies:
     "@mojotech/json-type-validation": "npm:^3.1.0"
     "@types/lodash": "npm:^4.5"
     lodash: "npm:^4.5"
-  checksum: 10c0/b6c511326f92fb4cf34a00388ceac8f7eaecb50949982446fcb261664ac57f0d57297d4e630ce2ecb0355bb829a3d494391ca209105536d4da3058e39e5e9b0c
+  checksum: 10c0/ba2b3d998206cbd117a55dbecaa8d1387e7de39fb9574451e433093b25ac2a1aa62b8fdbf1a8caa8b124232e4b950c009e3f508971e1951a048aba27617b700e
   languageName: node
   linkType: hard
 
@@ -5645,6 +5612,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@logtape/logtape@npm:^2.4.1":
+  version: 2.4.3
+  resolution: "@logtape/logtape@npm:2.4.3"
+  checksum: 10c0/2b5fcc1e95c0a8fe68c69755ac2388c55b7e43b494d87dee6e015f74636912c3e52446b61842cafbba4d831c012813e02325469ef81ef373df082538d989e7d6
+  languageName: node
+  linkType: hard
+
 "@lukeed/csprng@npm:^1.0.0":
   version: 1.1.0
   resolution: "@lukeed/csprng@npm:1.1.0"
@@ -8038,8 +8012,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@redstone-finance/canton-connector@workspace:packages/canton-connector"
   dependencies:
-    "@canton-network/core-token-standard-service": "npm:1.14.0"
-    "@canton-network/wallet-sdk": "npm:1.6.0"
+    "@canton-network/core-token-standard-service": "npm:2.4.0"
+    "@canton-network/wallet-sdk": "npm:1.7.0"
     "@redstone-finance/internal-utils": "workspace:*"
     "@redstone-finance/multichain-kit": "workspace:*"
     "@redstone-finance/protocol": "workspace:*"
@@ -12918,15 +12892,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^25.9.4":
-  version: 25.9.9
-  resolution: "@types/node@npm:25.9.9"
-  dependencies:
-    undici-types: "npm:>=7.24.0 <7.24.7"
-  checksum: 10c0/2ba08caa7118af2f2761f2f5db9b6304faf5bd027a2dcb72bf6fcae3dd9e470d17045fec27f89023c02e7d4e0661c6e5877174bd39794bef080db8b35ad4a1ea
-  languageName: node
-  linkType: hard
-
 "@types/parse-path@npm:^7.0.0":
   version: 7.0.3
   resolution: "@types/parse-path@npm:7.0.3"
@@ -14848,14 +14813,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bignumber.js@npm:^10.0.2":
-  version: 10.0.2
-  resolution: "bignumber.js@npm:10.0.2"
-  checksum: 10c0/471a17d851d275e458156d090c028b8851c84389dc41db79b08dd584b4df1e4d24f70b1684705a5974aec6c59dc8511337007e01bd78d8ed8d93e1a541356a7f
-  languageName: node
-  linkType: hard
-
-"bignumber.js@npm:^11.1.4":
+"bignumber.js@npm:^11.1.4, bignumber.js@npm:^11.1.5":
   version: 11.1.5
   resolution: "bignumber.js@npm:11.1.5"
   checksum: 10c0/8e829402c6c190d92becb2495d62581c66f170deae99f43ae859e54cdc586d4375c752131d07f60fcc709b84c9ca4c362623c97f3703629e69792c7bb1def00c
@@ -15439,18 +15397,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"camelcase-keys@npm:^10.0.2":
-  version: 10.0.2
-  resolution: "camelcase-keys@npm:10.0.2"
-  dependencies:
-    camelcase: "npm:^9.0.0"
-    map-obj: "npm:6.0.0"
-    quick-lru: "npm:^7.3.0"
-    type-fest: "npm:^5.4.1"
-  checksum: 10c0/62489bf09baee295eb7afd60cb732dd9774483a877613091480173cca6c83d72daeef1daa6d08e680477628138e2657233520b157d2799877992b9be74e0b6b4
-  languageName: node
-  linkType: hard
-
 "camelcase@npm:^5.3.1":
   version: 5.3.1
   resolution: "camelcase@npm:5.3.1"
@@ -15462,13 +15408,6 @@ __metadata:
   version: 6.3.0
   resolution: "camelcase@npm:6.3.0"
   checksum: 10c0/0d701658219bd3116d12da3eab31acddb3f9440790c0792e0d398f0a520a6a4058018e546862b6fba89d7ae990efaeb97da71e1913e9ebf5a8b5621a3d55c710
-  languageName: node
-  linkType: hard
-
-"camelcase@npm:^9.0.0":
-  version: 9.0.0
-  resolution: "camelcase@npm:9.0.0"
-  checksum: 10c0/7171e1540b9b227cab9d59b7afa05174d14c10268171c18bdf2240eb1485ad6851592f1253ddc291f7ae34caad42c18206d339538965c67fb17fc995c0bb509b
   languageName: node
   linkType: hard
 
@@ -16561,7 +16500,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dayjs@npm:^1.11.12, dayjs@npm:^1.11.21, dayjs@npm:^1.11.5":
+"dayjs@npm:^1.11.12, dayjs@npm:^1.11.5":
   version: 1.11.23
   resolution: "dayjs@npm:1.11.23"
   checksum: 10c0/69ab04bf19c676e44ab50cc2fca223d265f3dafd107151ef3b0f3ad74d360c37caa602abe62f87cb25d90bd9f6bee003698af47df5b0dbf10a998b7b5f3bb3f1
@@ -19016,7 +18955,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fs-extra@npm:^11.1.0, fs-extra@npm:^11.2.0, fs-extra@npm:^11.3.5, fs-extra@npm:^11.3.6":
+"fs-extra@npm:^11.1.0, fs-extra@npm:^11.2.0, fs-extra@npm:^11.3.5":
   version: 11.4.1
   resolution: "fs-extra@npm:11.4.1"
   dependencies:
@@ -21356,10 +21295,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:^5.10.0":
-  version: 5.10.0
-  resolution: "jose@npm:5.10.0"
-  checksum: 10c0/e20d9fc58d7e402f2e5f04e824b8897d5579aae60e64cb88ebdea1395311c24537bf4892f7de413fab1acf11e922797fb1b42269bc8fc65089a3749265ccb7b0
+"jose@npm:^6.2.16":
+  version: 6.2.18
+  resolution: "jose@npm:6.2.18"
+  checksum: 10c0/95144c43dfa0c8206f13f8133ed74ba9106785df81c864d6399af06616ad8fdbdc18937109aac099f560f6159aaf2fe2fca3984a6629c899af396a1e9986008d
   languageName: node
   linkType: hard
 
@@ -22101,7 +22040,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.17.21, lodash@npm:^4.17.23, lodash@npm:^4.18.1, lodash@npm:^4.5":
+"lodash@npm:^4.17.21, lodash@npm:^4.17.23, lodash@npm:^4.5":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
   checksum: 10c0/757228fc68805c59789e82185135cf85f05d0b2d3d54631d680ca79ec21944ec8314d4533639a14b8bcfbd97a517e78960933041a5af17ecb693ec6eecb99a27
@@ -22335,13 +22274,6 @@ __metadata:
   dependencies:
     tmpl: "npm:1.0.5"
   checksum: 10c0/b0e6e599780ce6bab49cc413eba822f7d1f0dfebd1c103eaa3785c59e43e22c59018323cf9e1708f0ef5329e94a745d163fcbb6bff8e4c6742f9be9e86f3500c
-  languageName: node
-  linkType: hard
-
-"map-obj@npm:6.0.0":
-  version: 6.0.0
-  resolution: "map-obj@npm:6.0.0"
-  checksum: 10c0/c6f867873f72f8aaa4962ec70895fa95cd3e0fdcae95e1c240581fe6891fd5cd31ae16d61a6a7b867982a4344679fe5b3763e62e91580652d7d7696a84c97330
   languageName: node
   linkType: hard
 
@@ -24250,6 +24182,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"on-exit-leak-free@npm:^2.1.2":
+  version: 2.1.2
+  resolution: "on-exit-leak-free@npm:2.1.2"
+  checksum: 10c0/faea2e1c9d696ecee919026c32be8d6a633a7ac1240b3b87e944a380e8a11dc9c95c4a1f8fb0568de7ab8db3823e790f12bda45296b1d111e341aad3922a0570
+  languageName: node
+  linkType: hard
+
 "on-finished@npm:^2.4.1, on-finished@npm:~2.4.1":
   version: 2.4.1
   resolution: "on-finished@npm:2.4.1"
@@ -25051,9 +24990,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pino-pretty@npm:^13.1.3":
-  version: 13.1.3
-  resolution: "pino-pretty@npm:13.1.3"
+"pino-pretty@npm:^13.2.0":
+  version: 13.2.0
+  resolution: "pino-pretty@npm:13.2.0"
   dependencies:
     colorette: "npm:^2.0.7"
     dateformat: "npm:^4.6.3"
@@ -25062,15 +25001,15 @@ __metadata:
     help-me: "npm:^5.0.0"
     joycon: "npm:^3.1.1"
     minimist: "npm:^1.2.6"
-    on-exit-leak-free: "npm:^2.1.0"
+    on-exit-leak-free: "npm:^2.1.2"
     pino-abstract-transport: "npm:^3.0.0"
-    pump: "npm:^3.0.0"
-    secure-json-parse: "npm:^4.0.0"
-    sonic-boom: "npm:^4.0.1"
-    strip-json-comments: "npm:^5.0.2"
+    pump: "npm:^3.0.3"
+    secure-json-parse: "npm:^4.1.0"
+    sonic-boom: "npm:^5.0.0"
+    strip-json-comments: "npm:^5.0.3"
   bin:
     pino-pretty: bin.js
-  checksum: 10c0/36fa382521a893290c8f6a5b2ddc28dfb87fda1d161adb6b97d80bf7d24184970d0a7eab6f8ee45c39aff4b2ec3b2e533c756899798adc270010f34ba4411063
+  checksum: 10c0/177ec6c590ac1e626961ca3913aa8ffc9a8e6127d3d099a072dc04027ad74fe90a73f0162c952319c416cfaa362c76a5fedbfe2b96d52c15a44162b78df68a77
   languageName: node
   linkType: hard
 
@@ -25088,9 +25027,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pino@npm:^10.3.1":
-  version: 10.3.1
-  resolution: "pino@npm:10.3.1"
+"pino@npm:^10.4.0":
+  version: 10.4.0
+  resolution: "pino@npm:10.4.0"
   dependencies:
     "@pinojs/redact": "npm:^0.4.0"
     atomic-sleep: "npm:^1.0.0"
@@ -25099,13 +25038,13 @@ __metadata:
     pino-std-serializers: "npm:^7.0.0"
     process-warning: "npm:^5.0.0"
     quick-format-unescaped: "npm:^4.0.3"
-    real-require: "npm:^0.2.0"
+    real-require: "npm:^1.0.0"
     safe-stable-stringify: "npm:^2.3.1"
     sonic-boom: "npm:^4.0.1"
     thread-stream: "npm:^4.0.0"
   bin:
     pino: bin.js
-  checksum: 10c0/ae1c57f2baac85dd5d63a3500746d5ea1cfc4bfcbf356eaec94d42a782eeb80caa4d4614de43a036cf48e2aed46d855a7ff21b126f55a63811def52a894ef937
+  checksum: 10c0/225cb0e450c13ecdc8cd33617f69ebc62d0ae72b4cc4ec3387e58895c623461e6502772cab9afc675a9ec798a4ff9077efba17b70fdc458f11d9404a1eaf090c
   languageName: node
   linkType: hard
 
@@ -25559,6 +25498,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"pump@npm:^3.0.3":
+  version: 3.0.4
+  resolution: "pump@npm:3.0.4"
+  dependencies:
+    end-of-stream: "npm:^1.1.0"
+    once: "npm:^1.3.1"
+  checksum: 10c0/2780e66b5471c19e3e3e1063b84f3f6a3a08367f24c5ed552f98cd5901e6ada27c7ad6495d4244f553fd03b01884a4561933064f053f47c8994d84fd352768ea
+  languageName: node
+  linkType: hard
+
 "punycode.js@npm:^2.3.1":
   version: 2.3.1
   resolution: "punycode.js@npm:2.3.1"
@@ -25640,13 +25589,6 @@ __metadata:
   version: 5.1.1
   resolution: "quick-lru@npm:5.1.1"
   checksum: 10c0/a24cba5da8cec30d70d2484be37622580f64765fb6390a928b17f60cd69e8dbd32a954b3ff9176fa1b86d86ff2ba05252fae55dc4d40d0291c60412b0ad096da
-  languageName: node
-  linkType: hard
-
-"quick-lru@npm:^7.3.0":
-  version: 7.3.0
-  resolution: "quick-lru@npm:7.3.0"
-  checksum: 10c0/28dc8eaadcd489d26917f238ad27a6b09f8fe3a609152b0a4f399d5805094e07b56fe1e8c0d7ade0c11463c31bef329803672effc559601daf160a85f578fd05
   languageName: node
   linkType: hard
 
@@ -26454,10 +26396,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"secure-json-parse@npm:^4.0.0":
-  version: 4.1.0
-  resolution: "secure-json-parse@npm:4.1.0"
-  checksum: 10c0/52b3f8125ea974db1333a5b63e6a1df550c36c0d5f9a263911d6732812bd02e938b30be324dcbbb9da3ef9bf5a84849e0dd911f56544003d3c09e8eee12504de
+"secure-json-parse@npm:^4.1.0":
+  version: 4.1.1
+  resolution: "secure-json-parse@npm:4.1.1"
+  checksum: 10c0/a34c69bc42a9112213f6c79fd9ab227396015b1f3c788fc18b66a8f00f285cfbba4e3b2ca9b8b202ff1268a85fbd92a7d6114f8164ea29a45330d5636db7440f
   languageName: node
   linkType: hard
 
@@ -26947,6 +26889,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sonic-boom@npm:^5.0.0":
+  version: 5.0.2
+  resolution: "sonic-boom@npm:5.0.2"
+  dependencies:
+    atomic-sleep: "npm:^1.0.0"
+  checksum: 10c0/557e2661c67cadf9c4188f3d018c4dbaedd66db6a113d28d4590e538b03f9f3069c4635f973211b9b98ea74e6dfe2b8723b6b9a044378f36b44e9c3ad09d0279
+  languageName: node
+  linkType: hard
+
 "sort-deep-object-arrays@npm:^1.1.2":
   version: 1.1.2
   resolution: "sort-deep-object-arrays@npm:1.1.2"
@@ -27320,7 +27271,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-json-comments@npm:5.0.3, strip-json-comments@npm:^5.0.2":
+"strip-json-comments@npm:5.0.3":
   version: 5.0.3
   resolution: "strip-json-comments@npm:5.0.3"
   checksum: 10c0/daaf20b29f69fb51112698f4a9a662490dbb78d5baf6127c75a0a83c2ac6c078a8c0f74b389ad5e0519d6fc359c4a57cb9971b1ae201aef62ce45a13247791e0
@@ -27331,6 +27282,13 @@ __metadata:
   version: 3.1.1
   resolution: "strip-json-comments@npm:3.1.1"
   checksum: 10c0/9681a6257b925a7fa0f285851c0e613cc934a50661fa7bb41ca9cbbff89686bb4a0ee366e6ecedc4daafd01e83eee0720111ab294366fe7c185e935475ebcecd
+  languageName: node
+  linkType: hard
+
+"strip-json-comments@npm:^5.0.3":
+  version: 5.1.0
+  resolution: "strip-json-comments@npm:5.1.0"
+  checksum: 10c0/71d4d692bc5fd3a717787cfeae7cd0468c0607c2dd22c0e7ffbafad1bc71aa14c8f817cdcf6d0e217b670d386ce8f1451391fc4e880a3cd46b8f562b4c58aa34
   languageName: node
   linkType: hard
 
@@ -27561,13 +27519,6 @@ __metadata:
     string-width: "npm:^4.2.3"
     strip-ansi: "npm:^6.0.1"
   checksum: 10c0/35646185712bb65985fbae5975dda46696325844b78735f95faefae83e86df0a265277819a3e67d189de6e858c509b54e66ca3958ffd51bde56ef1118d455bf4
-  languageName: node
-  linkType: hard
-
-"tagged-tag@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "tagged-tag@npm:1.0.0"
-  checksum: 10c0/91d25c9ffb86a91f20522cefb2cbec9b64caa1febe27ad0df52f08993ff60888022d771e868e6416cf2e72dab68449d2139e8709ba009b74c6c7ecd4000048d1
   languageName: node
   linkType: hard
 
@@ -28280,15 +28231,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"type-fest@npm:^5.4.1":
-  version: 5.9.0
-  resolution: "type-fest@npm:5.9.0"
-  dependencies:
-    tagged-tag: "npm:^1.0.0"
-  checksum: 10c0/9bf14a49454b9b40d9fe85e563a4cf90990bbe7c75958665b72660b4197a905f247be682a7757cac7c8fa60fc0eae32cc8cf51f80a88e15f0a3d4a8ec07eb5b6
-  languageName: node
-  linkType: hard
-
 "type-is@npm:^1.6.18, type-is@npm:~1.6.18":
   version: 1.6.18
   resolution: "type-is@npm:1.6.18"
@@ -28458,13 +28400,6 @@ __metadata:
   version: 0.1.3
   resolution: "uncrypto@npm:0.1.3"
   checksum: 10c0/74a29afefd76d5b77bedc983559ceb33f5bbc8dada84ff33755d1e3355da55a4e03a10e7ce717918c436b4dfafde1782e799ebaf2aadd775612b49f7b5b2998e
-  languageName: node
-  linkType: hard
-
-"undici-types@npm:>=7.24.0 <7.24.7":
-  version: 7.24.6
-  resolution: "undici-types@npm:7.24.6"
-  checksum: 10c0/d9cd8befb643ac904615c280a095ba4240531f6bb4a5e75a22a7483630ca8d3f1016d2ab6ace6ceda1f63b3a2db2fe037fafe121d6917a0187573aa548ff78ca
   languageName: node
   linkType: hard
 
@@ -28763,7 +28698,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"uuid@npm:^14.0.0, uuid@npm:^14.0.1":
+"uuid@npm:^14.0.0":
   version: 14.0.3
   resolution: "uuid@npm:14.0.3"
   bin:
@@ -29395,7 +29330,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^4.1.12, zod@npm:^4.4.3, zod@npm:^4.6.5":
+"zod@npm:^4.1.12, zod@npm:^4.6.5, zod@npm:^4.6.7":
   version: 4.6.7
   resolution: "zod@npm:4.6.7"
   checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b

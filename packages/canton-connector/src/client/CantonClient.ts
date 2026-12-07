@@ -145,6 +145,14 @@ export class CantonClient {
     return await this.requireTransferService().sendAmulet(actAs, recipient, amount);
   }
 
+  async describeTransferContext(actAs: string, recipient: string, amount: number) {
+    return await this.requireTransferService().describeTransferContext(actAs, recipient, amount);
+  }
+
+  async dryRunTransfer(actAs: string, recipient: string, amount: number) {
+    return await this.requireTransferService().dryRunTransfer(actAs, recipient, amount);
+  }
+
   async transfer(toAddress: string, amount: number, signer: TransferSigner) {
     return await this.requireTransferService().transfer(toAddress, amount, signer);
   }
