@@ -2842,7 +2842,8 @@
         "mexc-usdc",
         "mexc-usdt",
         "okx-usdt",
-        "xt-usdt"
+        "xt-usdt",
+        "kraken-eur"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -3275,7 +3276,8 @@
         "lbank_deferred-usdt",
         "mexc-usdt",
         "okx-usdt",
-        "mexc-usdc"
+        "mexc-usdc",
+        "kraken-eur"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -4292,7 +4294,8 @@
         "okx-usdt",
         "xt-usdt",
         "uniswap-v4-monad-usdc-500",
-        "uniswap-v4-monad-wbtc-500"
+        "uniswap-v4-monad-wbtc-500",
+        "bitstamp-usd"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -5967,7 +5970,8 @@
         "okx-usdc",
         "okx-usdt",
         "xt-usdt",
-        "bybit-usdc"
+        "bybit-usdc",
+        "bitrue-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false
