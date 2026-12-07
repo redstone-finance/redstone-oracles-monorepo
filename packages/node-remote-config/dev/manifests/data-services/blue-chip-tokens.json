@@ -43,7 +43,6 @@
     },
     "BTC": {
       "source": [
-        "binance-usd",
         "binance-usdc",
         "bingx-usdc",
         "bingx-usdt",
