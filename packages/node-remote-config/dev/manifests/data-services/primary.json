@@ -6812,6 +6812,23 @@
       },
       "denomination": "other",
       "rateFeed": false
+    },
+    "KNTQ": {
+      "source": [
+        "kraken-eur",
+        "kraken-usd",
+        "lbank_deferred-usdt",
+        "mexc-usdt",
+        "hyperliquid-api-fetcher-usdc-deferred",
+        "aero-cl-elysium-usdc",
+        "aero-cl-elysium-whype",
+        "nest-hyperevm-whype",
+        "project-x-hyperevm-whype-10000",
+        "uniswap-v4-elysium-hype-3000",
+        "uniswap-v4-elysium-whype-8388608"
+      ],
+      "denomination": "USD",
+      "rateFeed": false
     }
   },
   "multiPointPackages": {
