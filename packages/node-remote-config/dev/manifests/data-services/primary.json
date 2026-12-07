@@ -4698,6 +4698,21 @@
       "denomination": "avUSD",
       "rateFeed": true
     },
+    "savUSD_FUNDAMENTAL/USD": {
+      "source": [
+        "usd-based"
+      ],
+      "denomination": "USD",
+      "rateFeed": true
+    },
+    "avUSD": {
+      "source": [
+        "alias"
+      ],
+      "broadcasters": [],
+      "denomination": "USD",
+      "rateFeed": false
+    },
     "JITOSOL": {
       "source": [
         "bullish-usdc",
