@@ -58,7 +58,6 @@ export class SuiContractAdapter implements ContractAdapter {
 
 export class SuiWriteContractAdapter extends SuiContractAdapter implements WriteContractAdapter {
   static contractUpdaterCache = new Map<string, SuiContractUpdater>();
-  static balanceSweepers = new Map<string, SuiBalanceSweeper>();
 
   private readonly txDeliveryMan: TxDeliveryMan;
   private readonly contractUpdater: SuiContractUpdater;
@@ -76,8 +75,13 @@ export class SuiWriteContractAdapter extends SuiContractAdapter implements Write
       },
       "sui-tx-delivery-man"
     );
-    this.contractUpdater = SuiWriteContractAdapter.getContractUpdater(keypair, client, config);
-    SuiWriteContractAdapter.startBalanceSweeper(keypair, client);
+    const balanceSweeper = SuiBalanceSweeper.create(client, keypair);
+    this.contractUpdater = SuiWriteContractAdapter.getContractUpdater(
+      keypair,
+      client,
+      config,
+      balanceSweeper.sweep.bind(balanceSweeper)
+    );
   }
 
   async writePricesFromPayloadToContract(paramsProvider: ContractParamsProvider): Promise<string> {
@@ -104,7 +108,12 @@ export class SuiWriteContractAdapter extends SuiContractAdapter implements Write
     return digest;
   }
 
-  static getContractUpdater(keypair: Keypair, client: SuiClient, config: SuiConfig) {
+  static getContractUpdater(
+    keypair: Keypair,
+    client: SuiClient,
+    config: SuiConfig,
+    onInsufficientFunds: () => Promise<void>
+  ) {
     const cacheKey = [
       keypair.toSuiAddress(),
       config.packageId,
@@ -115,23 +124,11 @@ export class SuiWriteContractAdapter extends SuiContractAdapter implements Write
 
     let updater = cache.get(cacheKey);
     if (!updater) {
-      updater = new SuiContractUpdater(client, keypair, config);
+      updater = new SuiContractUpdater(client, keypair, config, onInsufficientFunds);
       cache.set(cacheKey, updater);
     }
 
     return updater;
-  }
-
-  static startBalanceSweeper(keypair: Keypair, client: SuiClient) {
-    const address = keypair.toSuiAddress();
-    const sweepers = SuiWriteContractAdapter.balanceSweepers;
-
-    if (sweepers.has(address)) {
-      return;
-    }
-    const sweeper = new SuiBalanceSweeper(client, keypair);
-    sweepers.set(address, sweeper);
-    sweeper.start();
   }
 }
 

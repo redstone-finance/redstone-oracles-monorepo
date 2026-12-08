@@ -23,7 +23,11 @@ import {
 
 const UPDATE_START_TIME_MS = 1790080056000;
 const FIRST_ATTEMPT = 0;
+const NEXT_ATTEMPT = 1;
 const GAS_ERROR = "Out of gas";
+const INSUFFICIENT_ADDRESS_BALANCE_ERROR =
+  "Invalid%20withdraw%20reservation:%20Insufficient%20address%20balance%20of%20coin%20type%200x2::sui::SUI";
+const RPC_ERROR = "Connection refused";
 
 describe("SuiContractUpdater", () => {
   let paramsProvider: ContractParamsProvider;
@@ -44,8 +48,33 @@ describe("SuiContractUpdater", () => {
     sut = new SuiContractUpdater(
       client,
       Secp256k1Keypair.generate(),
-      makeSuiConfig({ packageId: PACKAGE_ID, priceAdapterObjectId: ADAPTER_OBJECT_ID })
+      makeSuiConfig({ packageId: PACKAGE_ID, priceAdapterObjectId: ADAPTER_OBJECT_ID }),
+      () => {
+        stubExecution([makePriceWriteEvent(FEED_ID), makePriceWriteEvent(OTHER_FEED_ID)]);
+
+        return Promise.resolve();
+      }
     );
+  });
+
+  it("should let the next attempt write once the insufficient address balance is funded", async () => {
+    signAndExecute.mockRejectedValue(INSUFFICIENT_ADDRESS_BALANCE_ERROR);
+
+    const failedAttempt = await sut.update(paramsProvider, makeContext(), FIRST_ATTEMPT);
+    const nextAttempt = await sut.update(paramsProvider, makeContext(), NEXT_ATTEMPT);
+
+    expect(failedAttempt).toEqual({ success: false, err: INSUFFICIENT_ADDRESS_BALANCE_ERROR });
+    expect(nextAttempt).toEqual({ success: true, ok: { transactionHash: DIGEST } });
+  });
+
+  it("should leave the address balance unfunded on other execution errors", async () => {
+    signAndExecute.mockRejectedValue(RPC_ERROR);
+
+    const failedAttempt = await sut.update(paramsProvider, makeContext(), FIRST_ATTEMPT);
+    const nextAttempt = await sut.update(paramsProvider, makeContext(), NEXT_ATTEMPT);
+
+    expect(failedAttempt).toEqual({ success: false, err: RPC_ERROR });
+    expect(nextAttempt).toEqual({ success: false, err: RPC_ERROR });
   });
 
   it("should return the digest when every feed was written", async () => {

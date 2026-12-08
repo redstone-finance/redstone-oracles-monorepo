@@ -11,15 +11,30 @@ const SWEEP_TX_GAS_BUDGET = MIST_PER_SUI / 100n;
 const MAX_GAS_PAYMENT_OBJECTS = 250;
 
 export class SuiBalanceSweeper {
+  private static readonly sweepers = new Map<string, SuiBalanceSweeper>();
+
   protected readonly logger = loggerFactory("sui-balance-sweeper");
   private timer?: NodeJS.Timeout;
-  private isSweeping = false;
+  private sweeping?: Promise<void>;
 
   constructor(
     private readonly client: SuiClient,
     private readonly keypair: Keypair,
     private readonly intervalMs = SWEEP_INTERVAL_MS
   ) {}
+
+  static create(client: SuiClient, keypair: Keypair) {
+    const address = keypair.toSuiAddress();
+
+    let sweeper = SuiBalanceSweeper.sweepers.get(address);
+    if (!sweeper) {
+      sweeper = new SuiBalanceSweeper(client, keypair);
+      SuiBalanceSweeper.sweepers.set(address, sweeper);
+      sweeper.start();
+    }
+
+    return sweeper;
+  }
 
   start() {
     if (this.timer) {
@@ -36,16 +51,18 @@ export class SuiBalanceSweeper {
   }
 
   async sweep() {
-    if (this.isSweeping) {
-      return;
-    }
-    this.isSweeping = true;
+    this.sweeping ??= this.trySweepCoins().finally(() => {
+      this.sweeping = undefined;
+    });
+
+    return await this.sweeping;
+  }
+
+  private async trySweepCoins() {
     try {
       await this.sweepCoins();
     } catch (e) {
       this.logger.warn(`Failed to sweep coins: ${RedstoneCommon.stringifyError(e)}`);
-    } finally {
-      this.isSweeping = false;
     }
   }
 

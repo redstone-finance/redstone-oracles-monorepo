@@ -12,6 +12,7 @@ import { SuiConfig } from "../config";
 import { SuiPricesContractWriter } from "./SuiPricesContractWriter";
 
 export const MAX_PARALLEL_TRANSACTION_COUNT = 8;
+const INSUFFICIENT_ADDRESS_BALANCE = /insufficient(?:\s|%20)+address(?:\s|%20)+balance/i;
 
 type ExecutedTransaction = NonNullable<
   SuiClientTypes.TransactionResult<{ effects: true; events: true }>["Transaction"]
@@ -24,7 +25,8 @@ export class SuiContractUpdater implements ContractUpdater {
   constructor(
     private readonly client: SuiClient,
     private readonly keypair: Keypair,
-    config: SuiConfig
+    config: SuiConfig,
+    private readonly onInsufficientFunds: () => Promise<void>
   ) {
     this.writer = new SuiPricesContractWriter(client, keypair, config);
   }
@@ -55,7 +57,7 @@ export class SuiContractUpdater implements ContractUpdater {
 
   private async performExecutingTx(tx: Transaction) {
     const date = Date.now();
-    const result = await this.client.signAndExecute(tx, this.keypair);
+    const result = await this.signAndExecute(tx);
 
     if (result.$kind === "FailedTransaction") {
       throw new Error(
@@ -79,6 +81,21 @@ export class SuiContractUpdater implements ContractUpdater {
     }
 
     return txData.digest;
+  }
+
+  private async signAndExecute(tx: Transaction) {
+    try {
+      return await this.client.signAndExecute(tx, this.keypair);
+    } catch (e) {
+      if (INSUFFICIENT_ADDRESS_BALANCE.test(RedstoneCommon.stringifyError(e))) {
+        this.logger.warn(
+          "Insufficient address balance, waiting for onInsufficientFunds before the next attempt"
+        );
+        await this.onInsufficientFunds();
+      }
+
+      throw e;
+    }
   }
 
   private static getStatus(txData: ExecutedTransaction) {
