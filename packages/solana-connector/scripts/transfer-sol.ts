@@ -1,10 +1,5 @@
-import {
-  LAMPORTS_PER_SOL,
-  PublicKey,
-  SystemProgram,
-  TransactionMessage,
-  VersionedTransaction,
-} from "@solana/web3.js";
+import { LAMPORTS_PER_SOL, PublicKey, SystemProgram, TransactionMessage } from "@solana/web3.js";
+import { makeVersionedTransaction } from "../src/client/make-versioned-transaction";
 import { makeConnection, readKeypair } from "./utils";
 
 import "dotenv/config";
@@ -25,7 +20,7 @@ async function transferSol(receiver: string, amount = 0.001) {
     instructions: [ix],
   });
 
-  const tx = new VersionedTransaction(msg.compileToV0Message());
+  const tx = makeVersionedTransaction(msg);
   tx.sign([keypair]);
 
   console.log(await connection.sendTransaction(tx));

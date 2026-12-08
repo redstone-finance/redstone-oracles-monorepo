@@ -4,6 +4,7 @@ import { SolanaClient } from "./SolanaClient";
 
 export const BOUNDARY_SLOT_WALK_LIMIT = 8;
 const TX_FETCHING_BATCH_SIZE = 1000;
+const MAX_SUPPORTED_TRANSACTION_VERSION = 1;
 
 export class SolanaTxScanner {
   private readonly logger = loggerFactory("solana-tx-scanner");
@@ -35,7 +36,7 @@ export class SolanaTxScanner {
 
   private async fetchTransaction({ signature, slot }: ConfirmedSignatureInfo) {
     const tx = await this.client.getTransaction(signature, {
-      maxSupportedTransactionVersion: 0,
+      maxSupportedTransactionVersion: MAX_SUPPORTED_TRANSACTION_VERSION,
     });
     if (!RedstoneCommon.isDefined(tx)) {
       throw new Error(`Could not fetch transaction ${signature} in slot ${slot}`);

@@ -5,13 +5,13 @@ import {
   Transaction,
   TransactionInstruction,
   TransactionMessage,
-  VersionedTransaction,
 } from "@solana/web3.js";
 import prompts from "prompts";
 
 import { RedstoneCommon } from "@redstone-finance/utils";
 import "dotenv/config";
 import path from "path";
+import { makeVersionedTransaction } from "../../src/client/make-versioned-transaction";
 import { PROGRAM_SO_FILE } from "../consts";
 import { makeConnection, readDeployDir, readKeypair } from "../utils";
 import { LEDGER_ACCOUNT, PROGRAM_ID, SQUAD_ADDRESS, TEMP_AUTHORITY } from "./config";
@@ -235,9 +235,9 @@ async function getTx(
     payerKey: payer,
     recentBlockhash: (await connection.getLatestBlockhash()).blockhash,
     instructions: [ix],
-  }).compileToV0Message(addressLookupTableAccounts);
+  });
 
-  return new VersionedTransaction(message);
+  return makeVersionedTransaction(message, addressLookupTableAccounts);
 }
 
 function getInstruction(squad: SquadsMultisig, instructionType: InstructionType) {

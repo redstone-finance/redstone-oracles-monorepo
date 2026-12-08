@@ -1,10 +1,6 @@
-import {
-  PublicKey,
-  TransactionInstruction,
-  TransactionMessage,
-  VersionedTransaction,
-} from "@solana/web3.js";
+import { PublicKey, TransactionInstruction, TransactionMessage } from "@solana/web3.js";
 import "dotenv/config";
+import { makeVersionedTransaction } from "../../src/client/make-versioned-transaction";
 import { BPF_UPGRADEABLE_LOADER } from "../consts";
 import { makeConnection } from "../utils";
 import { LEDGER_ACCOUNT, makeSquads } from "./config";
@@ -42,7 +38,7 @@ async function main(buffer: PublicKey, recipient: PublicKey) {
     instructions: [vix],
   });
 
-  const tx = new VersionedTransaction(message.compileToV0Message());
+  const tx = makeVersionedTransaction(message);
   await ledger.signTransaction(tx);
 
   console.log(await connection.sendTransaction(tx));

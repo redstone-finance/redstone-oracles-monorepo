@@ -1,10 +1,5 @@
-import {
-  Connection,
-  PublicKey,
-  TransactionInstruction,
-  TransactionMessage,
-  VersionedTransaction,
-} from "@solana/web3.js";
+import { Connection, PublicKey, TransactionInstruction, TransactionMessage } from "@solana/web3.js";
+import { makeVersionedTransaction } from "../../src/client/make-versioned-transaction";
 import { BPF_UPGRADEABLE_LOADER } from "../consts";
 
 export function createSetUpgradeAuthority(
@@ -59,5 +54,5 @@ export async function createSetUpgradeAuthorityTx(
     instructions: [ix],
   });
 
-  return new VersionedTransaction(message.compileToV0Message());
+  return makeVersionedTransaction(message);
 }

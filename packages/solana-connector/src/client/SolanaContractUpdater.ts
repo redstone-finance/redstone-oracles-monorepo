@@ -12,7 +12,6 @@ import {
   LAMPORTS_PER_SOL,
   TransactionInstruction,
   TransactionMessage,
-  VersionedTransaction,
 } from "@solana/web3.js";
 import { MICRO_LAMPORTS_PER_LAMPORT, SolanaConfig } from "../config";
 import { AggressiveSolanaGasOracle } from "../gas-oracles/AggressiveSolanaGasOracle";
@@ -21,6 +20,7 @@ import { RegularSolanaGasOracle } from "../gas-oracles/RegularSolanaGasOracle";
 import { PriceAdapterContract } from "../price_adapter/PriceAdapterContract";
 import { SolanaRustSdkErrroHandler } from "../price_adapter/SolanaRustSdkErrorHandler";
 import { getRecentBlockhash } from "./get-recent-blockhash";
+import { makeVersionedTransaction } from "./make-versioned-transaction";
 import { SOLANA_SLOT_TIME_INTERVAL_MS } from "./SolanaBlockNumberProvider";
 import { SolanaClient } from "./SolanaClient";
 import { SolanaTxSender } from "./SolanaTxSender";
@@ -147,7 +147,7 @@ export class SolanaContractUpdater implements ContractUpdater {
       computeUnits,
       recentBlockhash
     );
-    const tx = new VersionedTransaction(message.compileToV0Message());
+    const tx = makeVersionedTransaction(message);
     tx.sign([this.keypair]);
 
     return tx;

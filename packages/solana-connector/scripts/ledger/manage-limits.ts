@@ -1,7 +1,8 @@
 import { BN } from "@coral-xyz/anchor";
-import { PublicKey, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
+import { PublicKey, TransactionMessage } from "@solana/web3.js";
 import { getNttProgram, NTT } from "@wormhole-foundation/sdk-solana-ntt";
 import "dotenv/config";
+import { makeVersionedTransaction } from "../../src/client/make-versioned-transaction";
 import { makeConnection } from "../utils";
 import { LEDGER_ACCOUNT, SQUAD_ADDRESS } from "./config";
 import { makeSolana } from "./ledger-utils";
@@ -63,7 +64,7 @@ async function main(nttId: string, inboundLimit: number, outboundLimit: number) 
     instructions: [ix],
   });
 
-  const tx = new VersionedTransaction(msg.compileToV0Message());
+  const tx = makeVersionedTransaction(msg);
 
   await solanaLedger.signTransaction(tx);
 

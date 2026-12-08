@@ -1,5 +1,6 @@
-import { PublicKey, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
+import { PublicKey, TransactionMessage } from "@solana/web3.js";
 import "dotenv/config";
+import { makeVersionedTransaction } from "../../src/client/make-versioned-transaction";
 import { makeConnection } from "../utils";
 import { LEDGER_ACCOUNT, SQUAD_ADDRESS } from "./config";
 import { makeSolana } from "./ledger-utils";
@@ -13,12 +14,12 @@ async function executeConfigTx(squadAddress: PublicKey) {
 
   const ix = await squadUtils.executeConfig(publicKey, undefined);
 
-  const tx = new VersionedTransaction(
+  const tx = makeVersionedTransaction(
     new TransactionMessage({
       payerKey: publicKey,
       recentBlockhash: (await connection.getLatestBlockhash()).blockhash,
       instructions: [ix],
-    }).compileToV0Message()
+    })
   );
 
   await solanaLedger.signTransaction(tx);

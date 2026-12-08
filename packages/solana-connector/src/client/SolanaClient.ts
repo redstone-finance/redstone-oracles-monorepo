@@ -1,3 +1,4 @@
+import { utils } from "@coral-xyz/anchor";
 import {
   AccountInfo,
   Commitment,
@@ -8,14 +9,14 @@ import {
   Keypair,
   LAMPORTS_PER_SOL,
   PublicKey,
-  sendAndConfirmTransaction,
+  sendAndConfirmRawTransaction,
   SendOptions,
   SignaturesForAddressOptions,
   SystemProgram,
-  Transaction,
   TransactionMessage,
   VersionedTransaction,
 } from "@solana/web3.js";
+import { makeVersionedTransaction } from "./make-versioned-transaction";
 import { SolanaBlockNumberProvider } from "./SolanaBlockNumberProvider";
 
 export class SolanaClient {
@@ -129,15 +130,19 @@ export class SolanaClient {
   }
 
   async transfer(from: Keypair, toAddress: string, amountInSol: number) {
-    const transaction = new Transaction().add(
-      SystemProgram.transfer({
-        fromPubkey: from.publicKey,
-        toPubkey: new PublicKey(toAddress),
-        lamports: Math.round(amountInSol * LAMPORTS_PER_SOL),
-      })
+    const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash();
+    const transaction = SolanaClient.buildTransferTransaction(
+      from,
+      new PublicKey(toAddress),
+      Math.round(amountInSol * LAMPORTS_PER_SOL),
+      blockhash
     );
 
-    await sendAndConfirmTransaction(this.connection, transaction, [from]);
+    await sendAndConfirmRawTransaction(this.connection, Buffer.from(transaction.serialize()), {
+      signature: utils.bytes.bs58.encode(transaction.signatures[0]),
+      blockhash,
+      lastValidBlockHeight,
+    });
   }
 
   static buildTransferTransaction(
@@ -152,9 +157,9 @@ export class SolanaClient {
       instructions: [
         SystemProgram.transfer({ fromPubkey: from.publicKey, toPubkey: to, lamports }),
       ],
-    }).compileToV0Message();
+    });
 
-    const transaction = new VersionedTransaction(message);
+    const transaction = makeVersionedTransaction(message);
     transaction.sign([from]);
 
     return transaction;

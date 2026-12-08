@@ -11,6 +11,7 @@ import {
 } from "@solana/web3.js";
 import { SolanaClient } from "./SolanaClient";
 import { getRecentBlockhash } from "./get-recent-blockhash";
+import { makeVersionedTransaction } from "./make-versioned-transaction";
 
 export class AnchorReadonlyProvider implements Provider {
   readonly connection: Connection;
@@ -52,13 +53,13 @@ export class AnchorReadonlyProvider implements Provider {
     tx.feePayer = await this.findSomeAccountWithSol();
     const instructions = TransactionMessage.decompile(tx.compileMessage()).instructions;
 
-    const messageV0 = new TransactionMessage({
+    const message = new TransactionMessage({
       payerKey: tx.feePayer,
       recentBlockhash: tx.recentBlockhash,
       instructions,
-    }).compileToV0Message();
+    });
 
-    return new VersionedTransaction(messageV0);
+    return makeVersionedTransaction(message);
   }
 
   async findSomeAccountWithSol() {
