@@ -5,19 +5,35 @@ import { RedstonePayload, SignedDataPackage } from "@redstone-finance/protocol";
 import { RedstoneCommon } from "@redstone-finance/utils";
 import { addContractWait } from "../helpers/add-contract-wait.js";
 
+export type WrappableContract = {
+  populateTransaction?: PopulateTransactions;
+  callStatic?: object;
+  callStaticWithData?: (
+    functionName: string,
+    args: unknown[],
+    dataToAppend: string
+  ) => Promise<unknown>;
+};
+
+export type WrappedContract<C extends WrappableContract> = Omit<
+  C,
+  "populateTransaction" | "callStaticWithData"
+> & {
+  populateTransaction: NonNullable<C["populateTransaction"]>;
+  callStaticWithData: NonNullable<C["callStatic"]>;
+};
+
+type PopulateTransactions = Record<
+  string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- narrower parameters stop concretely typed contract methods from satisfying the index signature
+  (...args: any[]) => Promise<{ to?: string; data?: string }>
+>;
+
 interface OverwriteFunctionArgs<T extends Contract> {
   wrappedContract: T;
   contract: T;
   functionName: string;
 }
-
-export type PopulatableContract = {
-  populateTransaction: Record<
-    string,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- narrower parameters stop concretely typed contract methods from satisfying the index signature
-    (...args: any[]) => Promise<{ to?: string; data?: string }>
-  >;
-};
 
 export abstract class BaseWrapper<T extends Contract> {
   protected contract!: T;
@@ -75,13 +91,13 @@ export abstract class BaseWrapper<T extends Contract> {
   }
 
   overwriteEthersContract(contract: T): T;
-  overwriteEthersContract<C extends PopulatableContract>(contract: C): C;
-  overwriteEthersContract(contract: T | PopulatableContract): T | PopulatableContract {
+  overwriteEthersContract<C extends WrappableContract>(contract: C): WrappedContract<C>;
+  overwriteEthersContract(contract: T | WrappableContract) {
     if ("functions" in contract) {
       return this.overwriteV5Contract(contract);
     }
 
-    return this.wrapPopulatableContract(contract);
+    return this.wrapContract(contract);
   }
 
   private overwriteV5Contract(contract: T): T {
@@ -110,28 +126,6 @@ export abstract class BaseWrapper<T extends Contract> {
     });
 
     return wrappedContract;
-  }
-
-  private wrapPopulatableContract<C extends PopulatableContract>(contract: C) {
-    const populateTransaction = new Proxy(
-      {},
-      {
-        get:
-          (_target, functionName: string) =>
-          async (...args: unknown[]) => {
-            const originalTx = await contract.populateTransaction[functionName](...args);
-            RedstoneCommon.assert(
-              RedstoneCommon.isDefined(originalTx.data),
-              `populateTransaction.${functionName} returned no calldata`
-            );
-            const dataToAppend = await this.getBytesDataForAppending();
-
-            return { ...originalTx, data: originalTx.data + dataToAppend };
-          },
-      }
-    );
-
-    return { ...contract, populateTransaction };
   }
 
   private overwritePopulateTransaction({
@@ -203,5 +197,50 @@ export abstract class BaseWrapper<T extends Contract> {
 
   getMetadataTimestamp(): number {
     return this.explicitMetadataTimestamp ?? Date.now();
+  }
+
+  private wrapContract<C extends WrappableContract>(contract: C) {
+    const populateTransaction = new Proxy(
+      {},
+      {
+        get:
+          (_target, functionName: string) =>
+          async (...args: unknown[]) => {
+            RedstoneCommon.assert(
+              RedstoneCommon.isDefined(contract.populateTransaction),
+              `populateTransaction.${functionName} needs a contract with populateTransaction`
+            );
+            const originalTx = await contract.populateTransaction[functionName](...args);
+            RedstoneCommon.assert(
+              RedstoneCommon.isDefined(originalTx.data),
+              `populateTransaction.${functionName} returned no calldata`
+            );
+            const dataToAppend = await this.getBytesDataForAppending();
+
+            return { ...originalTx, data: originalTx.data + dataToAppend };
+          },
+      }
+    );
+    const callStaticWithData = new Proxy(
+      {},
+      {
+        get:
+          (_target, functionName: string) =>
+          async (...args: unknown[]) => {
+            RedstoneCommon.assert(
+              RedstoneCommon.isDefined(contract.callStaticWithData),
+              `callStaticWithData.${functionName} needs a contract with callStaticWithData`
+            );
+
+            return await contract.callStaticWithData(
+              functionName,
+              args,
+              await this.getBytesDataForAppending()
+            );
+          },
+      }
+    );
+
+    return { ...contract, populateTransaction, callStaticWithData };
   }
 }
