@@ -5985,22 +5985,6 @@
       "denomination": "USD",
       "rateFeed": false
     },
-    "FGNX_EOD": {
-      "source": [
-        "financialmodelingprep-eod-deferred",
-        "twelve-data-stocks-eod-deferred"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
-    "FGNXP_EOD": {
-      "source": [
-        "financialmodelingprep-eod-deferred",
-        "twelve-data-stocks-eod-deferred"
-      ],
-      "denomination": "USD",
-      "rateFeed": false
-    },
     "FGC_EOD": {
       "source": [
         "polygon-eod-deferred",
