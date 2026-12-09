@@ -215,6 +215,14 @@
         "rwa"
       ]
     },
+    "USDTWD_FX": {
+      "source": [],
+      "denomination": "TWD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
     "BRL_FX": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -13868,10 +13876,6 @@
         "upperClampPercent": 0.1,
         "includePrimaryInMedian": true
       },
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "KRW",
       "rateFeed": false,
       "types": [
@@ -13888,10 +13892,6 @@
         "upperClampPercent": 0.1,
         "includePrimaryInMedian": true
       },
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "KRW",
       "rateFeed": false,
       "types": [
@@ -13908,10 +13908,6 @@
         "upperClampPercent": 0.1,
         "includePrimaryInMedian": true
       },
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "KRW",
       "rateFeed": false,
       "types": [
@@ -13928,12 +13924,88 @@
         "upperClampPercent": 0.1,
         "includePrimaryInMedian": true
       },
+      "denomination": "KRW",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
+    "KODEX200_PERP": {
+      "source": [],
+      "priceAggregator": "constantWeightMedian",
+      "customWeightsForWeightedMedian": {
+        "ws-perp-binance-usdt": 2
+      },
+      "denomination": "USD",
+      "rateFeed": false,
       "broadcasters": [
         "influx",
         "s3"
       ],
-      "denomination": "KRW",
+      "types": [
+        "rwa"
+      ]
+    },
+    "SAMSUNG_EM_PERP": {
+      "source": [],
+      "priceAggregator": "constantWeightMedian",
+      "customWeightsForWeightedMedian": {
+        "ws-perp-binance-usdt": 2
+      },
+      "denomination": "USD",
       "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
+    },
+    "NAVER_PERP": {
+      "source": [],
+      "priceAggregator": "constantWeightMedian",
+      "customWeightsForWeightedMedian": {
+        "ws-perp-binance-usdt": 2
+      },
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
+    },
+    "LG_ELECTRONICS_PERP": {
+      "source": [],
+      "priceAggregator": "constantWeightMedian",
+      "customWeightsForWeightedMedian": {
+        "ws-perp-binance-usdt": 2
+      },
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
+    },
+    "HANMI_PERP": {
+      "source": [],
+      "priceAggregator": "constantWeightMedian",
+      "customWeightsForWeightedMedian": {
+        "ws-perp-binance-usdt": 2
+      },
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
       "types": [
         "rwa"
       ]
