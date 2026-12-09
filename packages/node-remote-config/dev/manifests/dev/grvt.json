@@ -270,6 +270,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_TSLA": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:TSLA_MARK_1": {
       "source": [
         "grvt-calculator"

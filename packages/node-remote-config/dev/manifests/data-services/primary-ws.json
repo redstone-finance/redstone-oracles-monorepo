@@ -21086,6 +21086,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_TSLA": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:TSLA_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21136,6 +21147,17 @@
     "GRVT_FAIR_AAOI_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_AAOI": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21202,6 +21224,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_AAPL": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:AAPL_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21252,6 +21285,17 @@
     "GRVT_FAIR_AMAT_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_AMAT": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21318,6 +21362,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_AMD": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:AMD_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21368,6 +21423,17 @@
     "GRVT_FAIR_AMZN_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_AMZN": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21434,6 +21500,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_ARM": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:ARM_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21484,6 +21561,17 @@
     "GRVT_FAIR_ASML_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_ASML": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21550,6 +21638,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_ASTS": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:ASTS_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21600,6 +21699,17 @@
     "GRVT_FAIR_AVGO_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_AVGO": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21666,6 +21776,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_AXTI": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:AXTI_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21716,6 +21837,17 @@
     "GRVT_FAIR_BABA_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_BABA": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21782,6 +21914,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_BBX": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:BBX_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21832,6 +21975,17 @@
     "GRVT_FAIR_BE_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_BE": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -21898,6 +22052,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_BMNR": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:BMNR_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -21948,6 +22113,17 @@
     "GRVT_FAIR_BRKB_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_BRKB": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22014,6 +22190,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_BX": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:BX_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22064,6 +22251,17 @@
     "GRVT_FAIR_BZ_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_BZ": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22130,6 +22328,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_CBRS": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:CBRS_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22180,6 +22389,17 @@
     "GRVT_FAIR_CL_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_CL": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22246,6 +22466,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_COHR": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:COHR_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22296,6 +22527,17 @@
     "GRVT_FAIR_COIN_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_COIN": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22362,6 +22604,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_COPPER": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:COPPER_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22412,6 +22665,17 @@
     "GRVT_FAIR_CRCL_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_CRCL": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22478,6 +22742,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_CRDO": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:CRDO_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22528,6 +22803,17 @@
     "GRVT_FAIR_CRM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_CRM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22594,6 +22880,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_CRWD": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:CRWD_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22644,6 +22941,17 @@
     "GRVT_FAIR_CRWV_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_CRWV": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22710,6 +23018,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_CSCO": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:CSCO_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22760,6 +23079,17 @@
     "GRVT_FAIR_DELL_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_DELL": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22826,6 +23156,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_DIS": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:DIS_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22876,6 +23217,17 @@
     "GRVT_FAIR_DRAM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_DRAM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -22942,6 +23294,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_EWJ": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:EWJ_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -22992,6 +23355,17 @@
     "GRVT_FAIR_EWT_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_EWT": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23058,6 +23432,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_EWY": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:EWY_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23108,6 +23493,17 @@
     "GRVT_FAIR_EWZ_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_EWZ": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23174,6 +23570,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_FLNC": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:FLNC_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23224,6 +23631,17 @@
     "GRVT_FAIR_GLW_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_GLW": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23290,6 +23708,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_GOOGL": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:GOOGL_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23340,6 +23769,17 @@
     "GRVT_FAIR_GS_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_GS": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23406,6 +23846,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_HD": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:HD_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23456,6 +23907,17 @@
     "GRVT_FAIR_HOOD_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_HOOD": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23522,6 +23984,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_HYUNDAI": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:HYUNDAI_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23572,6 +24045,17 @@
     "GRVT_FAIR_IBM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_IBM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23638,6 +24122,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_INTC": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:INTC_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23688,6 +24183,17 @@
     "GRVT_FAIR_IREN_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_IREN": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23754,6 +24260,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_IWM": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:IWM_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23804,6 +24321,17 @@
     "GRVT_FAIR_JPM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_JPM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23870,6 +24398,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_KORU": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:KORU_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -23920,6 +24459,17 @@
     "GRVT_FAIR_KSTR_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_KSTR": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -23986,6 +24536,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_LITE": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:LITE_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24036,6 +24597,17 @@
     "GRVT_FAIR_LLY_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_LLY": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24102,6 +24674,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_META": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:META_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24152,6 +24735,17 @@
     "GRVT_FAIR_MINIMAX_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_MINIMAX": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24218,6 +24812,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_MRNA": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:MRNA_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24268,6 +24873,17 @@
     "GRVT_FAIR_MRVL_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_MRVL": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24334,6 +24950,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_MSFT": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:MSFT_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24384,6 +25011,17 @@
     "GRVT_FAIR_MSTR_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_MSTR": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24450,6 +25088,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_MU": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:MU_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24500,6 +25149,17 @@
     "GRVT_FAIR_NBIS_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_NBIS": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24566,6 +25226,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_NFLX": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:NFLX_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24616,6 +25287,17 @@
     "GRVT_FAIR_NOK_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_NOK": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24682,6 +25364,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_NOW": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:NOW_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24732,6 +25425,17 @@
     "GRVT_FAIR_NVDA_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_NVDA": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24798,6 +25502,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_NVO": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:NVO_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24848,6 +25563,17 @@
     "GRVT_FAIR_ONDS_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_ONDS": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -24914,6 +25640,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_ORCL": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:ORCL_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -24964,6 +25701,17 @@
     "GRVT_FAIR_PAYP_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_PAYP": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25030,6 +25778,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_PLTR": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:PLTR_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25080,6 +25839,17 @@
     "GRVT_FAIR_QCOM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_QCOM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25146,6 +25916,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_QNTX": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:QNTX_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25196,6 +25977,17 @@
     "GRVT_FAIR_QQQ_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_QQQ": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25262,6 +26054,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_RKLB": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:RKLB_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25312,6 +26115,17 @@
     "GRVT_FAIR_SAMSUNG_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_SAMSUNG": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25378,6 +26192,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_SKHY": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:SKHY_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25428,6 +26253,17 @@
     "GRVT_FAIR_SKHYNIX_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_SKHYNIX": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25494,6 +26330,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_SMCI": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:SMCI_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25544,6 +26391,17 @@
     "GRVT_FAIR_SNDK_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_SNDK": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25610,6 +26468,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_SOXL": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:SOXL_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25660,6 +26529,17 @@
     "GRVT_FAIR_SPACEX_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_SPACEX": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25726,6 +26606,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_SPY": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:SPY_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25776,6 +26667,17 @@
     "GRVT_FAIR_SQQQ_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_SQQQ": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25842,6 +26744,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_STRC": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:STRC_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -25892,6 +26805,17 @@
     "GRVT_FAIR_STXX_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_STXX": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -25958,6 +26882,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_TQQQ": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:TQQQ_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26008,6 +26943,17 @@
     "GRVT_FAIR_TSM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_TSM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -26074,6 +27020,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_UBER": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:UBER_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26124,6 +27081,17 @@
     "GRVT_FAIR_URNM_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_URNM": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -26190,6 +27158,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_USAR": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:USAR_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26240,6 +27219,17 @@
     "GRVT_FAIR_UVXY_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_UVXY": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -26306,6 +27296,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_V": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:V_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26356,6 +27357,17 @@
     "GRVT_FAIR_WDC_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_WDC": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -26422,6 +27434,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_WMT": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:WMT_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26472,6 +27495,17 @@
     "GRVT_FAIR_XAG_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_XAG": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -26538,6 +27572,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_XAU": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:XAU_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26588,6 +27633,17 @@
     "GRVT_FAIR_XLE_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_XLE": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
@@ -26654,6 +27710,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_XPD": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:XPD_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26712,6 +27779,17 @@
       ],
       "rateFeed": false
     },
+    "GRVT_IMPACT_XPT": {
+      "source": [
+        "ws-grvt"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
     "grvt:XPT_MARK_1": {
       "source": [
         "grvt-calculator"
@@ -26762,6 +27840,17 @@
     "GRVT_FAIR_NATGAS_EMA_30S": {
       "source": [
         "ema"
+      ],
+      "denomination": "USD",
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "rateFeed": false
+    },
+    "GRVT_IMPACT_NATGAS": {
+      "source": [
+        "ws-grvt"
       ],
       "denomination": "USD",
       "broadcasters": [
