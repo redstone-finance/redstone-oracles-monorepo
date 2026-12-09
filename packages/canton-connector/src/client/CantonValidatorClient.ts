@@ -32,7 +32,14 @@ export class CantonValidatorClient {
   constructor(private readonly api: ValidatorCantonApi) {}
 
   async getWalletPartyId(): Promise<string> {
-    const { party_id } = await this.api.get<UserStatusResponse>("/v0/wallet/user-status");
+    // The validator answers 200 with an empty party_id for a token user without a wallet
+    const { party_id, user_onboarded } =
+      await this.api.get<UserStatusResponse>("/v0/wallet/user-status");
+    if (!user_onboarded || !party_id) {
+      throw new Error(
+        "The token user has no wallet on the validator (user_onboarded=false); check the wallet client configuration"
+      );
+    }
 
     return party_id;
   }

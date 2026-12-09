@@ -6,6 +6,7 @@ import {
   API_TYPE_SCAN_PROXY,
   API_TYPE_VALIDATOR,
   CantonApi,
+  CantonApiSetup,
   TokenProvider,
 } from "./CantonApi";
 import { CantonClient, JsonCantonApi } from "./CantonClient";
@@ -28,7 +29,7 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
   protected override chainType = ChainTypeEnum.enum.canton;
   protected override telemetryOpNormalizer = new CantonRpcOpNormalizer();
   private tokenProviders: Record<string, TokenProvider | undefined> = {};
-  private defaultClientId = "DEFAULT_CLIENT_ID";
+  private defaultClientId?: string;
   private walletClientId?: string;
   private shouldBuildTransferService = false;
 
@@ -97,11 +98,11 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
     const validatorApi = apis[API_TYPE_VALIDATOR]?.at(0);
 
     const scanApiClient =
-      scanApi && scanApiProxy?.clientId
+      scanApi && scanApiProxy
         ? new ScanCantonApi(
             scanApiProxy.baseUrl,
             scanApi.baseUrl,
-            this.tokenProviders[scanApiProxy.clientId]
+            this.resolveTokenProvider(scanApiProxy)
           )
         : undefined;
 
@@ -112,23 +113,19 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
     return this.makeMultiExecutor(
       (url) => {
         const jsonApi = CantonApi.parseUrl(url); // is eligible
-        const clientId = jsonApi.clientId ?? this.defaultClientId;
-        if (!clientId) {
-          throw new Error(`Client id is required for ${RedstoneCommon.stringify(jsonApi)}`);
-        }
 
         const transferService =
           this.shouldBuildTransferService && validatorApi && walletTokenProvider
             ? new CantonTransferService({
                 ledgerJsonApiUrl: jsonApi.baseUrl,
                 validatorApiUrl: validatorApi.baseUrl,
-                getLedgerToken: this.tokenProviders[clientId] ?? walletTokenProvider,
+                getLedgerToken: this.findTokenProvider(jsonApi) ?? walletTokenProvider,
                 getWalletToken: walletTokenProvider,
               })
             : undefined;
 
         return new CantonClient(
-          new JsonCantonApi(jsonApi.baseUrl, this.tokenProviders[clientId]),
+          new JsonCantonApi(jsonApi.baseUrl, this.resolveTokenProvider(jsonApi)),
           chainIdToNetwork(chainId),
           scanApiClient,
           transferService
@@ -164,12 +161,35 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
     const apis = this.splitUrls()[API_TYPE_VALIDATOR];
     const validatorApi = apis?.at(0);
 
-    if (!validatorApi?.clientId) {
+    if (!validatorApi) {
       return undefined;
     }
 
     return new CantonValidatorClient(
-      new ValidatorCantonApi(validatorApi.baseUrl, this.tokenProviders[validatorApi.clientId])
+      new ValidatorCantonApi(validatorApi.baseUrl, this.resolveTokenProvider(validatorApi))
     );
+  }
+
+  private findTokenProvider(api: CantonApiSetup) {
+    const clientId = api.clientId ?? this.defaultClientId;
+
+    return clientId ? this.tokenProviders[clientId] : undefined;
+  }
+
+  private resolveTokenProvider(api: CantonApiSetup) {
+    if (!this.defaultClientId) {
+      return undefined; // no auth configured (localnet?): requests go out without a token
+    }
+    const tokenProvider = this.findTokenProvider(api);
+    if (tokenProvider) {
+      return tokenProvider;
+    }
+
+    const configured = Object.keys(this.tokenProviders).join(", ");
+    const error = new Error(
+      `Keycloak client "${api.clientId}" required by ${api.baseUrl} is not configured (configured: ${configured})`
+    );
+
+    return () => Promise.reject(error);
   }
 }
