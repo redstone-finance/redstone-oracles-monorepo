@@ -1,0 +1,18 @@
+diff --git a/source/agent.js b/source/agent.js
+index b2b1cff89ab2cb24dde58de70157e43e96359e15..8bf2a3ea0bbaabcf9b9049032fd818dcfea6f735 100644
+--- a/source/agent.js
++++ b/source/agent.js
+@@ -348,6 +348,13 @@ class Agent extends EventEmitter {
+ 					session[kCurrentStreamsCount] = 0;
+ 					session[kGracefullyClosing] = false;
+ 
++					// RedStone patch: after a GOAWAY Node closes the session, but it is not destroyed while streams
++					// are open, so it would still be picked for new requests. On Node 24.22+ such a request emits
++					// ERR_HTTP2_GOAWAY_SESSION twice on the ClientRequest and got leaves the second one unhandled.
++					session.once('goaway', () => {
++						session[kGracefullyClosing] = true;
++					});
++
+ 					const isFree = () => session[kCurrentStreamsCount] < session.remoteSettings.maxConcurrentStreams;
+ 					let wasFree = true;
+ 
