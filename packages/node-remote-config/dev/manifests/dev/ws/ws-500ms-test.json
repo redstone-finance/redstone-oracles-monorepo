@@ -14832,19 +14832,6 @@
         "crypto"
       ]
     },
-    "VIC": {
-      "source": [
-        "bingx_deferred-usdt",
-        "mexc_deferred-usdt",
-        "ws-spot-bybit-usdt",
-        "ws-spot-gate-usdt"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
     "OPEN": {
       "source": [
         "lbank_deferred-usdt",
@@ -16253,26 +16240,6 @@
         "crypto"
       ]
     },
-    "STORJ_INDEX.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "STORJ_MARK.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
     "AIA_INDEX.BE": {
       "source": [
         "ws-extended-rfq"
@@ -17117,26 +17084,6 @@
         "crypto"
       ]
     },
-    "VIC_INDEX.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "VIC_MARK.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
     "OPEN_INDEX.BE": {
       "source": [
         "ws-extended-rfq"
@@ -17333,28 +17280,6 @@
       ],
       "denomination": "USD",
       "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "PTB_INDEX.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "broadcasters": [],
-      "types": [
-        "crypto"
-      ]
-    },
-    "PTB_MARK.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "broadcasters": [],
       "types": [
         "crypto"
       ]
@@ -17792,26 +17717,6 @@
       ]
     },
     "kNOT_MARK.BE": {
-      "source": [
-        "kilo-price"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "kPTB_INDEX.BE": {
-      "source": [
-        "kilo-price"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "kPTB_MARK.BE": {
       "source": [
         "kilo-price"
       ],
@@ -20169,26 +20074,6 @@
       ]
     },
     "ERA_MARK.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "JCT_INDEX.BE": {
-      "source": [
-        "ws-extended-rfq"
-      ],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "crypto"
-      ]
-    },
-    "JCT_MARK.BE": {
       "source": [
         "ws-extended-rfq"
       ],
