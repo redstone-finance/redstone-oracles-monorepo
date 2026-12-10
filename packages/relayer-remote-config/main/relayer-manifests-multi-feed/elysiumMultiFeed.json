@@ -1,0 +1,27 @@
+{
+  "chain": {
+    "name": "elysium",
+    "id": 99901
+  },
+  "updateTriggers": {
+    "deviationPercentage": 0.5,
+    "timeSinceLastUpdateInMilliseconds": 21600000
+  },
+  "adapterContract": "0xFE25F9185FA27fEC1589dEa913cAA6D42c5a92F7",
+  "adapterContractType": "multi-feed",
+  "dataServiceId": "redstone-primary-prod",
+  "priceFeeds": {
+    "KNTQ": {
+      "priceFeedAddress": "0x42b86EB78E7c7cCc78068Ebcc148328b59B71ba2"
+    },
+    "HYPE": {
+      "priceFeedAddress": "0xC77ebe5af6Dc3f5183f26779aE25124393963Aa7"
+    },
+    "kHYPE_FUNDAMENTAL/USD": {
+      "priceFeedAddress": "0x0de7c8C4071427b87B0DaC02bC596aEa75bcC976"
+    },
+    "USDC": {
+      "priceFeedAddress": "0x2FbeCf9CbaE5eD176751671669d28970E17F884F"
+    }
+  }
+}

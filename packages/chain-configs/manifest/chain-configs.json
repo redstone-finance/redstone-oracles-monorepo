@@ -1450,6 +1450,7 @@
         "gasLimitPerCall": 1000000
       },
       "isAuctionModel": false,
+      "defaultMaxPriorityFeePerGas": 100000,
       "twoDimensionalFees": false,
       "isMainnet": true
     },
