@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1340" viewBox="0 0 2000 1340">
+<defs>
+  <filter id="shadow" x="-10%" y="-30%" width="120%" height="180%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#FF4F6D" flood-opacity="0.12"/>
+  </filter>
+  <linearGradient id="fan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FF4F6D" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#FF4F6D" stop-opacity="0.01"/>
+  </linearGradient>
+</defs>
+<rect width="2000" height="1340" fill="#FFFFFF"/>
+<text x="1000" y="135" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="40" font-weight="600" fill="#FF4F6D" text-anchor="middle">ML-DSA transaction payload</text>
+<polygon points="761,270 1011,270 948,410 100,410" fill="url(#fan)"/>
+<line x1="761" y1="270" x2="100" y2="410" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<line x1="1011" y1="270" x2="948" y2="410" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<polygon points="1011,270 1239,270 1887,410 1090,410" fill="url(#fan)"/>
+<line x1="1011" y1="270" x2="1090" y2="410" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<line x1="1239" y1="270" x2="1887" y2="410" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<polygon points="504,490 682,490 1414,630 300,630" fill="url(#fan)"/>
+<line x1="504" y1="490" x2="300" y2="630" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<line x1="682" y1="490" x2="1414" y2="630" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<polygon points="270,710 425,710 648,850 130,850" fill="url(#fan)"/>
+<line x1="270" y1="710" x2="130" y2="850" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<line x1="425" y1="710" x2="648" y2="850" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<polygon points="1173,710 1444,710 1866,850 1070,850" fill="url(#fan)"/>
+<line x1="1173" y1="710" x2="1070" y2="850" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<line x1="1444" y1="710" x2="1866" y2="850" stroke="#F49AB0" stroke-width="2.5" stroke-dasharray="9 7"/>
+<rect x="761" y="190" width="478" height="80" rx="12" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2.5" filter="url(#shadow)"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="886" y="230">Signed data packages</tspan></text>
+<line x1="1011" y1="190" x2="1011" y2="270" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1125" y="230">Unsigned metadata</tspan></text>
+<rect x="70" y="410" width="908" height="80" rx="12" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2.5" filter="url(#shadow)"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="159" y="438.525">1st signed</tspan><tspan x="159" y="461.47499999999997">data package</tspan></text>
+<line x1="248" y1="410" x2="248" y2="490" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="337" y="438.525">2nd signed</tspan><tspan x="337" y="461.47499999999997">data package</tspan></text>
+<line x1="426" y1="410" x2="426" y2="490" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="465" y="450">...</tspan></text>
+<line x1="504" y1="410" x2="504" y2="490" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="593" y="438.525">n-th signed</tspan><tspan x="593" y="461.47499999999997">data package</tspan></text>
+<line x1="682" y1="410" x2="682" y2="490" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="792" y="438.525">Number of signed</tspan><tspan x="792" y="461.47499999999997">data packages (n)</tspan></text>
+<line x1="902" y1="416" x2="902" y2="484" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="940" y="450">2b</tspan></text>
+<rect x="1060" y="410" width="857" height="80" rx="12" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2.5" filter="url(#shadow)"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1147.5" y="450">Any message</tspan></text>
+<line x1="1235" y1="410" x2="1235" y2="490" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1360" y="450">The message byte size</tspan></text>
+<line x1="1485" y1="416" x2="1485" y2="484" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1523" y="450">3b</tspan></text>
+<rect x="1565" y="414" width="348" height="72" rx="9" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<line x1="1561" y1="410" x2="1561" y2="490" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1701" y="438.525">RedStone ML-DSA marker</tspan><tspan x="1701" y="461.47499999999997">(0x010002ed57011e0000)</tspan></text>
+<line x1="1841" y1="416" x2="1841" y2="484" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1879" y="450">9b</tspan></text>
+<rect x="270" y="630" width="1174" height="80" rx="12" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2.5" filter="url(#shadow)"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="347.5" y="670">Data points</tspan></text>
+<line x1="425" y1="630" x2="425" y2="710" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="502.5" y="670">Timestamp</tspan></text>
+<line x1="580" y1="636" x2="580" y2="704" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="618" y="670">6b</tspan></text>
+<line x1="656" y1="630" x2="656" y2="710" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="761" y="658.525">Value byte size</tspan><tspan x="761" y="681.475">for data points (x)</tspan></text>
+<line x1="866" y1="636" x2="866" y2="704" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="904" y="670">4b</tspan></text>
+<line x1="942" y1="630" x2="942" y2="710" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1019.5" y="658.525">Number of</tspan><tspan x="1019.5" y="681.475">data points</tspan></text>
+<line x1="1097" y1="636" x2="1097" y2="704" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1135" y="670">3b</tspan></text>
+<rect x="1177" y="634" width="263" height="72" rx="9" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<line x1="1173" y1="630" x2="1173" y2="710" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1260.5" y="670">signature_info</tspan></text>
+<line x1="1348" y1="636" x2="1348" y2="704" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1396" y="670">2441b</tspan></text>
+<rect x="100" y="850" width="578" height="80" rx="12" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2.5" filter="url(#shadow)"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="210" y="890">Data feed identifier</tspan></text>
+<line x1="320" y1="856" x2="320" y2="924" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="363" y="890">32b</tspan></text>
+<line x1="406" y1="850" x2="406" y2="930" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="504" y="890">Data point value</tspan></text>
+<line x1="602" y1="856" x2="602" y2="924" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="640" y="890">xb</tspan></text>
+<rect x="1040" y="850" width="856" height="80" rx="12" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2.5" filter="url(#shadow)"/>
+<rect x="1044" y="854" width="268" height="72" rx="9" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1145" y="878.525">Algorithm type</tspan><tspan x="1145" y="901.475">(0x01, ML-DSA)</tspan></text>
+<line x1="1250" y1="856" x2="1250" y2="924" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1283" y="890">1b</tspan></text>
+<rect x="1320" y="854" width="282" height="72" rx="9" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<line x1="1316" y1="850" x2="1316" y2="930" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1411" y="878.525">ML-DSA</tspan><tspan x="1411" y="901.475">signature</tspan></text>
+<line x1="1506" y1="856" x2="1506" y2="924" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1556" y="890">2420b</tspan></text>
+<rect x="1610" y="854" width="282" height="72" rx="9" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<line x1="1606" y1="850" x2="1606" y2="930" stroke="#F7B6C4" stroke-width="2.5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" text-anchor="middle" dominant-baseline="middle"><tspan x="1711" y="878.525">Public key hash</tspan><tspan x="1711" y="901.475" font-size="14">keccak256(0x01 || key)[12:]</tspan></text>
+<line x1="1816" y1="856" x2="1816" y2="924" stroke="#C9CCD1" stroke-width="2" stroke-dasharray="6 5"/>
+<text font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" text-anchor="middle" dominant-baseline="middle"><tspan x="1856" y="890">20b</tspan></text>
+<text x="1000" y="1050" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#1F2A44" text-anchor="middle">One data package with one data point, to scale</text>
+<text x="276" y="1102" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1F2A44" text-anchor="end" dominant-baseline="middle">secp256k1</text>
+<rect x="300" y="1080" width="46.199999999999996" height="44" rx="6" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2"/>
+<rect x="346.2" y="1080" width="39" height="44" rx="6" fill="#E9EAEE" stroke="#B8BCC4" stroke-width="2"/>
+<text x="401.2" y="1102" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" dominant-baseline="middle">142 B</text>
+<text x="276" y="1166" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1F2A44" text-anchor="end" dominant-baseline="middle">ML-DSA</text>
+<rect x="300" y="1144" width="46.199999999999996" height="44" rx="6" fill="#FFFFFF" stroke="#F7B6C4" stroke-width="2"/>
+<rect x="346.2" y="1144" width="1464.6" height="44" rx="6" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<text x="1826.8" y="1166" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#8C919B" dominant-baseline="middle">2,518 B</text>
+<text x="300" y="1222" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#8C919B">data points, timestamp, value size, count: 77 B · secp256k1 signature: 65 B · signature_info: 2,441 B</text>
+<rect x="760" y="1274" width="34" height="30" rx="7" fill="#FFF0F3" stroke="#FF4F6D" stroke-width="2"/>
+<text x="808" y="1290" font-family="Poppins, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="500" fill="#1F2A44" dominant-baseline="middle">differs from the secp256k1 payload</text>
+</svg>

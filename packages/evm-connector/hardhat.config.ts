@@ -11,13 +11,43 @@ const SIMULATED_NETWORK = {
 export default defineConfig({
   plugins: [hardhatMocha],
   solidity: {
-    version: "0.8.17",
-    settings: {
-      optimizer: {
-        enabled: true,
-        runs: 10000, // it slightly increases gas for contract deployment but decreases for user interactions
+    compilers: [
+      {
+        version: "0.8.17",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 10000, // it slightly increases gas for contract deployment but decreases for user interactions
+          },
+        },
       },
-    },
+    ],
+    overrides: Object.fromEntries(
+      [
+        "MLDSAPrecompileShim.sol",
+        "zknox/InterfaceVerifier/IVerifier.sol",
+        "zknox/ZKNOX_NTT_dilithium_dot.sol",
+        "zknox/ZKNOX_NTT_dilithium_mont.sol",
+        "zknox/ZKNOX_dilithium_phase_hint.sol",
+        "zknox/ZKNOX_dilithium_utils.sol",
+        "zknox/ZKNOX_shake_compact.sol",
+        "zknox/ZKNOX_shake_fast.sol",
+        "zknox/dilithium44/ZKNOX_dilithium44.sol",
+        "zknox/dilithium44/ZKNOX_dilithium44_core_dot.sol",
+        "zknox/dilithium44/ZKNOX_dilithium44_core_packed.sol",
+        "zknox/dilithium65/ZKNOX_dilithium65_core_packed.sol",
+      ].map((file) => [
+        `contracts/mldsa/verifier/${file}`,
+        {
+          version: "0.8.30",
+          settings: {
+            evmVersion: "cancun",
+            viaIR: true,
+            optimizer: { enabled: true, runs: 1_000_000 },
+          },
+        },
+      ])
+    ),
   },
   test: {
     mocha: {

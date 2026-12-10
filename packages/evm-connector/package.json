@@ -51,7 +51,8 @@
   "files": [
     "src",
     "dist",
-    "contracts"
+    "contracts",
+    "remappings.txt"
   ],
   "publishConfig": {
     "access": "public"
