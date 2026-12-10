@@ -1452,6 +1452,21 @@
       "isAuctionModel": false,
       "twoDimensionalFees": false,
       "isMainnet": true
+    },
+    "zenithTestnet": {
+      "name": "Zenith EVM Testnet",
+      "networkId": 936485,
+      "currencySymbol": "ZTH",
+      "publicRpcUrls": ["https://rpc.testnet.zenith.network"],
+      "avgBlockTimeMs": 7000,
+      "multicall3": {
+        "address": "0xaD6CC5a465E5c8284a49eC9eD10EFE275460678c",
+        "type": "RedstoneMulticall3",
+        "gasLimitPerCall": 1000000
+      },
+      "isAuctionModel": false,
+      "twoDimensionalFees": false,
+      "isMainnet": false
     }
   },
   "temporaryConfigUpdates": {

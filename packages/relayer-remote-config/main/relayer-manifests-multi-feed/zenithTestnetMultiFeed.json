@@ -1,0 +1,99 @@
+{
+  "chain": {
+    "name": "zenithTestnet",
+    "id": 936485
+  },
+  "updateTriggers": {
+    "deviationPercentage": 0.5,
+    "timeSinceLastUpdateInMilliseconds": 86400000
+  },
+  "adapterContract": "0x1A456DF67b75F17F1a3471d0547C03E0D44F0100",
+  "adapterContractType": "multi-feed",
+  "dataServiceId": "redstone-primary-prod",
+  "priceFeeds": {
+    "USDG": {
+      "priceFeedAddress": "0xD5Bd78D5d2e151E9F6b1EBdF52B8b8E8683267eC",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.1,
+        "timeSinceLastUpdateInMilliseconds": 3600000
+      }
+    },
+    "PYUSD": {
+      "priceFeedAddress": "0x31cde5e2c5B6Bc95763EdFa7A0C8aa6BC283d50C",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.1,
+        "timeSinceLastUpdateInMilliseconds": 3600000
+      }
+    },
+    "PAXG": {
+      "priceFeedAddress": "0x7faa8050395461E95A42d1b2932F8C24F621049B",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.25,
+        "timeSinceLastUpdateInMilliseconds": 3600000
+      }
+    },
+    "reUSD_FUNDAMENTAL/USD": {
+      "priceFeedAddress": "0x96F578DA8471DB8DA8D1f234ABEd688E6E5EF58E",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.25,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "mF-ONE_FUNDAMENTAL": {
+      "priceFeedAddress": "0x7adEca74a74351f808Adf4B0A0F65ed7377eE1Bb",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "HLScope_FUNDAMENTAL": {
+      "priceFeedAddress": "0x982F269E1527262AeBd396Acaf8d91962Bb19403",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "ACRED_FUNDAMENTAL": {
+      "priceFeedAddress": "0x86F9a062eF57F9385FB3f32e1a05c7B43E33A394",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BUIDL_FUNDAMENTAL": {
+      "priceFeedAddress": "0x493E669D75aB1C26A34Fea7C9924D9d8AF11eFCE",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BTC": {
+      "priceFeedAddress": "0x592DceFb71ccb237dC106FDB893c11A80FdA79b9",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.25,
+        "timeSinceLastUpdateInMilliseconds": 1800000
+      }
+    },
+    "ETH": {
+      "priceFeedAddress": "0x7DdB710aCd038Bf04a53387d42Dcfda31a458b26",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.25,
+        "timeSinceLastUpdateInMilliseconds": 1800000
+      }
+    },
+    "SOL": {
+      "priceFeedAddress": "0x3134Af1Fd5072863C744D2f63B019559f495776a",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.25,
+        "timeSinceLastUpdateInMilliseconds": 1800000
+      }
+    },
+    "CC": {
+      "priceFeedAddress": "0x944524FEd6f68e92263d946c2DA9231BbDf14aD1",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.5,
+        "timeSinceLastUpdateInMilliseconds": 1800000
+      }
+    }
+  }
+}
