@@ -10,10 +10,10 @@ const TIMEOUT_SEC = RedstoneCommon.hourToSecs(24);
 
 const FEED_MAPPINGS: FeedMapping[] = [
   {
-    feed: "earnUSDC_FUNDAMENTAL/USD",
+    feed: "savUSD_FUNDAMENTAL/USD",
     asset: {
       tag: "Stellar",
-      address: Address.fromString("CCL3WITWFFXIHV2I52ECV5DPIEOFSTU3PBPR53ILPLF2IP5KHECXRUTY"),
+      address: Address.fromString("CBW5332J2RUTSOIUESSNBNLESPEIEUG6G4LOQOAM6IP3ANORCMN5CPQB"),
     },
     decimals: 8,
   },

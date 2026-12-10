@@ -10,6 +10,7 @@ const FEED_ID_OVERRIDES: Record<string, string | undefined> = {
   deJTRSY: "deJTRSY_FUNDAMENTAL/USD",
   deJAAA: "deJAAA_FUNDAMENTAL/USD",
   earnUSDC: "earnUSDC_FUNDAMENTAL/USD",
+  savUSD: "savUSD_FUNDAMENTAL/USD",
   "savUSD/avUSD": "savUSD_FUNDAMENTAL",
   earnUSDC_PPS: "earnUSDC_PPS_FUNDAMENTAL/USD",
 };
