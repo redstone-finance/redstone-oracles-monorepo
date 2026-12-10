@@ -138,7 +138,8 @@
     "tar@npm:7.5.22": "^7.5.24",
     "ws@npm:8.21.0": "^8.23.1",
     "ws@npm:~8.21.0": "^8.23.1",
-    "http2-wrapper@npm:^1.0.0-beta.5.2": "patch:http2-wrapper@npm%3A1.0.3#~/patches/http2-wrapper-npm-1.0.3-5b58ade1df.patch"
+    "http2-wrapper@npm:^1.0.0-beta.5.2": "patch:http2-wrapper@npm%3A1.0.3#~/patches/http2-wrapper-npm-1.0.3-5b58ade1df.patch",
+    "mongodb@npm:~7.5.0": "^7.9.1"
   },
   "dependenciesMeta": {
     "@redstone-finance/mars-rover": {
