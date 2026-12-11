@@ -2,11 +2,14 @@ import { arrayify, hexConcat, hexDataSlice, hexlify } from "@ethersproject/bytes
 import { keccak256 } from "../../src";
 import {
   mldsaPublicKeyFromSeed,
+  mldsaSeedBytes,
   mldsaSignDigest,
   mldsaVerifyDigest,
 } from "../../src/mldsa/mldsa-signer";
 
 const SIGNER_SEED = hexlify(keccak256("0x01"));
+const HEX_PREFIX_LENGTH = 2;
+const SIGNER_SEED_WITHOUT_PREFIX = SIGNER_SEED.slice(HEX_PREFIX_LENGTH);
 const OTHER_SIGNER_SEED = hexlify(keccak256("0x02"));
 const DIGEST = hexlify(keccak256("0x03"));
 const OTHER_DIGEST = hexlify(keccak256("0x04"));
@@ -80,5 +83,9 @@ describe("ML-DSA seed", () => {
 
   test.each(SEED_CONSUMERS)("%s should reject a malformed seed without its value", (_, consume) => {
     expect(() => consume(MALFORMED_SEED)).toThrow(new Error(MALFORMED_SEED_ERROR));
+  });
+
+  test("Should read a hex seed without the 0x prefix", () => {
+    expect(mldsaSeedBytes(SIGNER_SEED_WITHOUT_PREFIX)).toEqual(mldsaSeedBytes(SIGNER_SEED));
   });
 });

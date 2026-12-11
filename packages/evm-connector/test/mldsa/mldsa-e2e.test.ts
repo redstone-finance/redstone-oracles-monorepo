@@ -9,7 +9,11 @@ import {
   utils,
 } from "@redstone-finance/protocol";
 import { keccak256 } from "@redstone-finance/signing";
-import { mldsaPublicKeyFromSeed, mldsaSignDigest } from "@redstone-finance/signing/mldsa";
+import {
+  ALG_TYPE_MLDSA,
+  mldsaPublicKeyFromSeed,
+  mldsaSignDigest,
+} from "@redstone-finance/signing/mldsa";
 import { MathUtils, RedstoneCommon } from "@redstone-finance/utils";
 import { expect } from "chai";
 import { readFileSync } from "fs";
@@ -46,8 +50,7 @@ const EIP7976_FLOOR_GAS_PER_CALLDATA_BYTE = 64;
 const ACCEPT_ALL_PRECOMPILE_CODE = "0x600160005260206000f3";
 const ACCEPT_ALL_PRECOMPILE_EXEC_GAS = 18;
 const COLD_MINUS_WARM_ACCOUNT_ACCESS = 2600 - 100;
-const ALG_TYPE_MLDSA = "0x01";
-const ALG_TYPE_MLDSA_ETH = "0xd2";
+const UNSUPPORTED_ALG_TYPE = "0xd2";
 const TEXT_ENCODING = "utf8";
 const F1600_HELPER_RUNTIME = `0x${readFileSync(new URL("./f1600_170.hex", import.meta.url), TEXT_ENCODING).trim()}`;
 const MLDSA_REDSTONE_MARKER_HEX = "0x010002ed57011e0000";
@@ -218,7 +221,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
         const sigInfoStart = hexDataLength(signableDataPackage(values[0], timestampMs));
         pkgs[0] = hexConcat([
           pkgs[0].slice(0, 2 + 2 * sigInfoStart),
-          ALG_TYPE_MLDSA_ETH,
+          UNSUPPORTED_ALG_TYPE,
           "0x" + pkgs[0].slice(4 + 2 * sigInfoStart),
         ]);
         await expectRevert(pkgs, "UnsupportedSignatureAlgorithm");
@@ -554,7 +557,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
     return {
       signable: RedstoneCommon.hexlify(unsignedPackage.toBytes()),
-      sigInfo: hexConcat([ALG_TYPE_MLDSA, signature, key.pubKeyHash]),
+      sigInfo: hexConcat([RedstoneCommon.hexlify([ALG_TYPE_MLDSA]), signature, key.pubKeyHash]),
     };
   }
 

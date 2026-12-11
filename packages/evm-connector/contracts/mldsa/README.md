@@ -48,23 +48,30 @@ does.
 3. ZKNOX, the authors of the stand-in verifier, keep only the NIST verifiers (`VERIFY_MLDSA`,
    precompile `0x12`) on their `for-audit` branch.
 4. The stand-in is expensive: ~0.99M execution gas for 1 signer, ~2.92M for 3.
+5. The algorithm type `0x01` is not assigned by any EIP yet: EIP-8051 gives `0xD1`, EIP-7932
+   requires types below 127 and assigns only `0x00` (secp256k1). The type is part of every
+   `pubKeyHash`, so a final number changes the first byte of `signature_info` and all key hashes.
 
 ## Files
 
-| File                                                     | Purpose                                                                                                                                                                                                                                                   |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MLDSASignatureLib.sol`                                  | parse `signature_info`, check the loaded key against `pubKeyHash`, call the verifier                                                                                                                                                                      |
-| `RedstoneConsumerMLDSANumericBase.sol`                   | consumer base: threshold, unique signers, timestamp, median                                                                                                                                                                                               |
-| `samples/SampleRedstoneConsumerMLDSANumericMock.sol`     | 5 authorised signers, threshold set in constructor                                                                                                                                                                                                        |
-| `samples/SampleRedstoneConsumerNumericThresholdMock.sol` | secp256k1 baseline, threshold set in constructor (gas comparison)                                                                                                                                                                                         |
-| `verifier/MLDSAPrecompileShim.sol`, `verifier/zknox/*`   | stand-in for the precompile `0x12` until a chain has it (in the e2e test through `hardhat_setCode`): the ML-DSA-44 verifier of the ETHDILITHIUM `for-audit` branch (`2510ec1`), SHAKE256 on the Keccak-f[1600] helper of `../../test/mldsa/f1600_170.hex` |
-| `packages/signing/src/mldsa/mldsa-signer.ts`             | off-chain keygen/sign/verify on `@noble/post-quantum` and the key expansion: `mldsaPublicKeyFromSeed`, `mldsaSignDigest`, `mldsaVerifyDigest` from `@redstone-finance/signing/mldsa`                                                                      |
-| `../../test/mldsa/mldsa-e2e.test.ts`                     | e2e for 1 and 3 signers: keygen -> sign -> payload -> on-chain verify, negative cases, gas                                                                                                                                                                |
+| File                                                     | Purpose                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MLDSASignatureLib.sol`                                  | parse `signature_info`, check the loaded key against `pubKeyHash`, call the verifier                                                                                                                                                                                                                                                        |
+| `RedstoneConsumerMLDSANumericBase.sol`                   | consumer base: threshold, unique signers, timestamp, median                                                                                                                                                                                                                                                                                 |
+| `samples/SampleRedstoneConsumerMLDSANumericMock.sol`     | 5 authorised signers, threshold set in constructor                                                                                                                                                                                                                                                                                          |
+| `samples/SampleRedstoneConsumerNumericThresholdMock.sol` | secp256k1 baseline, threshold set in constructor (gas comparison)                                                                                                                                                                                                                                                                           |
+| `verifier/MLDSAPrecompileShim.sol`, `verifier/zknox/*`   | stand-in for the precompile `0x12` until a chain has it (in the e2e test through `hardhat_setCode`): the ML-DSA-44 verifier of the ETHDILITHIUM `for-audit` branch (`2510ec1`) with `zknox/InterfaceVerifier/` from the InterfaceVerifier repository (`5ec0596`), SHAKE256 on the Keccak-f[1600] helper of `../../test/mldsa/f1600_170.hex` |
+| `verifier/F1600HelperRuntime.sol`                        | deploys the helper: the constructor checks the code hash of `../../test/mldsa/f1600_170.hex` passed as its argument and returns those bytes as the contract code, as `KeccakHelper` does                                                                                                                                                    |
+| `verifier/F1600Helper.sol`                               | Solidity source of the Keccak-f[1600] helper, recovered from `../../test/mldsa/f1600_170.hex`: the same results on both of its entry points, other bytecode, so the verifier's code hash pin does not accept it                                                                                                                             |
+| `packages/signing/src/mldsa/mldsa-signer.ts`             | off-chain keygen/sign/verify on `@noble/post-quantum` and the key expansion: `mldsaPublicKeyFromSeed`, `mldsaSignDigest`, `mldsaVerifyDigest` from `@redstone-finance/signing/mldsa`                                                                                                                                                        |
+| `../../test/mldsa/mldsa-e2e.test.ts`                     | e2e for 1 and 3 signers: keygen -> sign -> payload -> on-chain verify, negative cases, gas                                                                                                                                                                                                                                                  |
+| `../../test/mldsa/verifier/F1600Helper.test.ts`          | `F1600Helper` against `f1600_170.hex`: permutations and SHAKE256 around the 136-byte rate, the SHAKE256 known answer of the empty message                                                                                                                                                                                                   |
 
 ## Run
 
 ```sh
 yarn workspace @redstone-finance/evm-connector hardhat test test/mldsa/mldsa-e2e.test.ts
+yarn workspace @redstone-finance/evm-connector hardhat test test/mldsa/verifier/F1600Helper.test.ts
 ```
 
 ## Gas, 1 and 3 signers (Hardhat, consumers on solc 0.8.17 with 10,000 optimizer runs)
@@ -74,7 +81,7 @@ yarn workspace @redstone-finance/evm-connector hardhat test test/mldsa/mldsa-e2e
 | secp256k1 (existing)               |    1    |       ~13,200 |    192 B |                           ~30.0k |                     ~30.0k |
 | secp256k1 (existing)               |    3    |       ~27,000 |    476 B |                           ~46.9k |                     ~46.9k |
 | ML-DSA, EIP-8051 precompile (est.) |    1    |       ~25,200 |  2,568 B |                           ~79.9k |                    ~179.4k |
-| ML-DSA, EIP-8051 precompile (est.) |    3    |       ~58,400 |  7,604 B |                            ~191k |                      ~502k |
+| ML-DSA, EIP-8051 precompile (est.) |    3    |       ~58,600 |  7,604 B |                            ~191k |                      ~502k |
 | ML-DSA, `for-audit` ZKNOX verifier |    1    |        ~0.99M |  2,568 B |                           ~1.04M |                     ~1.04M |
 | ML-DSA, `for-audit` ZKNOX verifier |    3    |        ~2.92M |  7,604 B |                           ~3.05M |                     ~3.05M |
 

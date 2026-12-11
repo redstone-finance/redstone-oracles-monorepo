@@ -7,6 +7,8 @@ pragma solidity ^0.8.17;
  * @dev Signature slot of a data package is the EIP-7932 `signature_info` container:
  *   [algType (1B) = 0x01][ML-DSA signature (2420B)][pubKeyHash (20B)]
  * where pubKeyHash = keccak256(algType || expandedPubKey)[12:], as in EIP-7932.
+ * No EIP assigns 0x01 yet (EIP-8051 gives 0xD1, EIP-7932 requires types below 127), and a final
+ * number changes every pubKeyHash.
  * The expanded public key is stored once per signer as contract code (SSTORE2 layout:
  * 0x00 STOP byte followed by data) and copied with EXTCODECOPY.
  * The 32-byte message passed to the precompile is the same keccak256 hash of the data

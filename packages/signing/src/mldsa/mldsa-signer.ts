@@ -10,6 +10,7 @@ import { shake128, shake256 } from "@noble/hashes/sha3";
 import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 import { keccak256 } from "../keccak";
 
+export const ALG_TYPE_MLDSA = 0x01;
 const N = 256;
 const Q = 8380417;
 const D = 13;
@@ -36,11 +37,11 @@ const TR_OFFSET = (K * L + K) * POLY_BS;
 const EXPANDED_PUBKEY_BS = TR_OFFSET + WORD_BS + TR_BS;
 const PUBKEY_HASH_OFFSET = 12;
 const DIGEST_BS = 32;
-const ALG_TYPE_MLDSA = 0x01;
 const MALFORMED_SEED_ERROR = "ML-DSA seed must be a byte array or an even-length hex string";
+const HEX_PREFIX = "0x";
 
 export function mldsaPublicKeyFromSeed(seed: BytesLike) {
-  const { publicKey } = ml_dsa44.keygen(seedBytes(seed));
+  const { publicKey } = ml_dsa44.keygen(mldsaSeedBytes(seed));
   const expandedPubKey = expandPublicKey(publicKey);
 
   return {
@@ -58,7 +59,7 @@ export function mldsaSignDigest(seed: BytesLike, digest: BytesLike, extraEntropy
   if (digestBytes.length !== DIGEST_BS) {
     throw new Error(`ML-DSA digest must be ${DIGEST_BS} bytes long but is ${digestBytes.length}`);
   }
-  const { secretKey } = ml_dsa44.keygen(seedBytes(seed));
+  const { secretKey } = ml_dsa44.keygen(mldsaSeedBytes(seed));
 
   return hexlify(ml_dsa44.sign(digestBytes, secretKey, { extraEntropy }));
 }
@@ -78,12 +79,14 @@ export function mldsaVerifyDigest(publicKey: BytesLike, digest: BytesLike, signa
   return ml_dsa44.verify(signatureBytes, digestBytes, publicKeyBytes);
 }
 
-function seedBytes(seed: BytesLike) {
-  if (!isBytesLike(seed)) {
+export function mldsaSeedBytes(seed: BytesLike) {
+  const prefixedSeed =
+    typeof seed === "string" && !seed.startsWith(HEX_PREFIX) ? `${HEX_PREFIX}${seed}` : seed;
+  if (!isBytesLike(prefixedSeed)) {
     throw new Error(MALFORMED_SEED_ERROR);
   }
 
-  return arrayify(seed);
+  return arrayify(prefixedSeed);
 }
 
 function expandPublicKey(publicKey: Uint8Array) {
