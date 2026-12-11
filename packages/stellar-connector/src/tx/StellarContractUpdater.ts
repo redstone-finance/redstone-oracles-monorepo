@@ -32,7 +32,7 @@ export class StellarContractUpdater implements ContractUpdater<
 
     const args = await this.prepareCallArgs(paramsProvider, context.updateStartTimeMs);
     const operation = this.contract.call(WRITE_PRICES_METHOD, updater, ...args);
-    const execution = this.executor.executeOperation(operation, context);
+    const execution = this.executor.executeOperation(operation, context, attempt);
 
     const updateResult = await FP.tryAwait(execution);
 

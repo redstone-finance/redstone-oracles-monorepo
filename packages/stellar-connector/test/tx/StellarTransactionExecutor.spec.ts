@@ -4,15 +4,23 @@ import {
   Keypair,
   Networks,
   rpc,
+  Transaction,
   TransactionBuilder,
   xdr,
 } from "@stellar/stellar-sdk";
 import { StellarClient, StellarTransactionExecutor } from "../../src";
 import { StellarSigner } from "../../src/stellar/StellarSigner";
 
-const GAS_LIMIT = 100;
+const GAS_BASE = 101;
+const GAS_MULTIPLIER = 10.5;
+const GAS_LIMIT = 50_000;
+const TOO_LOW_GAS_MULTIPLIER = 9;
 const CONFIRMATION_TIMEOUT_MS = 1_000;
 const LATEST_LEDGER = 10;
+const PROTOCOL_VERSION = "23";
+const HASH_ENCODING = "hex";
+const SEQUENCE = "1";
+const FRESH_SEQUENCE = "2";
 const FOREIGN_HASH = "ab".repeat(32);
 const OPERATION = new Contract("CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG").call(
   "write_prices"
@@ -21,28 +29,31 @@ const OPERATION = new Contract("CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5B
 describe("StellarTransactionExecutor", () => {
   let client: StellarClient;
   let sut: StellarTransactionExecutor;
+  let keypair: Keypair;
+  let transaction: Transaction;
   let ownHash: string;
 
   beforeEach(() => {
-    const keypair = Keypair.random();
-    const transaction = new TransactionBuilder(new Account(keypair.publicKey(), "1"), {
-      fee: String(GAS_LIMIT),
-      networkPassphrase: Networks.TESTNET,
-    })
-      .addOperation(OPERATION)
-      .setTimeout(0)
-      .build();
-    ownHash = transaction.hash().toString("hex");
+    keypair = Keypair.random();
+    transaction = buildTransaction(SEQUENCE);
+    ownHash = transaction.hash().toString(HASH_ENCODING);
 
-    client = new StellarClient(new rpc.Server("https://rpc.stellar.test"));
+    const server = new rpc.Server("https://rpc.stellar.test");
+    client = new StellarClient(server);
     sut = new StellarTransactionExecutor(
       new StellarSigner(keypair),
       client,
+      GAS_BASE,
+      GAS_MULTIPLIER,
       GAS_LIMIT,
       CONFIRMATION_TIMEOUT_MS
     );
-    jest.spyOn(client, "prepareSignedTransaction").mockResolvedValue(transaction);
+    stubPreparedTransaction(transaction);
     jest.spyOn(client, "getNetworkStats").mockResolvedValue(undefined);
+    jest.spyOn(server, "getNetwork").mockResolvedValue({
+      passphrase: Networks.TESTNET,
+      protocolVersion: PROTOCOL_VERSION,
+    });
   });
 
   afterEach(() => {
@@ -66,6 +77,53 @@ describe("StellarTransactionExecutor", () => {
     expect(getTransaction).toHaveBeenCalledTimes(0);
   });
 
+  it("multiplies the base fee on each attempt, rounds it up and caps it at the gas limit", async () => {
+    stubPendingResponse(ownHash);
+    stubConfirmation();
+    const expectedFees = [GAS_BASE, 1_061, 11_136, GAS_LIMIT];
+
+    for (const [attempt, expectedFee] of expectedFees.entries()) {
+      const { baseFee } = await sut.executeOperation(OPERATION, {}, attempt);
+
+      expect(baseFee).toBe(expectedFee);
+    }
+  });
+
+  it("rejects a multiplier below the network minimum", () => {
+    expect(
+      () =>
+        new StellarTransactionExecutor(
+          new StellarSigner(keypair),
+          client,
+          GAS_BASE,
+          TOO_LOW_GAS_MULTIPLIER,
+          GAS_LIMIT,
+          CONFIRMATION_TIMEOUT_MS
+        )
+    ).toThrow(String(TOO_LOW_GAS_MULTIPLIER));
+  });
+
+  it("fee-bumps the pending transaction on a retry", async () => {
+    stubPendingResponse(feeBumpHash());
+    stubConfirmation();
+
+    const { hash } = await sut.executeOperation(OPERATION, pendingContext(), 1);
+
+    expect(hash).toBe(ownHash);
+  });
+
+  it("sends a new transaction when the fee bump is not accepted", async () => {
+    const freshTransaction = buildTransaction(FRESH_SEQUENCE);
+    const freshHash = freshTransaction.hash().toString(HASH_ENCODING);
+    stubPreparedTransaction(freshTransaction);
+    stubPendingResponse(freshHash).mockResolvedValueOnce(sendResponse("ERROR", feeBumpHash()));
+    stubConfirmation();
+
+    const { hash } = await sut.executeOperation(OPERATION, pendingContext(), 1);
+
+    expect(hash).toBe(freshHash);
+  });
+
   function stubConfirmation() {
     return jest.spyOn(client, "getTransaction").mockResolvedValue({
       status: rpc.Api.GetTransactionStatus.SUCCESS,
@@ -75,11 +133,44 @@ describe("StellarTransactionExecutor", () => {
   }
 
   function stubPendingResponse(hash: string) {
-    jest.spyOn(client, "sendTransaction").mockResolvedValue({
-      status: "PENDING",
+    return jest.spyOn(client, "sendTransaction").mockResolvedValue(sendResponse("PENDING", hash));
+  }
+
+  function stubPreparedTransaction(preparedTransaction: Transaction) {
+    jest.spyOn(client, "prepareSignedTransaction").mockResolvedValue(preparedTransaction);
+  }
+
+  function sendResponse(status: rpc.Api.SendTransactionStatus, hash: string) {
+    return {
+      status,
       hash,
       latestLedger: LATEST_LEDGER,
       latestLedgerCloseTime: LATEST_LEDGER,
-    });
+    };
+  }
+
+  function pendingContext() {
+    return { baseTxHash: ownHash, pendingTx: transaction };
+  }
+
+  function buildTransaction(sequence: string) {
+    return new TransactionBuilder(new Account(keypair.publicKey(), sequence), {
+      fee: String(GAS_BASE),
+      networkPassphrase: Networks.TESTNET,
+    })
+      .addOperation(OPERATION)
+      .setTimeout(0)
+      .build();
+  }
+
+  function feeBumpHash() {
+    return TransactionBuilder.buildFeeBumpTransaction(
+      keypair.publicKey(),
+      String(Math.ceil(GAS_BASE * GAS_MULTIPLIER)),
+      transaction,
+      Networks.TESTNET
+    )
+      .hash()
+      .toString(HASH_ENCODING);
   }
 });

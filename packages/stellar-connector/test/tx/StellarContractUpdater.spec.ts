@@ -3,7 +3,9 @@ import { Contract, Keypair, rpc } from "@stellar/stellar-sdk";
 import { StellarClient, StellarContractUpdater, StellarTransactionExecutor } from "../../src";
 import { StellarSigner } from "../../src/stellar/StellarSigner";
 
-const GAS_LIMIT = 100;
+const GAS_BASE = 100;
+const GAS_MULTIPLIER = 10;
+const GAS_LIMIT = 10_000;
 const CONFIRMATION_TIMEOUT_MS = 1_000;
 const UPDATE_START_TIME_MS = 1_000;
 const PREVIOUS_BATCH_HASH = "ab".repeat(32);
@@ -19,6 +21,8 @@ describe("StellarContractUpdater", () => {
     executor = new StellarTransactionExecutor(
       new StellarSigner(keypair),
       new StellarClient(new rpc.Server("https://rpc.stellar.test")),
+      GAS_BASE,
+      GAS_MULTIPLIER,
       GAS_LIMIT,
       CONFIRMATION_TIMEOUT_MS
     );

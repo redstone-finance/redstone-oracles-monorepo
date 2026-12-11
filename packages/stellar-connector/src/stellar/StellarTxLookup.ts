@@ -8,6 +8,7 @@ import { consts } from "@redstone-finance/protocol";
 import { RedstoneCommon } from "@redstone-finance/utils";
 import { Address, rpc, xdr } from "@stellar/stellar-sdk";
 import { StellarClient } from "../client/StellarClient";
+import { envelopeMaxFee, envelopeTransaction } from "./stellar-envelope";
 
 export class StellarTxLookup extends RangeScanTxLookup<rpc.Api.TransactionInfo> {
   constructor(private readonly client: StellarClient) {
@@ -29,16 +30,17 @@ function normalizeStellarTx(
   tx: rpc.Api.TransactionInfo,
   adapterContracts: Set<string>
 ): NormalizedContractTx[] {
-  let ops: xdr.Operation[];
+  let envelopeTx: xdr.Transaction;
   try {
-    ops = tx.envelopeXdr.v1().tx().operations();
+    envelopeTx = envelopeTransaction(tx.envelopeXdr);
   } catch {
     return [];
   }
 
+  const ops = envelopeTx.operations();
   const isFailed = tx.status !== rpc.Api.GetTransactionStatus.SUCCESS;
   const gasUsed = Number(tx.resultXdr.feeCharged().toBigInt());
-  const gasLimit = String(tx.envelopeXdr.v1().tx().fee());
+  const gasLimit = envelopeMaxFee(tx.envelopeXdr);
 
   return ops.flatMap((op) => {
     try {
@@ -53,7 +55,7 @@ function normalizeStellarTx(
         return [];
       }
 
-      const sourceAccount = op.sourceAccount() ?? tx.envelopeXdr.v1().tx().sourceAccount();
+      const sourceAccount = op.sourceAccount() ?? envelopeTx.sourceAccount();
 
       return [
         {

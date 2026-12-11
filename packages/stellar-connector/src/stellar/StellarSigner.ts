@@ -1,4 +1,4 @@
-import { Transaction } from "@stellar/stellar-sdk";
+import { FeeBumpTransaction, Transaction } from "@stellar/stellar-sdk";
 
 export interface Signer {
   sign(txHash: Buffer): Buffer | Promise<Buffer>;
@@ -8,7 +8,7 @@ export interface Signer {
 export class StellarSigner {
   constructor(private readonly signer: Signer) {}
 
-  async sign(tx: Transaction) {
+  async sign(tx: Transaction | FeeBumpTransaction) {
     const hash = tx.hash();
     const signature = await this.signer.sign(hash);
 

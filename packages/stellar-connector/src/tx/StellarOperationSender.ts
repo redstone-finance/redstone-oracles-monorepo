@@ -34,6 +34,8 @@ export class StellarOperationSender {
     this.executor = new StellarTransactionExecutor(
       signer,
       client,
+      fullConfig.gasBase,
+      fullConfig.gasMultiplier,
       fullConfig.gasLimit,
       fullConfig.expectedTxDeliveryTimeInMs
     );
@@ -50,8 +52,8 @@ export class StellarOperationSender {
   async sendTransaction(operation: StellarOperation): Promise<string> {
     const context = {};
     const operationResult = await FP.tryCallAsyncStringifyError(() =>
-      this.txDeliveryMan.submit(async () => {
-        const txResult = await this.executor.executeOperation(operation, context);
+      this.txDeliveryMan.submit(async (attempt) => {
+        const txResult = await this.executor.executeOperation(operation, context, attempt);
 
         return FP.ok({ transactionHash: txResult.hash });
       })

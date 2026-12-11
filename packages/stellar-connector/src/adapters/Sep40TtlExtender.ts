@@ -1,6 +1,7 @@
 import { loggerFactory, RedstoneCommon } from "@redstone-finance/utils";
 import { Contract, Keypair } from "@stellar/stellar-sdk";
 import { LEDGERS_PER_DAY, SECS_PER_LEDGER, StellarClient } from "../client/StellarClient";
+import { STROOPS_IN_XLM } from "../stellar/StellarConstants";
 import { StellarSigner } from "../stellar/StellarSigner";
 import { StellarOperationSender } from "../tx/StellarOperationSender";
 import { StellarTxDeliveryManConfig } from "../tx/StellarTxDeliveryManConfig";
@@ -8,6 +9,7 @@ import { Sep40ContractReader } from "./Sep40ContractReader";
 
 const BLOCK_COUNT_THRESHOLD = LEDGERS_PER_DAY * 2.5;
 const EXTEND_FN = "extend_entries_ttl";
+const EXTEND_GAS_LIMIT_STROOPS = 1 * STROOPS_IN_XLM;
 
 export class Sep40TtlExtender {
   static readonly logger = loggerFactory("stellar-sep-40-extender");
@@ -24,7 +26,10 @@ export class Sep40TtlExtender {
   ) {
     this.contract = new Contract(contract);
     this.reader = new Sep40ContractReader(client, this.contract);
-    this.operationSender = new StellarOperationSender(new StellarSigner(keypair), client, config);
+    this.operationSender = new StellarOperationSender(new StellarSigner(keypair), client, {
+      gasLimit: EXTEND_GAS_LIMIT_STROOPS,
+      ...config,
+    });
   }
 
   async extendTtlIfNeeded() {

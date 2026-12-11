@@ -5,6 +5,7 @@ import {
   Asset,
   BASE_FEE,
   Contract,
+  FeeBumpTransaction,
   type Horizon,
   Keypair,
   Operation,
@@ -171,6 +172,23 @@ export class StellarClient implements IStellarCaller, LedgerEntriesCollectorDele
     return transaction;
   }
 
+  async prepareSignedFeeBumpTransaction(
+    innerTransaction: Transaction,
+    signer: StellarSigner,
+    fee: string
+  ) {
+    const feeBumpTransaction = TransactionBuilder.buildFeeBumpTransaction(
+      await signer.publicKey(),
+      fee,
+      innerTransaction,
+      (await this.getNetwork()).passphrase
+    );
+
+    await signer.sign(feeBumpTransaction);
+
+    return feeBumpTransaction;
+  }
+
   async buildTransaction(
     operation: xdr.Operation<Operation.InvokeHostFunction>,
     sender: string | Account,
@@ -286,7 +304,7 @@ export class StellarClient implements IStellarCaller, LedgerEntriesCollectorDele
     }
   }
 
-  async sendTransaction(tx: Transaction) {
+  async sendTransaction(tx: Transaction | FeeBumpTransaction) {
     return await this.server.sendTransaction(tx);
   }
 

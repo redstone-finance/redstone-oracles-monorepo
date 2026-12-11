@@ -1,15 +1,17 @@
 import { ContractUpdateContext } from "@redstone-finance/multichain-kit";
 import { loggerFactory, RedstoneCommon } from "@redstone-finance/utils";
-import { Operation, rpc, xdr } from "@stellar/stellar-sdk";
+import { FeeBumpTransaction, Operation, rpc, Transaction, xdr } from "@stellar/stellar-sdk";
 import { StellarClient } from "../client/StellarClient";
 import { StellarSigner } from "../stellar/StellarSigner";
 import { getLedgerCloseDate } from "../utils";
 
-const SLEEP_TIME_MS = 1_000;
-
-type StellarOperation = xdr.Operation<Operation.InvokeHostFunction>;
-export type StellarOperationContext = { baseTxHash?: string };
+export type StellarOperationContext = { baseTxHash?: string; pendingTx?: Transaction };
 export type StellarContractUpdateContext = ContractUpdateContext & StellarOperationContext;
+type StellarOperation = xdr.Operation<Operation.InvokeHostFunction>;
+
+const SLEEP_TIME_MS = 1_000;
+const ACCEPTED_STATUSES = ["PENDING", "DUPLICATE"];
+const MIN_FEE_BUMP_MULTIPLIER = 10;
 
 export class StellarTransactionExecutor {
   private readonly logger = loggerFactory("stellar-transaction-executor");
@@ -17,37 +19,26 @@ export class StellarTransactionExecutor {
   constructor(
     private readonly signer: StellarSigner,
     private readonly client: StellarClient,
+    private readonly gasBase: number,
+    private readonly gasMultiplier: number,
     private readonly gasLimit: number,
     private readonly confirmationTimeoutMs: number
-  ) {}
+  ) {
+    RedstoneCommon.assert(
+      gasMultiplier >= MIN_FEE_BUMP_MULTIPLIER,
+      `gasMultiplier ${gasMultiplier} is below ${MIN_FEE_BUMP_MULTIPLIER}, the minimum fee bump the network accepts`
+    );
+  }
 
-  async executeOperation(operation: StellarOperation, context: StellarOperationContext) {
+  async executeOperation(
+    operation: StellarOperation,
+    context: StellarOperationContext,
+    attempt = 0
+  ) {
     void this.logNetworkStats();
 
-    const transaction = await this.client.prepareSignedTransaction(
-      operation,
-      this.signer,
-      this.gasLimit.toString()
-    );
-    const transactionHash = transaction.hash().toString("hex");
-    const response = await this.client.sendTransaction(transaction);
-
-    this.logger.log(
-      `Transaction ${response.hash} sent with status ${response.status}, ` +
-        `latestLedger: ${response.latestLedger} closed on ${getLedgerCloseDate(response.latestLedgerCloseTime).toISOString()}`
-    );
-    RedstoneCommon.assert(
-      response.hash === transactionHash,
-      `RPC returned hash ${response.hash} for transaction ${transactionHash}`
-    );
-
-    let waitingHash = response.hash;
-    if (response.status === "TRY_AGAIN_LATER") {
-      waitingHash = context.baseTxHash ?? waitingHash;
-    } else {
-      this.validateTransactionResponse(response);
-      context.baseTxHash = waitingHash;
-    }
+    const fee = this.computeFee(attempt);
+    const waitingHash = await this.bumpOrSend(operation, context, fee);
 
     this.logger.info(`Waiting for transaction: ${waitingHash}`);
     const confirmedTx = await this.waitForConfirmation(waitingHash);
@@ -55,7 +46,7 @@ export class StellarTransactionExecutor {
     const result = {
       hash: waitingHash,
       cost: confirmedTx.cost.toBigInt(),
-      baseFee: this.gasLimit,
+      baseFee: fee,
     };
 
     this.logger.log(
@@ -70,8 +61,85 @@ export class StellarTransactionExecutor {
     return await this.signer.publicKey();
   }
 
+  private computeFee(attempt: number) {
+    return Math.ceil(Math.min(this.gasBase * this.gasMultiplier ** attempt, this.gasLimit));
+  }
+
+  private async bumpOrSend(
+    operation: StellarOperation,
+    context: StellarOperationContext,
+    fee: number
+  ) {
+    if (
+      context.baseTxHash &&
+      context.pendingTx &&
+      (await this.sendFeeBump(context.pendingTx, fee))
+    ) {
+      return context.baseTxHash;
+    }
+
+    return await this.sendTransaction(operation, context, fee);
+  }
+
+  private async sendTransaction(
+    operation: StellarOperation,
+    context: StellarOperationContext,
+    fee: number
+  ) {
+    const transaction = await this.client.prepareSignedTransaction(
+      operation,
+      this.signer,
+      fee.toString()
+    );
+    const response = await this.submit(transaction);
+
+    if (response.status === "TRY_AGAIN_LATER") {
+      return context.baseTxHash ?? response.hash;
+    }
+
+    this.validateTransactionResponse(response);
+    context.baseTxHash = response.hash;
+    context.pendingTx = transaction;
+
+    return response.hash;
+  }
+
+  private async sendFeeBump(pendingTx: Transaction, fee: number) {
+    const feeBumpTx = await this.client.prepareSignedFeeBumpTransaction(
+      pendingTx,
+      this.signer,
+      fee.toString()
+    );
+    const response = await this.submit(feeBumpTx);
+    const isAccepted = ACCEPTED_STATUSES.includes(response.status);
+
+    if (!isAccepted) {
+      this.logger.warn(
+        `Fee bump ${response.hash} not accepted with status ${response.status}, sending a new transaction`
+      );
+    }
+
+    return isAccepted;
+  }
+
+  private async submit(transaction: Transaction | FeeBumpTransaction) {
+    const transactionHash = transaction.hash().toString("hex");
+    const response = await this.client.sendTransaction(transaction);
+
+    this.logger.log(
+      `Transaction ${response.hash} sent with status ${response.status}, ` +
+        `latestLedger: ${response.latestLedger} closed on ${getLedgerCloseDate(response.latestLedgerCloseTime).toISOString()}`
+    );
+    RedstoneCommon.assert(
+      response.hash === transactionHash,
+      `RPC returned hash ${response.hash} for transaction ${transactionHash}`
+    );
+
+    return response;
+  }
+
   private validateTransactionResponse(response: rpc.Api.SendTransactionResponse) {
-    if (["PENDING", "DUPLICATE"].includes(response.status)) {
+    if (ACCEPTED_STATUSES.includes(response.status)) {
       return;
     }
 
