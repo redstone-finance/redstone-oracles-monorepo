@@ -1,0 +1,109 @@
+{
+  "chain": {
+    "name": "sepolia",
+    "id": 11155111
+  },
+  "updateTriggers": {
+    "deviationPercentage": 1,
+    "timeSinceLastUpdateInMilliseconds": 3600000
+  },
+  "adapterContract": "0x145C0cB28EB844B20FBF68098720590bC845ccD4",
+  "adapterContractType": "multi-feed",
+  "dataServiceId": "redstone-primary-prod",
+  "priceFeeds": {
+    "ETH": {
+      "priceFeedAddress": "0x514cAa375B97Baee48c7cC84c171c2A1880eD53A"
+    },
+    "BUIDL_FUNDAMENTAL": {
+      "priceFeedAddress": "0xF926F728e57c6a2FCE9983B70aCd73032E144775",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BUIDL_DAILY_INTEREST_ACCRUAL": {
+      "priceFeedAddress": "0xA0A963BBC177bB88f0b29332a2a90e11A439B245",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BUIDL_I_ETHEREUM_FUNDAMENTAL": {
+      "priceFeedAddress": "0x537CB4b3748DbAB131Db9C8C1Ce8d7Fa7E2fB9c9",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BUIDL_I_ETHEREUM_DAILY_ACCRUAL": {
+      "priceFeedAddress": "0x2FD465c8921400f2Fbb53C3f96833Bfc09648785",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "ACRED_FUNDAMENTAL": {
+      "priceFeedAddress": "0xF80Ea318F25DD45b3D520af7797815ddD5FFaf7a",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "HLScope_FUNDAMENTAL": {
+      "priceFeedAddress": "0x5Fc78FCFB83DEe658C2a120e54eCE72c693D2a48",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BCAP_FUNDAMENTAL": {
+      "priceFeedAddress": "0xE23E37E8C60e77011296614f165CC26D088326fD",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "VBILL_ETHEREUM_FUNDAMENTAL": {
+      "priceFeedAddress": "0x5776fF05C8726bdfC84b84e4A04D0a596D4C2100",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "VBILL_ETHEREUM_DAILY_ACCRUAL": {
+      "priceFeedAddress": "0x8415Bc21Bdf0BE58A22eb698FC6273b0979Dc67a",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "STAC_FUNDAMENTAL": {
+      "priceFeedAddress": "0x61E56ceA25b3891424B485785991E8dF6ca4ba3A",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "ARKVX_FUNDAMENTAL": {
+      "priceFeedAddress": "0x904222A024299d7f86110603BEeD115E2C8Cb757",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "BRSRV_ETHEREUM_FUNDAMENTAL": {
+      "priceFeedAddress": "0x89D66D4da7fc95Da9aebE4d1B01bb81026af8605",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    },
+    "HINC_ETHEREUM_FUNDAMENTAL": {
+      "priceFeedAddress": "0x34E075BE15F12Abce2dEc06c44b86FA2342243c0",
+      "updateTriggersOverrides": {
+        "deviationPercentage": 0.01,
+        "timeSinceLastUpdateInMilliseconds": 86400000
+      }
+    }
+  }
+}

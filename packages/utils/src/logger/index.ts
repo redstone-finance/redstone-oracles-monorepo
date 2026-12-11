@@ -28,6 +28,7 @@ export const SENSITIVE_KEYS = new Set([
   "token",
   "secret",
   "password",
+  "mldsaSeed",
 ]);
 
 const SENSITIVE_KEY_SUFFIX =
