@@ -5,9 +5,10 @@ export const MULTI_FEED_RELAYER_UPDATE_FUNCTION_TYPE = "multi-feed-relayer-updat
 export const MULTI_FEED_RELAYER_UPDATE_FUNCTION_SIGNATURE = "0xb7a16251";
 
 export const SELECTOR_SIG_SIZE_BYTES = 4;
+export const REDSTONE_MARKER_SUFFIX_HEX_PURE = consts.REDSTONE_MARKER_HEX_PURE.slice(2);
 
 export function normalizeRedStoneTxData(data: string) {
-  const marker = consts.REDSTONE_MARKER_HEX_PURE;
+  const marker = REDSTONE_MARKER_SUFFIX_HEX_PURE;
   if (!data.includes(marker)) {
     return data;
   }

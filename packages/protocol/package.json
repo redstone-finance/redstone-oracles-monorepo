@@ -2,7 +2,10 @@
   "name": "@redstone-finance/protocol",
   "version": "1.0.0",
   "main": "dist/src/index.js",
-  "exports": "./dist/src/index.js",
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./mldsa": "./dist/src/mldsa/index.js"
+  },
   "types": "dist/src/index.d.ts",
   "license": "MIT",
   "scripts": {

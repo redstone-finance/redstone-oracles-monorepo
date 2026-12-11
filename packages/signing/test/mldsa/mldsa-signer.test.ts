@@ -2,6 +2,7 @@ import { arrayify, hexConcat, hexDataSlice, hexlify } from "@ethersproject/bytes
 import { keccak256 } from "../../src";
 import {
   mldsaPublicKeyFromSeed,
+  mldsaPublicKeyHash,
   mldsaSeedBytes,
   mldsaSignDigest,
   mldsaVerifyDigest,
@@ -17,6 +18,7 @@ const EXTRA_BYTE = "0x00";
 const TRUNCATED_DIGEST = hexDataSlice(DIGEST, 1);
 const EXTENDED_DIGEST = hexConcat([DIGEST, EXTRA_BYTE]);
 const EXTENDED_DIGEST_CASE = "an extended digest";
+const TRUNCATED_PUBLIC_KEY_CASE = "a truncated public key";
 const ALL_BITS_OF_BYTE = 0xff;
 const MALFORMED_SEED = `${SIGNER_SEED}0`;
 const MALFORMED_SEED_ERROR = "ML-DSA seed must be a byte array or an even-length hex string";
@@ -40,7 +42,7 @@ describe("mldsaVerifyDigest", () => {
       ],
     ],
     ["a truncated signature", () => [publicKey, DIGEST, hexDataSlice(signature, 1)]],
-    ["a truncated public key", () => [hexDataSlice(publicKey, 1), DIGEST, signature]],
+    [TRUNCATED_PUBLIC_KEY_CASE, () => [hexDataSlice(publicKey, 1), DIGEST, signature]],
   ];
 
   beforeAll(() => {
@@ -55,6 +57,30 @@ describe("mldsaVerifyDigest", () => {
 
   test.each(REJECTED_CASES)("Should reject %s", (_, args) => {
     expect(mldsaVerifyDigest(...args())).toBe(false);
+  });
+});
+
+describe("mldsaPublicKeyHash", () => {
+  const { publicKey, pubKeyHash } = mldsaPublicKeyFromSeed(SIGNER_SEED);
+  const REJECTED_PUBLIC_KEYS: [string, string, string][] = [
+    [
+      TRUNCATED_PUBLIC_KEY_CASE,
+      hexDataSlice(publicKey, 1),
+      "ML-DSA public key must be 1312 bytes long but is 1311",
+    ],
+    [
+      "an extended public key",
+      hexConcat([publicKey, EXTRA_BYTE]),
+      "ML-DSA public key must be 1312 bytes long but is 1313",
+    ],
+  ];
+
+  test("Should give the public key hash of the key generated from the seed", () => {
+    expect(mldsaPublicKeyHash(publicKey)).toBe(pubKeyHash);
+  });
+
+  test.each(REJECTED_PUBLIC_KEYS)("Should reject %s", (_, rejectedPublicKey, message) => {
+    expect(() => mldsaPublicKeyHash(rejectedPublicKey)).toThrow(message);
   });
 });
 

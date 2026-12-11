@@ -11,6 +11,11 @@ import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 import { keccak256 } from "../keccak";
 
 export const ALG_TYPE_MLDSA = 0x01;
+export const MLDSA_ALG_TYPE_BS = 1;
+export const MLDSA_SIGNATURE_BS = 2420;
+export const MLDSA_PUBKEY_HASH_BS = 20;
+export const MLDSA_SIGNATURE_INFO_BS =
+  MLDSA_ALG_TYPE_BS + MLDSA_SIGNATURE_BS + MLDSA_PUBKEY_HASH_BS;
 const N = 256;
 const Q = 8380417;
 const D = 13;
@@ -20,7 +25,6 @@ const ROOT_OF_UNITY = 1753;
 const ZETA_INDEX_BITS = 8;
 const RHO_BS = 32;
 const PUBLIC_KEY_BS = 1312;
-const SIGNATURE_BS = 2420;
 const T1_COEFF_BITS = 10;
 const T1_POLY_BS = (N * T1_COEFF_BITS) / 8;
 const TR_BS = 64;
@@ -47,11 +51,19 @@ export function mldsaPublicKeyFromSeed(seed: BytesLike) {
   return {
     publicKey: hexlify(publicKey),
     expandedPubKey: hexlify(expandedPubKey),
-    pubKeyHash: hexDataSlice(
-      keccak256(concat([[ALG_TYPE_MLDSA], expandedPubKey])),
-      PUBKEY_HASH_OFFSET
-    ),
+    pubKeyHash: expandedPublicKeyHash(expandedPubKey),
   };
+}
+
+export function mldsaPublicKeyHash(publicKey: BytesLike) {
+  const publicKeyBytes = arrayify(publicKey);
+  if (publicKeyBytes.length !== PUBLIC_KEY_BS) {
+    throw new Error(
+      `ML-DSA public key must be ${PUBLIC_KEY_BS} bytes long but is ${publicKeyBytes.length}`
+    );
+  }
+
+  return expandedPublicKeyHash(expandPublicKey(publicKeyBytes));
 }
 
 export function mldsaSignDigest(seed: BytesLike, digest: BytesLike, extraEntropy?: false) {
@@ -71,7 +83,7 @@ export function mldsaVerifyDigest(publicKey: BytesLike, digest: BytesLike, signa
   if (
     publicKeyBytes.length !== PUBLIC_KEY_BS ||
     digestBytes.length !== DIGEST_BS ||
-    signatureBytes.length !== SIGNATURE_BS
+    signatureBytes.length !== MLDSA_SIGNATURE_BS
   ) {
     return false;
   }
@@ -87,6 +99,10 @@ export function mldsaSeedBytes(seed: BytesLike) {
   }
 
   return arrayify(prefixedSeed);
+}
+
+function expandedPublicKeyHash(expandedPubKey: Uint8Array) {
+  return hexDataSlice(keccak256(concat([[ALG_TYPE_MLDSA], expandedPubKey])), PUBKEY_HASH_OFFSET);
 }
 
 function expandPublicKey(publicKey: Uint8Array) {

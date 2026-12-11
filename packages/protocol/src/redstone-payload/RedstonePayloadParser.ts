@@ -29,7 +29,11 @@ type SliceConfig = { negativeOffset: number; length: number };
 
 export class RedstonePayloadParser {
   // Last bytes of bytesData must contain valid redstone payload
-  constructor(private readonly bytesData: Uint8Array) {}
+  constructor(
+    private readonly bytesData: Uint8Array,
+    private readonly marker = REDSTONE_MARKER_HEX,
+    private readonly signatureByteSize = SIGNATURE_BS
+  ) {}
 
   parse(): RedstonePayloadParsingResult {
     this.assertValidRedstoneMarker();
@@ -81,15 +85,15 @@ export class RedstonePayloadParser {
     });
   }
 
-  assertValidRedstoneMarker() {
-    const redstoneMarker = this.slice({
-      negativeOffset: 0,
-      length: REDSTONE_MARKER_BS,
-    });
-    const redstoneMarkerHex = hexlify(redstoneMarker);
+  hasValidRedStoneMarker() {
+    return hexlify(this.extractRedStoneMarker()) === this.marker;
+  }
 
-    if (redstoneMarkerHex !== REDSTONE_MARKER_HEX) {
-      throw new Error(`Received invalid redstone marker: ${redstoneMarkerHex}`);
+  assertValidRedstoneMarker() {
+    if (!this.hasValidRedStoneMarker()) {
+      const marker = hexlify(this.extractRedStoneMarker());
+
+      throw new Error(`Received invalid redstone marker: ${marker}`);
     }
   }
 
@@ -98,11 +102,11 @@ export class RedstonePayloadParser {
     let negativeOffset = initialNegativeOffset;
     const signature = this.slice({
       negativeOffset,
-      length: SIGNATURE_BS,
+      length: this.signatureByteSize,
     });
 
     // Extracting number of data points
-    negativeOffset += SIGNATURE_BS;
+    negativeOffset += this.signatureByteSize;
     const dataPointsCount = this.extractNumber({
       negativeOffset,
       length: DATA_POINTS_COUNT_BS,
@@ -161,10 +165,15 @@ export class RedstonePayloadParser {
       dataPackageId = "__EMPTY__";
     }
 
-    return new SignedDataPackage(
+    return this.createSignedDataPackage(
       new DataPackage(dataPoints, timestamp, dataPackageId),
-      hexlify(signature)
+      signature
     );
+  }
+
+  // eslint-disable-next-line @typescript-eslint/class-methods-use-this -- Can be overridden in child class
+  protected createSignedDataPackage(dataPackage: DataPackage, signature: Uint8Array) {
+    return new SignedDataPackage(dataPackage, hexlify(signature));
   }
 
   private static createDataPoint(dataFeedId: Uint8Array, dataPointValue: Uint8Array): DataPoint {
@@ -183,6 +192,13 @@ export class RedstonePayloadParser {
     const start = end - length;
 
     return this.bytesData.slice(start, end);
+  }
+
+  private extractRedStoneMarker() {
+    return this.slice({
+      negativeOffset: 0,
+      length: REDSTONE_MARKER_BS,
+    });
   }
 }
 

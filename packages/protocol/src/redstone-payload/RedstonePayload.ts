@@ -13,7 +13,8 @@ import { RedstonePayloadParser, RedstonePayloadParsingResult } from "./RedstoneP
 export class RedstonePayload extends Serializable {
   constructor(
     public readonly signedDataPackages: SignedDataPackage[],
-    public readonly unsignedMetadata: BytesLike
+    public readonly unsignedMetadata: BytesLike,
+    private readonly marker = REDSTONE_MARKER_HEX
   ) {
     super();
   }
@@ -38,7 +39,7 @@ export class RedstonePayload extends Serializable {
     return concat([
       this.serializeSignedDataPackages(),
       this.serializeUnsignedMetadata(),
-      REDSTONE_MARKER_HEX,
+      this.marker,
     ]);
   }
 
