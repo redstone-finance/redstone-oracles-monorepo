@@ -108,7 +108,7 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
 
     const walletTokenProvider = this.walletClientId
       ? this.tokenProviders[this.walletClientId]
-      : undefined;
+      : this.findTokenProvider();
 
     return this.makeMultiExecutor(
       (url) => {
@@ -170,8 +170,8 @@ export class CantonClientBuilder extends MultiExecutor.ClientBuilder<CantonClien
     );
   }
 
-  private findTokenProvider(api: CantonApiSetup) {
-    const clientId = api.clientId ?? this.defaultClientId;
+  private findTokenProvider(api?: CantonApiSetup) {
+    const clientId = api?.clientId ?? this.defaultClientId;
 
     return clientId ? this.tokenProviders[clientId] : undefined;
   }

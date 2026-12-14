@@ -160,7 +160,7 @@ export class CantonClient {
   private requireTransferService() {
     if (!this.transferService) {
       throw new Error(
-        "Transfer requires walletClientId and a validator URL configured in CantonClientBuilder."
+        "Transfer requires Keycloak auth, a validator URL and withTransferService() in CantonClientBuilder."
       );
     }
 

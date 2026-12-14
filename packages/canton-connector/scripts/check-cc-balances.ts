@@ -25,6 +25,7 @@ async function main() {
 
   const allParties: [string, string][] = [
     ["validator (sender)", nodeDefs.participantPartyId],
+    ["beneficiary (rewards)", nodeDefs.beneficiaryPartyId],
     ["fa-locking (recipient)", nodeDefs.primaryFaLockingPartyId],
     ...extraLockingParties,
   ];

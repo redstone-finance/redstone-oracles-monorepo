@@ -51,10 +51,12 @@ export function readPartySuffix() {
 }
 
 export function readRpcUrls() {
-  return RedstoneCommon.getFromEnv(
+  const rpcUrls = RedstoneCommon.getFromEnv(
     "RPC_URLS",
-    z.array(RedstoneCommon.urlOrHostSchema).default([readApiUrl()])
+    z.array(RedstoneCommon.urlOrHostSchema).optional()
   );
+
+  return rpcUrls ?? [readApiUrl()];
 }
 
 export function makePartyId(partyName: string) {

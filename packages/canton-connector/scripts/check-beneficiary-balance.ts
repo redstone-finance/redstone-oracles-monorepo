@@ -2,7 +2,7 @@ import { RedstoneCommon } from "@redstone-finance/utils";
 import Decimal from "decimal.js";
 import "dotenv/config";
 import * as AllDefs from "../src/canton-defs.json";
-import { makeDefaultClientWithValidator, readNetwork } from "./utils";
+import { makeDefaultScriptClient, readNetwork } from "./utils";
 
 const BENEFICIARY_BALANCE_LIMIT = 1_000_000;
 
@@ -12,12 +12,14 @@ const BENEFICIARY_BALANCE_LIMIT = 1_000_000;
  */
 async function main() {
   const network = readNetwork();
-  const { zrodelkoPartyId } = AllDefs[network].node;
+  const { zrodelkoPartyId, beneficiaryPartyId } = AllDefs[network].node;
+  if (!beneficiaryPartyId) {
+    throw new Error(`beneficiaryPartyId is not configured for ${network}`);
+  }
 
-  const { client, validatorClient } = makeDefaultClientWithValidator(true);
+  const client = makeDefaultScriptClient();
 
-  const walletPartyId = await validatorClient.getWalletPartyId();
-  const beneficiaryBalanceStr = await client.getAmuletBalance(walletPartyId);
+  const beneficiaryBalanceStr = await client.getAmuletBalance(beneficiaryPartyId);
   const beneficiaryBalance = new Decimal(beneficiaryBalanceStr);
 
   if (beneficiaryBalance.lte(BENEFICIARY_BALANCE_LIMIT)) {
@@ -34,7 +36,11 @@ async function main() {
       `Transferring ${transferAmount.toString()} CC to ${zrodelkoPartyId}...`
   );
 
-  const result = await client.sendAmulet(walletPartyId, zrodelkoPartyId, transferAmount.toNumber());
+  const result = await client.sendAmulet(
+    beneficiaryPartyId,
+    zrodelkoPartyId,
+    transferAmount.toNumber()
+  );
 
   console.log(
     `Transfer successful: ${transferAmount.toString()} CC sent to ${zrodelkoPartyId}. updateId=${result.updateId}`
