@@ -58,9 +58,9 @@ export class MLDSASignedDataPackage extends SignedDataPackage {
     return pubKeyHash;
   }
 
-  static sign(dataPackage: DataPackage, seed: BytesLike) {
+  static sign(dataPackage: DataPackage, seed: BytesLike, extraEntropy?: false) {
     const { publicKey, pubKeyHash } = mldsaPublicKeyFromSeed(seed);
-    const signature = mldsaSignDigest(seed, dataPackage.getSignableHash());
+    const signature = mldsaSignDigest(seed, dataPackage.getSignableHash(), extraEntropy);
 
     return new MLDSASignedDataPackage(
       dataPackage,

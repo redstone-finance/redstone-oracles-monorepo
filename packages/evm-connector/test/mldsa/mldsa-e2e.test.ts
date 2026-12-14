@@ -6,13 +6,20 @@ import {
   DataPackage,
   DataPoint,
   NumericDataPoint,
+  RedstonePayload,
+  SignedDataPackage,
   utils,
 } from "@redstone-finance/protocol";
+import {
+  MLDSA_REDSTONE_MARKER_HEX,
+  MLDSASignedDataPackage,
+} from "@redstone-finance/protocol/mldsa";
 import { keccak256 } from "@redstone-finance/signing";
 import {
-  ALG_TYPE_MLDSA,
+  MLDSA_ALG_TYPE_BS,
+  MLDSA_PUBKEY_HASH_BS,
+  MLDSA_SIGNATURE_BS,
   mldsaPublicKeyFromSeed,
-  mldsaSignDigest,
 } from "@redstone-finance/signing/mldsa";
 import { MathUtils, RedstoneCommon } from "@redstone-finance/utils";
 import { expect } from "chai";
@@ -50,10 +57,9 @@ const EIP7976_FLOOR_GAS_PER_CALLDATA_BYTE = 64;
 const ACCEPT_ALL_PRECOMPILE_CODE = "0x600160005260206000f3";
 const ACCEPT_ALL_PRECOMPILE_EXEC_GAS = 18;
 const COLD_MINUS_WARM_ACCOUNT_ACCESS = 2600 - 100;
-const UNSUPPORTED_ALG_TYPE = "0xd2";
+const UNSUPPORTED_ALG_TYPE = 0xd2;
 const TEXT_ENCODING = "utf8";
 const F1600_HELPER_RUNTIME = `0x${readFileSync(new URL("./f1600_170.hex", import.meta.url), TEXT_ENCODING).trim()}`;
-const MLDSA_REDSTONE_MARKER_HEX = "0x010002ed57011e0000";
 const DATA_FEED_ID = "ETH";
 const KNOWN_ANSWER = <KnownAnswer>(
   JSON.parse(readFileSync(new URL("./mldsa44-known-answer.json", import.meta.url), TEXT_ENCODING))
@@ -72,10 +78,12 @@ const FIRST_SIGNER_INDEX = 0;
 const UNKNOWN_SIGNER_INDEX = 5;
 const EMPTY_CODE = "0x";
 const INVALID_SIGNATURE_ERROR = "InvalidMLDSASignature";
+const INSUFFICIENT_SIGNERS_ERROR = "InsufficientNumberOfUniqueSigners";
 const OTHER_DATA_FEED_ID = "BTC";
 const OTHER_DATA_FEED_VALUE = 1000;
 const OTHER_DATA_FEED_SIGNER_INDEX = 4;
 const SHORT_VALUE_BS = 8;
+const TOO_LARGE_VALUE_BS = 33;
 const TIMESTAMP_SHIFT_MS = 1000;
 const STALE_TIMESTAMP_SHIFT_MS = 4 * 60 * 1000;
 const FUTURE_TIMESTAMP_SHIFT_MS = 2 * 60 * 1000;
@@ -97,19 +105,20 @@ const REJECTED_VERIFIER_CODES = [
   { name: "the verifier returns 64 bytes", code: "0x600160005260406000f3" },
 ];
 const SSTORE2_STOP_BYTE = "0x00";
-const ALG_TYPE_BS = 1;
 const C_TILDE_BS = 32;
-const MLDSA_SIG_BS = 2420;
 const BYTE_MASK = 0xff;
 const CORRUPTED_SIGNATURE_PARTS = [
   { part: "cTilde", signatureByteIndex: 0 },
   { part: "z", signatureByteIndex: C_TILDE_BS },
-  { part: "h", signatureByteIndex: MLDSA_SIG_BS - 1 },
+  { part: "h", signatureByteIndex: MLDSA_SIGNATURE_BS - 1 },
 ];
 const TEST_CASES = SHIM_NAMES.flatMap((shimName) =>
   SIGNER_THRESHOLDS.map((threshold) => ({ shimName, threshold }))
 );
 const GAS_ROWS = new Map<number, Map<string, GasRow>>();
+const LARGE_GAS = 100_000;
+const SMALL_GAS_ROUNDING = 1_000;
+const LARGE_GAS_ROUNDING = 10_000;
 
 describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
   after(() => {
@@ -162,7 +171,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
         expect(await callConsumer(packages(signers))).to.equal(MathUtils.getMedian(values));
       });
 
-      it(`accepts any ${threshold} of 5 authorised signers and ignores extra packages`, async () => {
+      it(`accepts any ${threshold} of 5 authorised signers and skips the values of extra packages`, async () => {
         const vals = [10, 20, 30, 40, 50];
         const subset = [keys[4], keys[2], keys[0]].slice(0, threshold);
         expect(await callConsumer(packages(subset, vals))).to.equal(
@@ -174,9 +183,10 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
       });
 
       it("skips a package of another data feed", async () => {
-        const otherFeedPackage = signedPackage(
-          keys[OTHER_DATA_FEED_SIGNER_INDEX],
-          dataPackage(OTHER_DATA_FEED_VALUE, timestampMs, OTHER_DATA_FEED_ID)
+        const otherFeedPackage = MLDSASignedDataPackage.sign(
+          dataPackage(OTHER_DATA_FEED_VALUE, timestampMs, OTHER_DATA_FEED_ID),
+          keys[OTHER_DATA_FEED_SIGNER_INDEX].seed,
+          NO_EXTRA_ENTROPY
         );
         expect(await callConsumer([...packages(signers), otherFeedPackage])).to.equal(
           MathUtils.getMedian(values)
@@ -185,25 +195,112 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
       it(`reads values of ${SHORT_VALUE_BS} bytes`, async () => {
         const shortValuePackages = signers.map((key, i) =>
-          signedPackage(key, dataPackage(values[i], timestampMs, DATA_FEED_ID, SHORT_VALUE_BS))
+          MLDSASignedDataPackage.sign(
+            dataPackage(values[i], timestampMs, DATA_FEED_ID, SHORT_VALUE_BS),
+            key.seed,
+            NO_EXTRA_ENTROPY
+          )
         );
         expect(await callConsumer(shortValuePackages)).to.equal(MathUtils.getMedian(values));
       });
 
+      for (const { layout, toDataPackages } of [
+        {
+          layout: "multi-point data packages",
+          toDataPackages: (value: number, otherValue: number) => [
+            new DataPackage(
+              [
+                new NumericDataPoint({ dataFeedId: DATA_FEED_ID, value }),
+                new NumericDataPoint({ dataFeedId: OTHER_DATA_FEED_ID, value: otherValue }),
+              ],
+              timestampMs,
+              DATA_FEED_ID
+            ),
+          ],
+        },
+        {
+          layout: "separate data packages",
+          toDataPackages: (value: number, otherValue: number) => [
+            dataPackage(value, timestampMs),
+            dataPackage(otherValue, timestampMs, OTHER_DATA_FEED_ID),
+          ],
+        },
+      ]) {
+        it(`reads two data feeds from ${layout}`, async () => {
+          const otherValues = values.map((value) => value + OTHER_DATA_FEED_VALUE);
+          const twoFeedPackages = signers.flatMap((key, i) =>
+            toDataPackages(values[i], otherValues[i]).map((unsignedPackage) =>
+              MLDSASignedDataPackage.sign(unsignedPackage, key.seed, NO_EXTRA_ENTROPY)
+            )
+          );
+          const result = await provider.call({
+            to: consumer.address,
+            data: valuesCalldata([DATA_FEED_ID, OTHER_DATA_FEED_ID], twoFeedPackages),
+          });
+          const [aggregatedValues] = <[BigNumber[]]>(
+            consumer.interface.decodeFunctionResult(GET_VALUES_METHOD, result)
+          );
+
+          expect(
+            aggregatedValues.map((value) =>
+              value.div(10 ** consts.DEFAULT_NUM_VALUE_DECIMALS).toNumber()
+            )
+          ).to.deep.equal([MathUtils.getMedian(values), MathUtils.getMedian(otherValues)]);
+        });
+      }
+
+      it(`reverts when the second data feed has fewer than ${threshold} unique signer(s)`, async () => {
+        const otherFeedPackages = signers
+          .slice(1)
+          .map((key) =>
+            MLDSASignedDataPackage.sign(
+              dataPackage(OTHER_DATA_FEED_VALUE, timestampMs, OTHER_DATA_FEED_ID),
+              key.seed,
+              NO_EXTRA_ENTROPY
+            )
+          );
+        await expectCallRevert(
+          valuesCalldata(
+            [DATA_FEED_ID, OTHER_DATA_FEED_ID],
+            [...packages(signers), ...otherFeedPackages]
+          ),
+          INSUFFICIENT_SIGNERS_ERROR
+        );
+      });
+
+      it("reverts on a corrupted signature of an extra package", async () => {
+        const pkgs = packages(keys.slice(0, threshold + 1), [OTHER_DATA_FEED_VALUE, ...values]);
+        const corruptedSigInfo = pkgs[0].serializeSignatureToBytes().slice();
+        corruptedSigInfo[MLDSA_ALG_TYPE_BS] ^= BYTE_MASK;
+        pkgs[0] = new MLDSASignedDataPackage(pkgs[0].dataPackage, corruptedSigInfo, []);
+        await expectRevert(pkgs, INVALID_SIGNATURE_ERROR);
+      });
+
       it("reverts on tampered value", async () => {
         const pkgs = packages(signers);
-        const { sigInfo } = mldsaDataPackage(keys[0], dataPackage(values[0], timestampMs));
-        pkgs[0] = hexConcat([signableDataPackage(values[0] + 1, timestampMs), sigInfo]);
+        pkgs[0] = new MLDSASignedDataPackage(
+          dataPackage(values[0] + 1, timestampMs),
+          pkgs[0].serializeSignatureToBytes(),
+          []
+        );
         await expectRevert(pkgs, INVALID_SIGNATURE_ERROR);
       });
 
       it("reverts on a signature presented under another authorised signer's pubKeyHash", async () => {
         const pkgs = packages(signers);
-        const { signable, sigInfo } = mldsaDataPackage(
-          keys[3],
-          dataPackage(values[0], timestampMs)
+        const sigInfo = MLDSASignedDataPackage.sign(
+          dataPackage(values[0], timestampMs),
+          keys[3].seed,
+          NO_EXTRA_ENTROPY
+        ).serializeSignatureToBytes();
+        pkgs[0] = new MLDSASignedDataPackage(
+          dataPackage(values[0], timestampMs),
+          utils.concat([
+            sigInfo.subarray(0, -MLDSA_PUBKEY_HASH_BS),
+            RedstoneCommon.arrayify(keys[0].pubKeyHash),
+          ]),
+          []
         );
-        pkgs[0] = hexConcat([signable, sigInfo.slice(0, -40), keys[0].pubKeyHash]);
         await expectRevert(pkgs, INVALID_SIGNATURE_ERROR);
       });
 
@@ -213,30 +310,23 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
       it(`reverts with fewer than ${threshold} unique signer(s)`, async () => {
         const pkgs = threshold === 1 ? [] : packages(Array<MLDSAKey>(threshold).fill(keys[0]));
-        await expectRevert(pkgs, "InsufficientNumberOfUniqueSigners");
+        await expectRevert(pkgs, INSUFFICIENT_SIGNERS_ERROR);
       });
 
       it("reverts on non-ML-DSA algorithm type", async () => {
         const pkgs = packages(signers);
-        const sigInfoStart = hexDataLength(signableDataPackage(values[0], timestampMs));
-        pkgs[0] = hexConcat([
-          pkgs[0].slice(0, 2 + 2 * sigInfoStart),
-          UNSUPPORTED_ALG_TYPE,
-          "0x" + pkgs[0].slice(4 + 2 * sigInfoStart),
-        ]);
+        const sigInfo = pkgs[0].serializeSignatureToBytes().slice();
+        sigInfo[0] = UNSUPPORTED_ALG_TYPE;
+        pkgs[0] = new MLDSASignedDataPackage(pkgs[0].dataPackage, sigInfo, []);
         await expectRevert(pkgs, "UnsupportedSignatureAlgorithm");
       });
 
       for (const { part, signatureByteIndex } of CORRUPTED_SIGNATURE_PARTS) {
         it(`reverts on a corrupted ${part} part of the signature`, async () => {
           const pkgs = packages(signers);
-          const { signable, sigInfo } = mldsaDataPackage(
-            keys[0],
-            dataPackage(values[0], timestampMs)
-          );
-          const corruptedSigInfo = RedstoneCommon.arrayify(sigInfo);
-          corruptedSigInfo[ALG_TYPE_BS + signatureByteIndex] ^= BYTE_MASK;
-          pkgs[0] = hexConcat([signable, RedstoneCommon.hexlify(corruptedSigInfo)]);
+          const corruptedSigInfo = pkgs[0].serializeSignatureToBytes().slice();
+          corruptedSigInfo[MLDSA_ALG_TYPE_BS + signatureByteIndex] ^= BYTE_MASK;
+          pkgs[0] = new MLDSASignedDataPackage(pkgs[0].dataPackage, corruptedSigInfo, []);
           await expectRevert(pkgs, INVALID_SIGNATURE_ERROR);
         });
       }
@@ -256,29 +346,42 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
         });
       }
 
-      it("reverts on a multi-point data package", async () => {
+      it("reverts on a data point added after signing", async () => {
         const pkgs = packages(signers);
-        const { sigInfo } = mldsaDataPackage(keys[0], dataPackage(values[0], timestampMs));
         const [dataPoint] = dataPackage(values[0], timestampMs).dataPoints;
         const multiPointPackage = new DataPackage(
           [dataPoint, new DataPoint(OTHER_DATA_FEED_ID, dataPoint.value)],
           timestampMs,
           DATA_FEED_ID
         );
-        pkgs[0] = hexConcat([RedstoneCommon.hexlify(multiPointPackage.toBytes()), sigInfo]);
-        await expectRevert(pkgs, "OnlySingleDataPointPackagesSupported");
+        pkgs[0] = new MLDSASignedDataPackage(
+          multiPointPackage,
+          pkgs[0].serializeSignatureToBytes(),
+          []
+        );
+        await expectRevert(pkgs, INVALID_SIGNATURE_ERROR);
       });
 
-      it("reverts when two data feeds are requested", async () => {
-        const data = hexConcat([
-          consumer.interface.encodeFunctionData(GET_VALUES_METHOD, [
-            [DATA_FEED_ID, OTHER_DATA_FEED_ID].map((dataFeedId) =>
-              utils.convertStringToBytes32(dataFeedId)
+      it("reverts when a data feed is requested twice", async () => {
+        await expectCallRevert(
+          valuesCalldata([DATA_FEED_ID, DATA_FEED_ID], packages(signers)),
+          INSUFFICIENT_SIGNERS_ERROR
+        );
+      });
+
+      it(`reverts on ${TOO_LARGE_VALUE_BS}-byte values when no data feed is requested`, async () => {
+        const tooLargeValuePackages = signers.map((key) =>
+          MLDSASignedDataPackage.sign(
+            new DataPackage(
+              [new DataPoint(DATA_FEED_ID, new Uint8Array(TOO_LARGE_VALUE_BS))],
+              timestampMs,
+              DATA_FEED_ID
             ),
-          ]),
-          redstonePayload(packages(signers)),
-        ]);
-        await expectCallRevert(data, "OnlySingleDataFeedSupported");
+            key.seed,
+            NO_EXTRA_ENTROPY
+          )
+        );
+        await expectCallRevert(valuesCalldata([], tooLargeValuePackages), "TooLargeValueByteSize");
       });
 
       it("accepts the ETHDILITHIUM known-answer signature of a 32-byte hash", async () => {
@@ -354,7 +457,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
           await hardhatContractFactory(hre, "SampleRedstoneConsumerNumericThresholdMock")
         ).deploy(threshold);
         const ecdsaPackages = MOCK_PRIVATE_KEYS.slice(0, threshold).map((k, i) =>
-          RedstoneCommon.hexlify(dataPackage(values[i], timestampMs).sign(k).toBytes())
+          dataPackage(values[i], timestampMs).sign(k)
         );
         const mldsaPackages = packages(signers);
 
@@ -386,12 +489,12 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
           return {
             name,
-            executionGas: exec,
+            executionGas: roundGas(exec),
             calldataBytes: hexDataLength(data),
-            calldataGas: cd.standard,
-            txGasStandard: EIP2780_ZERO_VALUE_CALL_GAS + cd.standard + exec,
-            txGasEip7976Floor: EIP2780_ZERO_VALUE_CALL_GAS + cd.eip7976Floor,
-            txGasUsedOnHardhat: tx ?? "-",
+            calldataGas: roundGas(cd.standard),
+            txGasStandard: roundGas(EIP2780_ZERO_VALUE_CALL_GAS + cd.standard + exec),
+            txGasEip7976Floor: roundGas(EIP2780_ZERO_VALUE_CALL_GAS + cd.eip7976Floor),
+            txGasUsedOnHardhat: RedstoneCommon.isDefined(tx) ? roundGas(tx) : "-",
           };
         };
         const rows = GAS_ROWS.get(threshold) ?? new Map<string, GasRow>();
@@ -437,7 +540,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
       function wrappedCalldata(
         contract: Contract,
         method: string,
-        dataPackages: string[],
+        dataPackages: SignedDataPackage[],
         marker = MLDSA_REDSTONE_MARKER_HEX
       ) {
         return hexConcat([
@@ -448,16 +551,23 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
         ]);
       }
 
-      function redstonePayload(dataPackages: string[], marker = MLDSA_REDSTONE_MARKER_HEX) {
+      function redstonePayload(
+        dataPackages: SignedDataPackage[],
+        marker = MLDSA_REDSTONE_MARKER_HEX
+      ) {
+        return new RedstonePayload(dataPackages, "", marker).toBytesHex();
+      }
+
+      function valuesCalldata(dataFeedIds: string[], dataPackages: SignedDataPackage[]) {
         return hexConcat([
-          ...dataPackages,
-          uintBytes(dataPackages.length, consts.DATA_PACKAGES_COUNT_BS),
-          uintBytes(0, consts.UNSIGNED_METADATA_BYTE_SIZE_BS),
-          marker,
+          consumer.interface.encodeFunctionData(GET_VALUES_METHOD, [
+            dataFeedIds.map((dataFeedId) => utils.convertStringToBytes32(dataFeedId)),
+          ]),
+          redstonePayload(dataPackages),
         ]);
       }
 
-      async function callConsumer(dataPackages: string[]) {
+      async function callConsumer(dataPackages: SignedDataPackage[]) {
         const data = wrappedCalldata(consumer, GET_VALUE_METHOD, dataPackages);
 
         return BigNumber.from(await provider.call({ to: consumer.address, data }))
@@ -466,7 +576,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
       }
 
       async function expectRevert(
-        dataPackages: string[],
+        dataPackages: SignedDataPackage[],
         errorName: string,
         marker = MLDSA_REDSTONE_MARKER_HEX
       ) {
@@ -483,7 +593,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
       async function measureExecutionGas(
         contract: Contract,
-        dataPackages: string[],
+        dataPackages: SignedDataPackage[],
         marker = MLDSA_REDSTONE_MARKER_HEX
       ) {
         const data = wrappedCalldata(contract, GET_VALUE_METHOD, dataPackages, marker);
@@ -497,7 +607,7 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
       async function sendTx(
         contract: Contract,
-        dataPackages: string[],
+        dataPackages: SignedDataPackage[],
         marker = MLDSA_REDSTONE_MARKER_HEX
       ) {
         const data = wrappedCalldata(
@@ -515,7 +625,11 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
 
       function packages(pkgSigners: MLDSAKey[], vals = values, packagesTimestampMs = timestampMs) {
         return pkgSigners.map((key, i) =>
-          signedPackage(key, dataPackage(vals[i], packagesTimestampMs))
+          MLDSASignedDataPackage.sign(
+            dataPackage(vals[i], packagesTimestampMs),
+            key.seed,
+            NO_EXTRA_ENTROPY
+          )
         );
       }
     });
@@ -544,29 +658,6 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
     );
   }
 
-  function signableDataPackage(value: number, timestampMs: number) {
-    return RedstoneCommon.hexlify(dataPackage(value, timestampMs).toBytes());
-  }
-
-  function mldsaDataPackage(key: MLDSAKey, unsignedPackage: DataPackage) {
-    const signature = mldsaSignDigest(
-      key.seed,
-      unsignedPackage.getSignableHash(),
-      NO_EXTRA_ENTROPY
-    );
-
-    return {
-      signable: RedstoneCommon.hexlify(unsignedPackage.toBytes()),
-      sigInfo: hexConcat([RedstoneCommon.hexlify([ALG_TYPE_MLDSA]), signature, key.pubKeyHash]),
-    };
-  }
-
-  function signedPackage(key: MLDSAKey, unsignedPackage: DataPackage) {
-    const { signable, sigInfo } = mldsaDataPackage(key, unsignedPackage);
-
-    return hexConcat([signable, sigInfo]);
-  }
-
   function calldataGas(data: string) {
     const bytes = RedstoneCommon.arrayify(data);
     const zeros = bytes.filter((b) => b === 0).length;
@@ -576,6 +667,12 @@ describe("ML-DSA (EIP-8051) RedStone consumer - e2e", function () {
       standard: 4 * tokens,
       eip7976Floor: EIP7976_FLOOR_GAS_PER_CALLDATA_BYTE * bytes.length,
     };
+  }
+
+  function roundGas(gas: number) {
+    const rounding = gas < LARGE_GAS ? SMALL_GAS_ROUNDING : LARGE_GAS_ROUNDING;
+
+    return Math.round(gas / rounding) * rounding;
   }
 
   function hexConcat(items: string[]) {
