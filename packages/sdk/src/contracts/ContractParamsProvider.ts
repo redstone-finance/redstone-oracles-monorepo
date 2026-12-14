@@ -13,6 +13,7 @@ import {
   getResponseFeedIds,
 } from "../request-data-packages-common";
 import { convertDataPackagesResponse } from "../request-redstone-payload";
+import { chunkKeepingGroups } from "./chunk-keeping-groups";
 
 export const DEFAULT_COMPONENT_NAME = "data-packages-wrapper";
 
@@ -69,19 +70,23 @@ export class ContractParamsProvider {
         );
   }
 
-  splitIntoFeedBatches(batchSize: number, keepMultiPointPackageIds = false) {
+  splitIntoFeedBatches(
+    batchSize: number,
+    keepMultiPointPackageIds = false,
+    feedGroups: string[][] = []
+  ) {
     const multiPointIds = keepMultiPointPackageIds
       ? (this.requestParams.dataPackagesIds ?? []).filter(RedstoneCommon.isMultiPointDataPackageId)
       : [];
     if (!multiPointIds.length) {
-      return _.chunk(this.getDataFeedIds(), batchSize).map((feedIds) =>
+      return chunkKeepingGroups(this.getDataFeedIds(), batchSize, feedGroups).map((feedIds) =>
         this.copyForFeedIds(feedIds)
       );
     }
 
     const feedIds = _.difference(this.getDataFeedIds(), multiPointIds);
 
-    return _.chunk(feedIds, batchSize).map((batchFeedIds) =>
+    return chunkKeepingGroups(feedIds, batchSize, feedGroups).map((batchFeedIds) =>
       this.copyForFeedIds([...multiPointIds, ...batchFeedIds], batchFeedIds)
     );
   }

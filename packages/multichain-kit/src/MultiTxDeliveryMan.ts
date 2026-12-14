@@ -8,6 +8,7 @@ const DEFAULT_MAX_PARALLEL_TX_COUNT = 100;
 export type MultiTxDeliveryManConfig = {
   batchSizePerRequestParams: (requestParams: DataPackagesRequestParams) => number;
   maxParallelTxCount?: number;
+  feedGroups?: string[][];
 };
 
 export class MultiTxDeliveryMan extends TxDeliveryMan {
@@ -25,7 +26,8 @@ export class MultiTxDeliveryMan extends TxDeliveryMan {
   ) {
     const paramsProviders = multiParamsProvider.splitIntoFeedBatches(
       this.multiConfig.batchSizePerRequestParams(multiParamsProvider.requestParams),
-      true
+      true,
+      this.multiConfig.feedGroups
     );
     if (paramsProviders.length === 1) {
       return await this.deliverBatch(updater, multiParamsProvider, context);

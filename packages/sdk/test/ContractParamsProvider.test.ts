@@ -22,6 +22,14 @@ const RESPONSE_FEED_IDS = Object.keys(mockSignedDataPackagesResponse);
 const FEED_ID_OUTSIDE_RESPONSE = "LINK";
 const BATCHED_FEED_IDS = [...RESPONSE_FEED_IDS, FEED_ID_OUTSIDE_RESPONSE];
 const BATCH_SIZE = RESPONSE_FEED_IDS.length;
+const FEEDS_TO_BE_UPDATED_TOGETHER = [
+  ["A1", "A2"],
+  ["B1", "B2"],
+];
+const OVERLAPPING_FEEDS_TO_BE_UPDATED_TOGETHER = [
+  ["A1", "A2"],
+  ["A2", "B1"],
+];
 
 describe("ContractParamsProvider tests", () => {
   const mockRequestParams: DataPackagesRequestParams = {
@@ -121,6 +129,67 @@ describe("ContractParamsProvider tests", () => {
       ]);
     }
   );
+
+  it.each([
+    [
+      3,
+      ["A1", "A2", "B1", "B2"],
+      [
+        ["A1", "A2"],
+        ["B1", "B2"],
+      ],
+    ],
+    [2, ["A1", "B1", "B2"], [["B1", "B2"], ["A1"]]],
+    [2, ["A1", "A2", "B1", "X", "B2"], [["A1", "A2"], ["B1", "B2"], ["X"]]],
+    [1, ["A1", "A2", "X"], [["A1", "A2"], ["X"]]],
+    [
+      2,
+      ["X", "A1", "A2", "Y"],
+      [
+        ["A1", "A2"],
+        ["X", "Y"],
+      ],
+    ],
+    [
+      3,
+      ["X", "Y", "A1", "A2", "B1", "B2"],
+      [
+        ["A1", "A2", "X"],
+        ["B1", "B2", "Y"],
+      ],
+    ],
+  ])(
+    "should keep feeds to be updated together in one batch of size %p for %p",
+    (batchSize, feedIds, expectedBatches) => {
+      sut = new ContractParamsProvider(mockRequestParams, undefined, feedIds);
+
+      const batches = sut.splitIntoFeedBatches(batchSize, false, FEEDS_TO_BE_UPDATED_TOGETHER);
+
+      expect(batches.map((batch) => batch.getDataFeedIds())).toEqual(expectedBatches);
+    }
+  );
+
+  it("should put overlapping feeds to be updated together in one batch once", () => {
+    sut = new ContractParamsProvider(mockRequestParams, undefined, ["A1", "A2", "B1", "X"]);
+
+    const batches = sut.splitIntoFeedBatches(3, false, OVERLAPPING_FEEDS_TO_BE_UPDATED_TOGETHER);
+
+    expect(batches.map((batch) => batch.getDataFeedIds())).toEqual([["A1", "A2", "B1"], ["X"]]);
+  });
+
+  it("should keep feeds to be updated together in one batch with multi-point packages", () => {
+    const [firstFeedId, secondFeedId] = RESPONSE_FEED_IDS;
+    sut = new ContractParamsProvider(fastRequestParams, undefined, BATCHED_FEED_IDS);
+
+    const batches = sut.splitIntoFeedBatches(BATCH_SIZE, true, [
+      [secondFeedId, FEED_ID_OUTSIDE_RESPONSE],
+    ]);
+
+    expect(batches.map((batch) => batch.requestParams.dataPackagesIds)).toEqual([
+      [MOCK_FAST_PACKAGE_ID, secondFeedId, FEED_ID_OUTSIDE_RESPONSE],
+      [MOCK_FAST_PACKAGE_ID, firstFeedId],
+    ]);
+  });
 
   it("should keep a multi-point package instead of single packages of its feeds in a batch", async () => {
     (requestDataPackages as jest.Mock).mockResolvedValueOnce({

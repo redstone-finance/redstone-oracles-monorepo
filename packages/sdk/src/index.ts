@@ -1,6 +1,7 @@
 import { default as redstoneOraclesInitialState } from "./registry/initial-state.json";
 
 export * from "./compute-median";
+export * from "./contracts/chunk-keeping-groups";
 export * from "./contracts/ContractData";
 export * from "./contracts/ContractParamsProvider";
 export * from "./contracts/ContractParamsProviderMock";
