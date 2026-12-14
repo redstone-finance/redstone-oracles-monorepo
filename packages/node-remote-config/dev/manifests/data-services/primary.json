@@ -3527,7 +3527,8 @@
         "uniswap-v4-ethereum-wbtc-3000",
         "kraken-usdt",
         "bitrue-xrp",
-        "htx-usdt"
+        "htx-usdt",
+        "gemini-usd"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -4437,7 +4438,8 @@
         "okx-usdc",
         "xt-usdc",
         "xt-usdt",
-        "uniswap-v3-bnb-btcb-3000"
+        "uniswap-v3-bnb-btcb-3000",
+        "lbank-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -5118,7 +5120,8 @@
         "kucoin-usdt",
         "lbank_deferred-usdt",
         "okx-usdt",
-        "kraken-usd"
+        "kraken-usd",
+        "xt-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false
