@@ -9160,7 +9160,6 @@ __metadata:
   dependencies:
     "@redstone-finance/chain-configs": "workspace:*"
     "@redstone-finance/chain-orchestrator": "workspace:*"
-    "@redstone-finance/evm-multicall": "workspace:*"
     "@redstone-finance/internal-utils": "workspace:*"
     "@redstone-finance/lambda-wallets-balances-notifier": "workspace:*"
     "@redstone-finance/monitoring-manifests": "workspace:*"

@@ -12,10 +12,12 @@ export type PopulatedTx = {
   from?: unknown;
   to?: unknown;
   data?: unknown;
+  value?: unknown;
 };
 
 export const convertToTxDeliveryCall = (transactionRequest: PopulatedTx): TxDeliveryCall => ({
   from: transactionRequest.from as string,
   to: transactionRequest.to as string,
   data: transactionRequest.data as string,
+  value: transactionRequest.value as string | undefined,
 });
