@@ -14040,7 +14040,8 @@
         "binancealpha_deferred-usdt",
         "ws-spot-bitget-usdt",
         "mexc_deferred-usdt",
-        "lbank_deferred-usdt"
+        "lbank_deferred-usdt",
+        "ws-spot-xt-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -14480,7 +14481,8 @@
         "ws-spot-bitget-usdt",
         "mexc_deferred-usdt",
         "mexc_deferred-usdc",
-        "ws-spot-coinbase-usd"
+        "ws-spot-coinbase-usd",
+        "ws-spot-xt-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -15512,7 +15514,8 @@
         "lbank_deferred-usdt",
         "ws-spot-binance-usdt",
         "ws-spot-bitget-usdt",
-        "ws-spot-kucoin-usdt"
+        "ws-spot-kucoin-usdt",
+        "ws-spot-gate-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -20111,7 +20114,8 @@
         "ws-spot-gate-usdt",
         "ws-spot-htx-usdt",
         "ws-spot-kraken-usd",
-        "ws-spot-xt-usdt"
+        "ws-spot-xt-usdt",
+        "ws-spot-kucoin-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
