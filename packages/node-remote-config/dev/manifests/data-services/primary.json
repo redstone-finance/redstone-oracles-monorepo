@@ -6664,6 +6664,19 @@
       "denomination": "other",
       "rateFeed": false
     },
+    "SOLX_CANTON": {
+      "source": [
+        "memora-canton-mainnet"
+      ],
+      "deviationCheck": {
+        "deviationWithRecentValues": {
+          "maxPercent": 100000000,
+          "maxDelayMilliseconds": 120000
+        }
+      },
+      "denomination": "other",
+      "rateFeed": false
+    },
     "KNTQ": {
       "source": [
         "kraken-eur",
