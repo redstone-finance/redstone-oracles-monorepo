@@ -8530,6 +8530,7 @@ __metadata:
     "@aws-sdk/client-dynamodb": "npm:^3.696.0"
     "@aws-sdk/client-ecr": "npm:^3.696.0"
     "@aws-sdk/client-ecs": "npm:^3.696.0"
+    "@aws-sdk/client-kms": "npm:^3.696.0"
     "@aws-sdk/client-lambda": "npm:^3.696.0"
     "@aws-sdk/client-s3": "npm:^3.696.0"
     "@aws-sdk/client-ssm": "npm:^3.696.0"
@@ -8541,6 +8542,7 @@ __metadata:
     "@redstone-finance/protocol": "workspace:*"
     "@redstone-finance/utils": "workspace:*"
     "@types/lodash": "npm:^4.14.195"
+    aws-sdk-client-mock: "npm:3.1.0"
     axios: "npm:^1.20"
     dayjs: "npm:^1.11.12"
     hyparquet: "npm:^1.27.1"
@@ -9460,14 +9462,24 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@redstone-finance/lambda-settle-pauser@workspace:packages/lambda/lambda-settle-pauser"
   dependencies:
-    "@aws-sdk/client-kms": "npm:^3.696.0"
     "@redstone-finance/chain-configs": "workspace:*"
     "@redstone-finance/internal-utils": "workspace:*"
     "@redstone-finance/rpc-providers": "workspace:*"
-    "@redstone-finance/signing": "workspace:*"
     "@redstone-finance/utils": "workspace:*"
     "@types/aws-lambda": "npm:^8.10.145"
-    aws-sdk-client-mock: "npm:3.1.0"
+    zod: "npm:^4.1.12"
+  languageName: unknown
+  linkType: soft
+
+"@redstone-finance/lambda-settle-redeemer@workspace:packages/lambda/lambda-settle-redeemer":
+  version: 0.0.0-use.local
+  resolution: "@redstone-finance/lambda-settle-redeemer@workspace:packages/lambda/lambda-settle-redeemer"
+  dependencies:
+    "@redstone-finance/chain-configs": "workspace:*"
+    "@redstone-finance/internal-utils": "workspace:*"
+    "@redstone-finance/rpc-providers": "workspace:*"
+    "@redstone-finance/utils": "workspace:*"
+    "@types/aws-lambda": "npm:^8.10.145"
     zod: "npm:^4.1.12"
   languageName: unknown
   linkType: soft
