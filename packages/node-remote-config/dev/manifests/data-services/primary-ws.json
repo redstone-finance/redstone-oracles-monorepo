@@ -34427,6 +34427,18 @@
       "types": [
         "rwa"
       ]
+    },
+    "US_TBILL_912797XA0": {
+      "source": [],
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
     }
   },
   "multiPointPackages": {
