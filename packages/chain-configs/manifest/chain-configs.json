@@ -1247,8 +1247,7 @@
       "currencySymbol": "KAIA",
       "publicRpcUrls": [
         "https://public-en-kairos.node.kaia.io",
-        "https://responsive-green-emerald.kaia-kairos.quiknode.pro",
-        "https://kaia-kairos.blockpi.network/v1/rpc/public"
+        "https://archive-en-kairos.node.kaia.io"
       ],
       "avgBlockTimeMs": 1000,
       "multicall3": {
