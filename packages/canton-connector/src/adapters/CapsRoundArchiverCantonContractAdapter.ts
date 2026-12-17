@@ -1,14 +1,14 @@
 import { CantonClient } from "../client/CantonClient";
-import { CapsRoundHead } from "../utils/capsule-utils";
+import { CapsRoundPointer } from "../utils/capsule-utils";
 import { CapsArchiverCantonContractAdapter } from "./CapsArchiverCantonContractAdapter";
 import { CapsRoundCantonContractAdapter } from "./CapsRoundCantonContractAdapter";
 
-const ARCHIVE_CHOICE = "RoundArchiver_Archive";
-const ROUND_ARCHIVER_TEMPLATE = "Caps.RoundArchiver:RoundArchiver";
+export const ARCHIVE_CHOICE = "RoundArchiver_Archive";
+export const ROUND_ARCHIVER_TEMPLATE = "Caps.RoundArchiver:RoundArchiver";
 const ARCHIVED_NAME = "round";
 
 export class CapsRoundArchiverCantonContractAdapter extends CapsArchiverCantonContractAdapter {
-  private readonly roundAdapter: CapsRoundCantonContractAdapter;
+  protected readonly roundAdapter: CapsRoundCantonContractAdapter;
 
   constructor(
     client: CantonClient,
@@ -30,7 +30,14 @@ export class CapsRoundArchiverCantonContractAdapter extends CapsArchiverCantonCo
     this.roundAdapter = new CapsRoundCantonContractAdapter(client, operatorPartyId, definition);
   }
 
-  protected readStaleIds(roundHead: CapsRoundHead, keptRounds: number, keepPeriodMs: number) {
-    return this.roundAdapter.readStaleRoundIds(roundHead, keptRounds, keepPeriodMs);
+  protected async readStaleIds(
+    roundPointer: CapsRoundPointer,
+    keptRounds: number,
+    keepPeriodMs: number
+  ) {
+    return {
+      latest: roundPointer.round,
+      staleIds: await this.roundAdapter.readStaleRoundIds(roundPointer, keptRounds, keepPeriodMs),
+    };
   }
 }

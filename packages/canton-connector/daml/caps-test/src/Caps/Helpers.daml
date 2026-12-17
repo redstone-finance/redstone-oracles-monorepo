@@ -13,7 +13,7 @@ import RedStoneCapsOracle
 import Time (millisToTime)
 import Caps.Fixtures
 
-createVerifier operator observers signers =
+createVerifier operator observers signers attestationKeys =
   toInterfaceContractId @Verifier <$> submit operator do
     createCmd RedStoneVerifier with
       owner = operator
@@ -21,7 +21,8 @@ createVerifier operator observers signers =
       signers
       signerCountThreshold = verifier_threshold
       feedIds = feed_ids
-      attestationKeys = []
+      schemaVersion = schema_version
+      attestationKeys
       maxBehind = milliseconds freshness_window_ms
       maxAhead = milliseconds freshness_window_ms
 
@@ -40,20 +41,23 @@ createLicense operator owner licensees definition =
 publishedDataPoint distributor dataTimestamp = PublishedDataPointView with
   distributor
   publishedAt = millisToTime dataTimestamp
-  schemaVersion = "1.0.0"
+  schemaVersion = schema_version
   values = signed_values
   metadata = emptyMetadata
 
 publish oracle roundHead license payloadHex =
-  publishFeeds oracle roundHead license feed_ids payloadHex
+  publishAttested oracle roundHead license payloadHex None
 
-publishFeeds oracle roundHead license feedIds payloadHex =
+publishAttested oracle roundHead license payloadHex attestation =
+  publishFeeds oracle roundHead license feed_ids payloadHex attestation
+
+publishFeeds oracle roundHead license feedIds payloadHex attestation =
   exerciseCmd oracle RedStoneCapsOracle_Publish with
     roundHead
     license
     feedIds = map toCodePoints feedIds
     payloadHex
-    attestation = None
+    attestation
 
 createRound actor roundHead content =
   exerciseCmd roundHead RoundHead_CreateRound with actor, content, attestation = None

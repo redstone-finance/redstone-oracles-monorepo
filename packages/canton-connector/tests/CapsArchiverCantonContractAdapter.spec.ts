@@ -2,7 +2,7 @@ import { RedstoneCommon } from "@redstone-finance/utils";
 import { CantonClient, JsonCantonApi } from "../src";
 import { CapsArchiverCantonContractAdapter } from "../src/adapters/CapsArchiverCantonContractAdapter";
 import { CapsCapsuleCantonContractAdapter } from "../src/adapters/CapsCapsuleCantonContractAdapter";
-import { CapsRoundHead, CAPSULE_INTERFACE } from "../src/utils/capsule-utils";
+import { CapsRoundPointer, CAPSULE_INTERFACE } from "../src/utils/capsule-utils";
 import {
   CAPS_ARCHIVE_INTERVAL_MS,
   CAPS_ARCHIVE_PAID_TRAFFIC_COST,
@@ -11,8 +11,7 @@ import {
   CAPS_KEEP_PERIOD_MICROSECONDS,
   CAPS_OLD_AGE_MS,
   CAPS_OPERATOR_PARTY_ID,
-  CAPS_ROUND_HEAD_CREATED_AT_MS,
-  CAPS_ROUND_HEAD_ID,
+  CAPS_ROUND_POINTER_CREATED_AT_MS,
   makeCapsContract,
   spyOnCapsArchiverLedger,
 } from "./test-helpers";
@@ -30,7 +29,7 @@ describe("CapsArchiverCantonContractAdapter", () => {
     jest.restoreAllMocks();
   });
 
-  it("archives the contracts created longer than the keep period before the round head", async () => {
+  it("archives the contracts created longer than the keep period before the round pointer", async () => {
     const { sut, exerciseChoices } = makeAdapter(CAPSULE_AGES_MS);
 
     await sut.run();
@@ -53,9 +52,11 @@ describe("CapsArchiverCantonContractAdapter", () => {
     expect(command.choiceArgument).toEqual(archiveArgument([capsuleId(3)]));
   });
 
-  it("measures the age of a contract against the round head and not the local clock", async () => {
+  it("measures the age of a contract against the round pointer and not the local clock", async () => {
     const { sut, exerciseChoices } = makeAdapter(CAPSULE_AGES_MS);
-    jest.spyOn(Date, "now").mockReturnValue(CAPS_ROUND_HEAD_CREATED_AT_MS + LOCAL_CLOCK_AHEAD_MS);
+    jest
+      .spyOn(Date, "now")
+      .mockReturnValue(CAPS_ROUND_POINTER_CREATED_AT_MS + LOCAL_CLOCK_AHEAD_MS);
 
     await sut.run();
     const [[, [command]]] = exerciseChoices.mock.calls;
@@ -88,7 +89,11 @@ describe("CapsArchiverCantonContractAdapter", () => {
   }
 
   function archiveArgument(capsules: string[]) {
-    return { actor: CAPS_OPERATOR_PARTY_ID, roundHead: CAPS_ROUND_HEAD_ID, capsules };
+    return {
+      actor: CAPS_OPERATOR_PARTY_ID,
+      latest: capsuleId(CAPSULE_AGES_MS.length),
+      capsules,
+    };
   }
 
   function capsuleId(roundNumber: number) {
@@ -118,7 +123,7 @@ class TestCapsArchiverCantonContractAdapter extends CapsArchiverCantonContractAd
     );
   }
 
-  protected readStaleIds(roundHead: CapsRoundHead, keptRounds: number, keepPeriodMs: number) {
-    return this.capsuleAdapter.readStaleCapsuleIds(roundHead, keptRounds, keepPeriodMs);
+  protected readStaleIds(roundPointer: CapsRoundPointer, keptRounds: number, keepPeriodMs: number) {
+    return this.capsuleAdapter.readStaleCapsuleIds(roundPointer, keptRounds, keepPeriodMs);
   }
 }

@@ -4,17 +4,20 @@
   "core": "c99b298486ccfbc7613f1b3258a15e12e2143e15de027f6aac96a4e9e5413ee1",
   "reward_factory": "ebe9ba67fcb11997f1b487457d22fe6155bc2430284df2d1123ca414d9e692fb",
   "featured": "ae6101f56b5f06c3d53296f9015bb40764442182ad7d09f12d6565cfbae8a7e7",
-  "caps_oracle": "811b2512f72ed5f9ed3a160059db731610208e5dc067bee85d7c28ea9986f685",
-  "caps_capsule_archiver": "526d51e495749ba4a93ced8def45de21bf55cfe1548c05fe9fe94d651fab36dd",
-  "caps_round_archiver": "bd05f4e838bf23ea07f72500b88e5e73ce0646213c94d2d2a0b6c6b251251c42",
+  "caps_oracle": "99cf0174fc099f1afbcca3eed86d5a6c2a2846dc56fc63726405091b7d12e236",
+  "caps_capsule_archiver": "fc11785c8876f71fb5c562eb378003efebcb760a654567a5684673b6cc54afd4",
+  "caps_round_archiver": "32c047a750d3426ed05372ef879b9f847ff6b5bf195eb6c000ef76fde23be4a3",
+  "caps_round_merger": "ddfc7e5e9894c9e00b3891cdb14c09c4af694b15bf1abdbdd5cc4194cc549f05",
   "templates": {
     "core": "c99b298486ccfbc7613f1b3258a15e12e2143e15de027f6aac96a4e9e5413ee1:RedStoneCore:RedStoneCore",
     "core_client": "c99b298486ccfbc7613f1b3258a15e12e2143e15de027f6aac96a4e9e5413ee1:RedStoneCoreClient:RedStoneCoreClient",
     "reward_factory": "ebe9ba67fcb11997f1b487457d22fe6155bc2430284df2d1123ca414d9e692fb:RedStoneRewardFactory:RedStoneRewardFactory",
-    "caps_oracle": "811b2512f72ed5f9ed3a160059db731610208e5dc067bee85d7c28ea9986f685:RedStoneCapsOracle:RedStoneCapsOracle",
-    "caps_oracle_state": "811b2512f72ed5f9ed3a160059db731610208e5dc067bee85d7c28ea9986f685:RedStoneCapsOracleState:RedStoneCapsOracleState",
-    "caps_capsule_archiver": "526d51e495749ba4a93ced8def45de21bf55cfe1548c05fe9fe94d651fab36dd:Caps.CapsuleArchiver:CapsuleArchiver",
-    "caps_round_archiver": "bd05f4e838bf23ea07f72500b88e5e73ce0646213c94d2d2a0b6c6b251251c42:Caps.RoundArchiver:RoundArchiver"
+    "caps_oracle": "99cf0174fc099f1afbcca3eed86d5a6c2a2846dc56fc63726405091b7d12e236:RedStoneCapsOracle:RedStoneCapsOracle",
+    "caps_oracle_state": "99cf0174fc099f1afbcca3eed86d5a6c2a2846dc56fc63726405091b7d12e236:RedStoneCapsOracleState:RedStoneCapsOracleState",
+    "caps_capsule_archiver": "fc11785c8876f71fb5c562eb378003efebcb760a654567a5684673b6cc54afd4:Caps.CapsuleArchiver:CapsuleArchiver",
+    "caps_round_archiver": "32c047a750d3426ed05372ef879b9f847ff6b5bf195eb6c000ef76fde23be4a3:Caps.RoundArchiver:RoundArchiver",
+    "caps_round_merger": "ddfc7e5e9894c9e00b3891cdb14c09c4af694b15bf1abdbdd5cc4194cc549f05:Caps.RoundMerger:RoundMerger",
+    "caps_meta_round_registry": "ddfc7e5e9894c9e00b3891cdb14c09c4af694b15bf1abdbdd5cc4194cc549f05:Caps.RoundMerger.MetaRoundRegistry:MetaRoundRegistry"
   },
   "interfaces": {
     "adapter": "#redstone-interface-v1:IRedStoneAdapter:IRedStoneAdapter",

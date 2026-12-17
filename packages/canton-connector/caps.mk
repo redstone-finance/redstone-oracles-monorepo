@@ -12,12 +12,14 @@ CAPS_FEED_IDS=ETH BTC CC
 CAPS_CONFIG=$(CAPS_DEPLOY_DIR)/redstone-primary-prod.json
 CAPS_AUTH=$(if $(filter localnet,$(NETWORK)),,get-token)
 CAPS_API=$(if $(filter localnet,$(NETWORK)),$(JSON_API),$(CANTON_API))
+CAPS_ROUND_ARCHIVER_PACKAGE=$(shell jq -r '.$(NETWORK).capsRoundArchiverId' src/canton-defs.json)
 
 CAPS_VERIFIER_TEMPLATE_ID=\#caps-verifier-redstone:Caps.Verifier.RedStone:RedStoneVerifier
 CAPS_PROPOSAL_TEMPLATE_ID=\#caps-core:Caps.Core.DataDefinition:DefinitionProposal
 CAPS_LICENSE_TEMPLATE_ID=\#caps-core:Caps.Core.License:License
 CAPS_ARCHIVER_TEMPLATE_ID=\#caps-capsule-archiver:Caps.CapsuleArchiver:CapsuleArchiver
 CAPS_ROUND_ARCHIVER_TEMPLATE_ID=\#caps-round-archiver:Caps.RoundArchiver:RoundArchiver
+CAPS_MERGER_TEMPLATE_ID=\#caps-round-merger:Caps.RoundMerger:RoundMerger
 CAPS_ORACLE_TEMPLATE_ID=\#caps-redstone-oracle:RedStoneCapsOracle:RedStoneCapsOracle
 CAPS_STATE_TEMPLATE_ID=\#caps-redstone-oracle:RedStoneCapsOracleState:RedStoneCapsOracleState
 
@@ -84,6 +86,9 @@ caps-archiver: check-party-suffix $(CAPS_AUTH)
 caps-round-archiver: check-party-suffix $(CAPS_AUTH)
 	$(call caps_create,round-archiver,$(CAPS_ROUND_ARCHIVER_TEMPLATE_ID))
 
+caps-merger: check-party-suffix $(CAPS_AUTH)
+	$(call caps_create,merger,$(CAPS_MERGER_TEMPLATE_ID))
+
 caps-oracle: check-party-suffix $(CAPS_AUTH)
 	$(call caps_create,oracle,$(CAPS_ORACLE_TEMPLATE_ID))
 
@@ -98,6 +103,6 @@ caps-deploy:
 	$(MAKE) caps-definition
 	$(MAKE) caps-license
 	$(MAKE) caps-archiver
-	$(MAKE) caps-round-archiver
+	$(MAKE) $(if $(filter %caps-round-merger,$(CAPS_ROUND_ARCHIVER_PACKAGE)),caps-merger,caps-round-archiver)
 	$(MAKE) caps-oracle
 	$(MAKE) caps-state

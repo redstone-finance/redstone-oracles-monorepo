@@ -6,6 +6,10 @@ import { CapsCapsuleArchiverCantonContractAdapter } from "./CapsCapsuleArchiverC
 import { CapsOracleCantonContractAdapter } from "./CapsOracleCantonContractAdapter";
 import { CapsRewardsCantonContractAdapter } from "./CapsRewardsCantonContractAdapter";
 import { CapsRoundArchiverCantonContractAdapter } from "./CapsRoundArchiverCantonContractAdapter";
+import {
+  CapsRoundMergerCantonContractAdapter,
+  ROUND_MERGER_PACKAGE_ID,
+} from "./CapsRoundMergerCantonContractAdapter";
 import { PricesCantonContractAdapter } from "./PricesCantonContractAdapter";
 
 export function makeCantonContractAdapter(
@@ -20,6 +24,17 @@ export function makeCantonContractAdapter(
         )
       )
     : new PricesCantonContractAdapter(client, config, packageId);
+}
+
+export function makeCapsRoundArchiver(
+  client: CantonClient,
+  operatorPartyId: string,
+  intervalMs: number,
+  definition: string
+) {
+  return client.getDefs().capsRoundArchiverId === ROUND_MERGER_PACKAGE_ID
+    ? new CapsRoundMergerCantonContractAdapter(client, operatorPartyId, intervalMs, definition)
+    : new CapsRoundArchiverCantonContractAdapter(client, operatorPartyId, intervalMs, definition);
 }
 
 function makePlugins(
@@ -42,12 +57,7 @@ function makePlugins(
 ) {
   return [
     RedstoneCommon.isDefined(capsRoundArchiveIntervalMs)
-      ? new CapsRoundArchiverCantonContractAdapter(
-          client,
-          updaterPartyId,
-          capsRoundArchiveIntervalMs,
-          adapterId
-        )
+      ? makeCapsRoundArchiver(client, updaterPartyId, capsRoundArchiveIntervalMs, adapterId)
       : undefined,
     RedstoneCommon.isDefined(capsCapsuleArchiveIntervalMs)
       ? new CapsCapsuleArchiverCantonContractAdapter(

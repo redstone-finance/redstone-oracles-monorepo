@@ -1,0 +1,20 @@
+module Test.Caps.Attestation where
+
+import DA.Action (void)
+import Daml.Script
+import Time (millisToTime)
+import Caps.Fixtures
+import Caps.Helpers
+import Caps.SetUp
+
+testAttestedRoundPublishes = do
+  deployment <- setUpWithAttestationKeys [attestation_key]
+
+  void $ submit deployment.operator =<<
+    publishFirstPayload deployment (Some first_round_attestation)
+
+publishFirstPayload deployment attestation = do
+  let Deployment{oracle, setupRoundHead, license} = deployment
+  setTime $ millisToTime first_data_timestamp
+
+  pure $ publishAttested oracle setupRoundHead license first_payload attestation

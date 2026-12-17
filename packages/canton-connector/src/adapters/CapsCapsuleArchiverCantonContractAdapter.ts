@@ -1,10 +1,10 @@
 import { CantonClient } from "../client/CantonClient";
-import { CapsRoundHead } from "../utils/capsule-utils";
+import { CapsRoundPointer } from "../utils/capsule-utils";
 import { CapsArchiverCantonContractAdapter } from "./CapsArchiverCantonContractAdapter";
 import { CapsCapsuleCantonContractAdapter } from "./CapsCapsuleCantonContractAdapter";
 
-const ARCHIVE_CHOICE = "CapsuleArchiver_Archive";
-const CAPSULE_ARCHIVER_TEMPLATE = "Caps.CapsuleArchiver:CapsuleArchiver";
+export const ARCHIVE_CHOICE = "CapsuleArchiver_Archive";
+export const CAPSULE_ARCHIVER_TEMPLATE = "Caps.CapsuleArchiver:CapsuleArchiver";
 const ARCHIVED_NAME = "capsule";
 
 export class CapsCapsuleArchiverCantonContractAdapter extends CapsArchiverCantonContractAdapter {
@@ -30,7 +30,7 @@ export class CapsCapsuleArchiverCantonContractAdapter extends CapsArchiverCanton
     this.capsuleAdapter = new CapsCapsuleCantonContractAdapter(client, operatorPartyId, definition);
   }
 
-  protected readStaleIds(roundHead: CapsRoundHead, keptRounds: number, keepPeriodMs: number) {
-    return this.capsuleAdapter.readStaleCapsuleIds(roundHead, keptRounds, keepPeriodMs);
+  protected readStaleIds(roundPointer: CapsRoundPointer, keptRounds: number, keepPeriodMs: number) {
+    return this.capsuleAdapter.readStaleCapsuleIds(roundPointer, keptRounds, keepPeriodMs);
   }
 }

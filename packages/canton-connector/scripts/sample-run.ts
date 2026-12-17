@@ -14,7 +14,7 @@ import { makeDefaultClient, makePartyId } from "./utils";
 const VIEWER_PARTY_NAME = `RedStoneOracleViewer`;
 const UPDATER_PARTY_NAME = `RedStoneOracleUpdater`;
 const ADAPTER_ID =
-  "004f4041ca1cbeb0333a45828380eef045826a9918054cb9223d95b46b3614e086ca12122066489fff8ddceee0dbc8772f3f3f481529399d0249a4a3604e78ca02cb20112b";
+  "0059757da9500a395d4e64a56e2c3a66c405a460ed5fdcb9a53c6b167bd8567f0dca12122046d3937bb8879060082652634f438de117c3babb76959b905dea9c300660b20f";
 
 async function main() {
   const client = makeDefaultClient();

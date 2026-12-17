@@ -82,11 +82,13 @@ export class CapsOracleCantonContractAdapter extends PricesCantonContractAdapter
   }
 
   override async exerciseWritePricesChoice(actAs: string, argument: PayloadArgument) {
-    const {
-      contractId,
-      createArgument: { license },
-    } = await this.fetchOracle();
-    const roundHead = await this.roundHeadAdapter.readRoundHead();
+    const [
+      {
+        contractId,
+        createArgument: { license },
+      },
+      roundHead,
+    ] = await Promise.all([this.fetchOracle(), this.roundHeadAdapter.readRoundHead()]);
     const attestation = this.attest(roundHead.roundNumber + 1, argument.payloadHex);
 
     const { result, metadata } = await this.client.exerciseChoice<PublishArgument, PublishResult>(

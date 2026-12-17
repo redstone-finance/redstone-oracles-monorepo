@@ -1,6 +1,11 @@
 import { RedstoneCommon } from "@redstone-finance/utils";
 import { CantonClient } from "../client/CantonClient";
-import { CAPSULE_INTERFACE, CapsRoundHead, selectStaleCapsContracts } from "../utils/capsule-utils";
+import {
+  CAPSULE_INTERFACE,
+  CapsRoundPointer,
+  findLatestCapsContractId,
+  selectStaleCapsContracts,
+} from "../utils/capsule-utils";
 import { CapsApiCantonContractAdapter } from "./CapsApiCantonContractAdapter";
 
 interface CapsuleArgument {
@@ -17,12 +22,19 @@ export class CapsCapsuleCantonContractAdapter extends CapsApiCantonContractAdapt
     super(client, CAPSULE_INTERFACE, actAs, definition);
   }
 
-  async readStaleCapsuleIds(roundHead: CapsRoundHead, keptRounds: number, keepPeriodMs: number) {
+  async readStaleCapsuleIds(
+    roundPointer: CapsRoundPointer,
+    keptRounds: number,
+    keepPeriodMs: number
+  ) {
     const capsules = await this.fetchDefinitionContracts();
 
-    return selectStaleCapsContracts(capsules, roundHead, keptRounds, keepPeriodMs).map(
-      ({ contractId }) => contractId
-    );
+    return {
+      latest: findLatestCapsContractId(capsules),
+      staleIds: selectStaleCapsContracts(capsules, roundPointer, keptRounds, keepPeriodMs).map(
+        ({ contractId }) => contractId
+      ),
+    };
   }
 
   async readDataPoint(capsule: string, offset?: number) {

@@ -44,7 +44,7 @@
     "capsInterfaceId": "#caps-api-core-v1",
     "capsOracleId": "#caps-redstone-oracle",
     "capsCapsuleArchiverId": "#caps-capsule-archiver",
-    "capsRoundArchiverId": "#caps-round-archiver",
+    "capsRoundArchiverId": "#caps-round-merger",
     "featuredInterfaceId": "#splice-api-featured-app-v2:Splice.Api.FeaturedAppRightV2:FeaturedAppRight",
     "node": {
       "globalDomain": "global-domain::1220be58c29e65de40bf273be1dc2b266d43a9a002ea5b18955aeef7aac881bb471a",

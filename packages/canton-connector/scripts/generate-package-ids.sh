@@ -110,6 +110,7 @@ PILL_FACTORY_INTERFACE=$(interface_exists IRedStonePricePillFactory)
 CAPS_ORACLE_HASH=$(extract_optional_hash caps-oracle)
 CAPS_CAPSULE_ARCHIVER_HASH=$(extract_optional_vendored_hash deps caps-capsule-archiver)
 CAPS_ROUND_ARCHIVER_HASH=$(extract_optional_vendored_hash deps caps-round-archiver)
+CAPS_ROUND_MERGER_HASH=$(extract_optional_vendored_hash deps caps-round-merger)
 
 jq -n \
   --arg interface "$INTERFACE_HASH" \
@@ -126,6 +127,7 @@ jq -n \
   --arg caps_oracle "$CAPS_ORACLE_HASH" \
   --arg caps_capsule_archiver "$CAPS_CAPSULE_ARCHIVER_HASH" \
   --arg caps_round_archiver "$CAPS_ROUND_ARCHIVER_HASH" \
+  --arg caps_round_merger "$CAPS_ROUND_MERGER_HASH" \
   '{
     redstone_sdk: $sdk,
     interface: $interface,
@@ -139,6 +141,7 @@ jq -n \
     caps_oracle: $caps_oracle,
     caps_capsule_archiver: $caps_capsule_archiver,
     caps_round_archiver: $caps_round_archiver,
+    caps_round_merger: $caps_round_merger,
     templates: {
       adapter: ($adapter + ":RedStoneAdapter:RedStoneAdapter"),
       core: ($core + ":RedStoneCore:RedStoneCore"),
@@ -148,7 +151,9 @@ jq -n \
       caps_oracle: ($caps_oracle + ":RedStoneCapsOracle:RedStoneCapsOracle"),
       caps_oracle_state: ($caps_oracle + ":RedStoneCapsOracleState:RedStoneCapsOracleState"),
       caps_capsule_archiver: ($caps_capsule_archiver + ":Caps.CapsuleArchiver:CapsuleArchiver"),
-      caps_round_archiver: ($caps_round_archiver + ":Caps.RoundArchiver:RoundArchiver")
+      caps_round_archiver: ($caps_round_archiver + ":Caps.RoundArchiver:RoundArchiver"),
+      caps_round_merger: ($caps_round_merger + ":Caps.RoundMerger:RoundMerger"),
+      caps_meta_round_registry: ($caps_round_merger + ":Caps.RoundMerger.MetaRoundRegistry:MetaRoundRegistry")
     },
     interfaces: {
       adapter: ($interface + ":IRedStoneAdapter:IRedStoneAdapter"),
@@ -166,4 +171,5 @@ jq -n \
   | if $pill_factory_interface == "" then del(.interfaces.pill_factory) else . end
   | if $caps_oracle == "" then del(.caps_oracle, .templates.caps_oracle, .templates.caps_oracle_state) else . end
   | if $caps_capsule_archiver == "" then del(.caps_capsule_archiver, .templates.caps_capsule_archiver) else . end
-  | if $caps_round_archiver == "" then del(.caps_round_archiver, .templates.caps_round_archiver) else . end'
+  | if $caps_round_archiver == "" then del(.caps_round_archiver, .templates.caps_round_archiver) else . end
+  | if $caps_round_merger == "" then del(.caps_round_merger, .templates.caps_round_merger, .templates.caps_meta_round_registry) else . end'

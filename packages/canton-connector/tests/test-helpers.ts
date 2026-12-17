@@ -21,7 +21,7 @@ import {
   CAPS_ORACLE_STATE_TEMPLATE,
   CAPSULE_INTERFACE,
   CapsuleDataPoint,
-  ROUND_HEAD_INTERFACE,
+  ROUND_POINTER_INTERFACE,
 } from "../src/utils/capsule-utils";
 import { getCantonFeedId } from "../src/utils/conversions";
 import { ActiveContract } from "../src/utils/utils";
@@ -45,13 +45,13 @@ export const ALL_FEED_IDS = ["CC", UPDATED_FEED_ID, "BTC"];
 export const CAPS_OPERATOR_PARTY_ID = "RedStoneOracleUpdater::1220ab";
 export const CAPS_DEFINITION = "definition-1";
 export const CAPS_ARCHIVER_ID = "archiver-1";
-export const CAPS_ROUND_HEAD_ID = "head-1";
+export const CAPS_LATEST_ROUND_ID = "round-latest";
 export const CAPS_KEPT_ROUNDS = 2;
 export const CAPS_KEEP_PERIOD_MICROSECONDS = 60_000_000;
 export const CAPS_ARCHIVE_INTERVAL_MS = 1000;
 export const CAPS_ARCHIVE_PAID_TRAFFIC_COST = 2500;
 export const CAPS_OLD_AGE_MS = 120_000;
-export const CAPS_ROUND_HEAD_CREATED_AT_MS = Date.parse("2026-10-28T10:00:00Z");
+export const CAPS_ROUND_POINTER_CREATED_AT_MS = Date.parse("2026-10-28T10:00:00Z");
 export const ADAPTER_CONFIG = {
   ...CANTON_CONTRACT_ADAPTER_DEFAULT_CONFIG,
   viewerPartyId: SIGNATORY,
@@ -180,8 +180,15 @@ export const makeCapsContract = (contractId: string, roundNumber: number, ageMs:
   activeContract(
     contractId,
     { definition: CAPS_DEFINITION, roundNumber: roundNumber.toString() },
-    { createdAt: new Date(CAPS_ROUND_HEAD_CREATED_AT_MS - ageMs).toISOString() }
+    { createdAt: new Date(CAPS_ROUND_POINTER_CREATED_AT_MS - ageMs).toISOString() }
   );
+
+export const makeCapsArchiverContract = () =>
+  activeContract(CAPS_ARCHIVER_ID, {
+    definition: CAPS_DEFINITION,
+    keptRounds: CAPS_KEPT_ROUNDS.toString(),
+    keepPeriod: { microseconds: CAPS_KEEP_PERIOD_MICROSECONDS.toString() },
+  });
 
 export const spyOnCapsArchiverLedger = (
   client: CantonClient,
@@ -189,16 +196,20 @@ export const spyOnCapsArchiverLedger = (
   archivedContracts: ActiveContract[],
   roundNumber: number
 ) => {
-  jest.spyOn(client, "getActiveTemplateContractsData").mockResolvedValue([
-    activeContract(CAPS_ARCHIVER_ID, {
-      definition: CAPS_DEFINITION,
-      keptRounds: CAPS_KEPT_ROUNDS.toString(),
-      keepPeriod: { microseconds: CAPS_KEEP_PERIOD_MICROSECONDS.toString() },
-    }),
-  ]);
+  jest
+    .spyOn(client, "getActiveTemplateContractsData")
+    .mockResolvedValue([makeCapsArchiverContract()]);
   spyOnInterfaceActiveContracts(client, {
-    [`${Defs.capsInterfaceId}:${ROUND_HEAD_INTERFACE}`]: [
-      makeCapsContract(CAPS_ROUND_HEAD_ID, roundNumber, 0),
+    [`${Defs.capsInterfaceId}:${ROUND_POINTER_INTERFACE}`]: [
+      activeContract(
+        "pointer-1",
+        {
+          definition: CAPS_DEFINITION,
+          round: CAPS_LATEST_ROUND_ID,
+          roundNumber: roundNumber.toString(),
+        },
+        { createdAt: new Date(CAPS_ROUND_POINTER_CREATED_AT_MS).toISOString() }
+      ),
     ],
     [`${Defs.capsInterfaceId}:${archivedInterface}`]: archivedContracts,
   });

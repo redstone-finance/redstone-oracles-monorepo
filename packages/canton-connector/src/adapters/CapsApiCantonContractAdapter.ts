@@ -14,8 +14,8 @@ export abstract class CapsApiCantonContractAdapter extends CantonContractAdapter
     super(client, client.getDefs().capsInterfaceId, interfaceName);
   }
 
-  protected async fetchDefinitionContracts() {
-    const contracts = await this.client.getActiveContractsData<CapsRoundArgument>(
+  protected async fetchDefinitionContracts<T extends CapsRoundArgument>() {
+    const contracts = await this.client.getActiveContractsData<T>(
       this.actAs,
       this.getInterfaceId(),
       this.getDefinitionFilter()

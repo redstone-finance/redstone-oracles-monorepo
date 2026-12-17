@@ -1,14 +1,25 @@
 import {
   CantonClient,
+  CantonNetwork,
   JsonCantonApi,
   makeCantonContractAdapter,
+  makeCapsRoundArchiver,
   PricesCantonContractAdapter,
 } from "../src";
 import { CapsOracleCantonContractAdapter } from "../src/adapters/CapsOracleCantonContractAdapter";
+import { CapsRoundArchiverCantonContractAdapter } from "../src/adapters/CapsRoundArchiverCantonContractAdapter";
+import { CapsRoundMergerCantonContractAdapter } from "../src/adapters/CapsRoundMergerCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
-import { ADAPTER_CONFIG, SIGNATORY } from "./test-helpers";
+import {
+  ADAPTER_CONFIG,
+  CAPS_ARCHIVE_INTERVAL_MS,
+  CAPS_DEFINITION,
+  CAPS_OPERATOR_PARTY_ID,
+  SIGNATORY,
+} from "./test-helpers";
 
 const Defs = contracts.devnet;
+const JSON_API_URL = "http://localhost:7575";
 const REQUESTED_INTERFACE_ID = "#redstone-interface-requested";
 const ADAPTER_CONTRACT_ID = "adapter-1";
 
@@ -50,11 +61,34 @@ describe("makeCantonContractAdapter", () => {
   });
 
   function makeClient() {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = new CantonClient(new JsonCantonApi(JSON_API_URL));
     const getActiveContractData = jest
       .spyOn(client, "getActiveContractData")
       .mockResolvedValue({ contractId: ADAPTER_CONTRACT_ID, createArgument: {} });
 
     return { client, getActiveContractData };
+  }
+});
+
+describe("makeCapsRoundArchiver", () => {
+  it("makes the round merger when the round archiver package of the defs is the merger", () => {
+    const sut = makeRoundArchiver("devnet");
+
+    expect(sut.constructor).toBe(CapsRoundMergerCantonContractAdapter);
+  });
+
+  it("makes the round archiver for the round archiver package of the defs", () => {
+    const sut = makeRoundArchiver("mainnet");
+
+    expect(sut.constructor).toBe(CapsRoundArchiverCantonContractAdapter);
+  });
+
+  function makeRoundArchiver(network: CantonNetwork) {
+    return makeCapsRoundArchiver(
+      new CantonClient(new JsonCantonApi(JSON_API_URL), network),
+      CAPS_OPERATOR_PARTY_ID,
+      CAPS_ARCHIVE_INTERVAL_MS,
+      CAPS_DEFINITION
+    );
   }
 });

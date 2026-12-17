@@ -1,8 +1,8 @@
 import { RedstoneCommon } from "@redstone-finance/utils";
 import { CantonClient } from "../client/CantonClient";
-import { CapsRoundHead } from "../utils/capsule-utils";
+import { CapsRoundPointer } from "../utils/capsule-utils";
 import { CapsDefinitionPluginCantonContractAdapter } from "./CapsDefinitionPluginCantonContractAdapter";
-import { CapsRoundHeadCantonContractAdapter } from "./CapsRoundHeadCantonContractAdapter";
+import { CapsRoundPointerCantonContractAdapter } from "./CapsRoundPointerCantonContractAdapter";
 
 interface ArchiverArgument {
   definition: string;
@@ -11,7 +11,7 @@ interface ArchiverArgument {
 }
 
 export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPluginCantonContractAdapter<ArchiverArgument> {
-  private readonly roundHeadAdapter: CapsRoundHeadCantonContractAdapter;
+  protected readonly roundPointerAdapter: CapsRoundPointerCantonContractAdapter;
 
   protected constructor(
     client: CantonClient,
@@ -25,7 +25,7 @@ export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPl
   ) {
     super(client, packageId, templateName, operatorPartyId, intervalMs, definition);
 
-    this.roundHeadAdapter = new CapsRoundHeadCantonContractAdapter(
+    this.roundPointerAdapter = new CapsRoundPointerCantonContractAdapter(
       client,
       operatorPartyId,
       definition
@@ -33,16 +33,18 @@ export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPl
   }
 
   protected async execute() {
-    const archiver = await this.fetchPluginContract();
+    const [archiver, roundPointer] = await Promise.all([
+      this.fetchPluginContract(),
+      this.roundPointerAdapter.readRoundPointer(),
+    ]);
     const { keptRounds, keepPeriod } = archiver.createArgument;
-    const roundHead = await this.roundHeadAdapter.readRoundHead();
-    const staleIds = await this.readStaleIds(
-      roundHead,
+    const { latest, staleIds } = await this.readStaleIds(
+      roundPointer,
       Number(keptRounds),
       RedstoneCommon.microsecsToMs(Number(keepPeriod.microseconds))
     );
 
-    if (staleIds.length === 0) {
+    if (!RedstoneCommon.isDefined(latest) || staleIds.length === 0) {
       return undefined;
     }
 
@@ -54,7 +56,7 @@ export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPl
           contractId: archiver.contractId,
           argument: {
             actor: this.operatorPartyId,
-            roundHead: roundHead.id,
+            latest,
             [`${this.archivedName}s`]: staleIds,
           },
         },
@@ -68,8 +70,8 @@ export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPl
   }
 
   protected abstract readStaleIds(
-    roundHead: CapsRoundHead,
+    roundPointer: CapsRoundPointer,
     keptRounds: number,
     keepPeriodMs: number
-  ): Promise<string[]>;
+  ): Promise<{ latest?: string; staleIds: string[] }>;
 }

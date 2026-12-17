@@ -1,8 +1,9 @@
 import { CantonClient } from "../client/CantonClient";
 import {
-  CapsRoundHead,
+  CapsRoundPointer,
   getCapsRoundNumber,
   ROUND_INTERFACE,
+  selectMergeableCapsRounds,
   selectStaleCapsContracts,
 } from "../utils/capsule-utils";
 import { CapsApiCantonContractAdapter } from "./CapsApiCantonContractAdapter";
@@ -14,15 +15,27 @@ export class CapsRoundCantonContractAdapter extends CapsApiCantonContractAdapter
     super(client, ROUND_INTERFACE, actAs, definition);
   }
 
-  async readStaleRoundIds(roundHead: CapsRoundHead, keptRounds: number, keepPeriodMs: number) {
+  async readStaleRoundIds(
+    roundPointer: CapsRoundPointer,
+    keptRounds: number,
+    keepPeriodMs: number
+  ) {
     const rounds = await this.fetchDefinitionContracts();
     const staleRounds = selectStaleCapsContracts(
       rounds.filter((round) => getCapsRoundNumber(round) !== GENESIS_ROUND_NUMBER),
-      roundHead,
+      roundPointer,
       keptRounds,
       keepPeriodMs
     );
 
     return staleRounds.map(({ contractId }) => contractId);
+  }
+
+  async readMergeableRoundIds(roundPointer: CapsRoundPointer, keptRounds: number) {
+    const rounds = await this.fetchDefinitionContracts();
+
+    return selectMergeableCapsRounds(rounds, roundPointer, keptRounds).map(
+      ({ contractId }) => contractId
+    );
   }
 }

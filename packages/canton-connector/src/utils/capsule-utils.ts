@@ -23,8 +23,12 @@ export interface CapsRoundArgument {
   roundNumber: string;
 }
 
-export interface CapsRoundHead {
-  id: string;
+export interface CapsRoundPointerArgument extends CapsRoundArgument {
+  round: string;
+}
+
+export interface CapsRoundPointer {
+  round: string;
   roundNumber: number;
   createdAtMs: number;
 }
@@ -40,6 +44,7 @@ interface CapsOracleStateArgument {
 export const CAPSULE_INTERFACE = makeCapsApiCoreName("Capsule");
 export const ROUND_INTERFACE = makeCapsApiCoreName("Round");
 export const ROUND_HEAD_INTERFACE = makeCapsApiCoreName("RoundHead");
+export const ROUND_POINTER_INTERFACE = makeCapsApiCoreName("RoundPointer");
 export const CAPS_ORACLE_STATE_TEMPLATE = "RedStoneCapsOracleState:RedStoneCapsOracleState";
 
 export function extractCapsuleEvents(events: Event[]) {
@@ -64,15 +69,29 @@ export function getCreatedAtMs(contract: { createdAt: string }) {
 
 export function selectStaleCapsContracts(
   contracts: TypedCreatedEvent<CapsRoundArgument>[],
-  roundHead: CapsRoundHead,
+  roundPointer: CapsRoundPointer,
   keptRounds: number,
   keepPeriodMs: number
 ) {
   return contracts.filter(
     (contract) =>
-      getCapsRoundNumber(contract) + keptRounds <= roundHead.roundNumber &&
-      getCreatedAtMs(contract) + keepPeriodMs < roundHead.createdAtMs
+      getCapsRoundNumber(contract) + keptRounds <= roundPointer.roundNumber &&
+      getCreatedAtMs(contract) + keepPeriodMs < roundPointer.createdAtMs
   );
+}
+
+export function selectMergeableCapsRounds(
+  rounds: TypedCreatedEvent<CapsRoundArgument>[],
+  roundPointer: CapsRoundPointer,
+  keptRounds: number
+) {
+  return rounds.filter(
+    (round) => getCapsRoundNumber(round) + keptRounds <= roundPointer.roundNumber
+  );
+}
+
+export function findLatestCapsContractId(contracts: TypedCreatedEvent<CapsRoundArgument>[]) {
+  return _.maxBy(contracts, getCapsRoundNumber)?.contractId;
 }
 
 function findCapsWriteTimestamp(createdEvents: CreatedEvent[]) {

@@ -14,7 +14,7 @@ testOracleRejectsUncoveredFeed = do
   setTime $ millisToTime first_data_timestamp
 
   submitMustFail operator $ publishFeeds oracle setupRoundHead license
-    (feed_ids <> [uncovered_feed_id]) first_payload
+    (feed_ids <> [uncovered_feed_id]) first_payload None
 
 testOracleRejectsNonOperator = do
   deployment <- setUp

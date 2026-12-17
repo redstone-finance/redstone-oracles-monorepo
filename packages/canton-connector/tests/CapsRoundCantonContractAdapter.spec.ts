@@ -10,7 +10,8 @@ const KEPT_ROUNDS = 1;
 const KEEP_PERIOD_MS = 60_000;
 const OLD_AGE_MS = 120_000;
 const NEWEST_CREATED_AT_MS = Date.parse("2026-11-09T10:00:00Z");
-const ROUND_HEAD = { id: "head-1", roundNumber: 2, createdAtMs: NEWEST_CREATED_AT_MS };
+const LATEST_ROUND_ID = "round-2";
+const ROUND_POINTER = { round: LATEST_ROUND_ID, roundNumber: 2, createdAtMs: NEWEST_CREATED_AT_MS };
 
 describe("CapsRoundCantonContractAdapter", () => {
   let sut: CapsRoundCantonContractAdapter;
@@ -20,7 +21,7 @@ describe("CapsRoundCantonContractAdapter", () => {
     spyOnFilteredActiveContracts(client, "getActiveContractsData", [
       round("round-0", DEFINITION, 0, OLD_AGE_MS),
       round(STALE_ROUND_ID, DEFINITION, 1, OLD_AGE_MS),
-      round("round-2", DEFINITION, 2, 0),
+      round(LATEST_ROUND_ID, DEFINITION, 2, 0),
       round("round-of-other-definition", OTHER_DEFINITION, 1, OLD_AGE_MS),
     ]);
     sut = new CapsRoundCantonContractAdapter(client, OPERATOR_PARTY_ID, DEFINITION);
@@ -31,7 +32,7 @@ describe("CapsRoundCantonContractAdapter", () => {
   });
 
   it("returns the stale rounds of its definition and never the genesis round", async () => {
-    expect(await sut.readStaleRoundIds(ROUND_HEAD, KEPT_ROUNDS, KEEP_PERIOD_MS)).toEqual([
+    expect(await sut.readStaleRoundIds(ROUND_POINTER, KEPT_ROUNDS, KEEP_PERIOD_MS)).toEqual([
       STALE_ROUND_ID,
     ]);
   });

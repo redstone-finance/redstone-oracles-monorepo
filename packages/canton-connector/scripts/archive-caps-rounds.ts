@@ -1,6 +1,7 @@
 import { RedstoneCommon } from "@redstone-finance/utils";
 import { z } from "zod";
 import { CapsRoundArchiverCantonContractAdapter } from "../src/adapters/CapsRoundArchiverCantonContractAdapter";
+import { makeCapsRoundArchiver } from "../src/adapters/make-canton-contract-adapter";
 import { makeDefaultClient, makePartyId } from "./utils";
 
 const OPERATOR_PARTY_NAME = `RedStoneOracleUpdater`;
@@ -20,7 +21,7 @@ async function main(definitionArg?: string, maxIterationsArg?: string, intervalM
     .transform((limit) => (limit === 0 ? Number.POSITIVE_INFINITY : limit))
     .parse(maxIterationsArg);
   const intervalMs = z.coerce.number().int().nonnegative().default(0).parse(intervalMsArg);
-  const archiver = new CapsRoundArchiverCantonContractAdapter(
+  const archiver = makeCapsRoundArchiver(
     client,
     makePartyId(OPERATOR_PARTY_NAME),
     UNTHROTTLED_INTERVAL_MS,
