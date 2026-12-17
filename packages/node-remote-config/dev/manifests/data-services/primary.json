@@ -1535,7 +1535,6 @@
         "binance-usdt",
         "bingx-usdt",
         "bitget-usdt",
-        "bybit-usdc",
         "bybit-usdt",
         "gate-usdt",
         "kraken-eur",
@@ -5798,10 +5797,6 @@
         "htx-usdt",
         "kraken-usd",
         "kraken-usdt",
-        "kucoin-usdc",
-        "kucoin-usdt",
-        "mexc-usdc",
-        "mexc-usdt",
         "xt-usdt"
       ],
       "denomination": "USD",

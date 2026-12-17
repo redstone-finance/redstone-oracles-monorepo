@@ -12389,7 +12389,6 @@
         "kraken_deferred-usdt",
         "ws-spot-htx-usdt",
         "ws-spot-kraken-usd",
-        "ws-spot-kucoin-usdt",
         "ws-spot-xt-usdt"
       ],
       "denomination": "USD",
