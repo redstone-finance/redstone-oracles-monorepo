@@ -1,6 +1,6 @@
-import { CantonClient, JsonCantonApi } from "../src";
+import { CantonClient } from "../src";
 import { CapsRoundHeadCantonContractAdapter } from "../src/adapters/CapsRoundHeadCantonContractAdapter";
-import { activeContract, spyOnFilteredActiveContracts } from "./test-helpers";
+import { activeContract, makeTestCantonClient, spyOnFilteredActiveContracts } from "./test-helpers";
 
 const UPDATER_PARTY_ID = "RedStoneOracleUpdater::1220ab";
 const VIEWER_PARTY_ID = "RedStoneOracleViewer::1220ab";
@@ -14,7 +14,7 @@ describe("CapsRoundHeadCantonContractAdapter", () => {
   let client: CantonClient;
 
   beforeEach(() => {
-    client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    client = makeTestCantonClient();
     spyOnFilteredActiveContracts(client, "getActiveContractsData", [
       activeContract(
         HEAD_ID,

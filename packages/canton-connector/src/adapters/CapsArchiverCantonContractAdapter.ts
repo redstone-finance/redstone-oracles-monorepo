@@ -1,6 +1,7 @@
 import { RedstoneCommon } from "@redstone-finance/utils";
 import { CantonClient } from "../client/CantonClient";
 import { CapsRoundPointer } from "../utils/capsule-utils";
+import { ChoiceInput } from "./CantonContractAdapter";
 import { CapsDefinitionPluginCantonContractAdapter } from "./CapsDefinitionPluginCantonContractAdapter";
 import { CapsRoundPointerCantonContractAdapter } from "./CapsRoundPointerCantonContractAdapter";
 
@@ -11,7 +12,7 @@ interface ArchiverArgument {
 }
 
 export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPluginCantonContractAdapter<ArchiverArgument> {
-  protected readonly roundPointerAdapter: CapsRoundPointerCantonContractAdapter;
+  private readonly roundPointerAdapter: CapsRoundPointerCantonContractAdapter;
 
   protected constructor(
     client: CantonClient,
@@ -50,23 +51,25 @@ export abstract class CapsArchiverCantonContractAdapter extends CapsDefinitionPl
 
     const { metadata } = await this.exerciseChoices(
       this.operatorPartyId,
-      [
-        {
-          choice: this.archiveChoice,
-          contractId: archiver.contractId,
-          argument: {
-            actor: this.operatorPartyId,
-            latest,
-            [`${this.archivedName}s`]: staleIds,
-          },
-        },
-      ],
+      [this.makeRetireChoice(archiver.contractId, latest, staleIds)],
       this.getInterfaceId()
     );
 
     this.logger.log(`Archived ${RedstoneCommon.getNS(staleIds.length, this.archivedName)}`);
 
     return metadata.paidTrafficCost;
+  }
+
+  protected makeRetireChoice(contractId: string, latest: string, staleIds: string[]) {
+    return <ChoiceInput>{
+      choice: this.archiveChoice,
+      contractId,
+      argument: {
+        actor: this.operatorPartyId,
+        latest,
+        [`${this.archivedName}s`]: staleIds,
+      },
+    };
   }
 
   protected abstract readStaleIds(

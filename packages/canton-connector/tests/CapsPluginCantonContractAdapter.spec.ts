@@ -1,5 +1,6 @@
-import { CantonClient, JsonCantonApi } from "../src";
+import { CantonClient } from "../src";
 import { CapsPluginCantonContractAdapter } from "../src/adapters/CapsPluginCantonContractAdapter";
+import { makeTestCantonClient } from "./test-helpers";
 
 interface PendingExecution {
   resolve: (paidTrafficCost: number) => void;
@@ -15,7 +16,7 @@ describe("CapsPluginCantonContractAdapter", () => {
   let sut: TestPlugin;
 
   beforeEach(() => {
-    sut = new TestPlugin(new CantonClient(new JsonCantonApi("http://localhost:7575")));
+    sut = new TestPlugin(makeTestCantonClient());
   });
 
   it("skips a run that starts while the previous one is still executing", async () => {

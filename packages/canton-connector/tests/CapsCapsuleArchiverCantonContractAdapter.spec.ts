@@ -1,19 +1,16 @@
-import { CantonClient, JsonCantonApi } from "../src";
 import {
   ARCHIVE_CHOICE,
-  CapsCapsuleArchiverCantonContractAdapter,
   CAPSULE_ARCHIVER_TEMPLATE,
+  CapsCapsuleArchiverCantonContractAdapter,
 } from "../src/adapters/CapsCapsuleArchiverCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
 import { CAPSULE_INTERFACE } from "../src/utils/capsule-utils";
 import {
-  CAPS_ARCHIVE_INTERVAL_MS,
   CAPS_ARCHIVER_ID,
-  CAPS_DEFINITION,
   CAPS_OLD_AGE_MS,
   CAPS_OPERATOR_PARTY_ID,
   makeCapsContract,
-  spyOnCapsArchiverLedger,
+  setUpCapsArchiver,
 } from "./test-helpers";
 
 const Defs = contracts.devnet;
@@ -22,13 +19,13 @@ const LATEST_CAPSULE_ID = "capsule-3";
 const POINTER_ROUND_NUMBER = 3;
 
 describe("CapsCapsuleArchiverCantonContractAdapter", () => {
-  let sut: CapsCapsuleArchiverCantonContractAdapter;
-  let exerciseChoices: jest.SpiedFunction<CantonClient["exerciseChoices"]>;
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
 
-  beforeEach(() => {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
-    exerciseChoices = spyOnCapsArchiverLedger(
-      client,
+  it("archives the stale capsules with the capsule archiver choice", async () => {
+    const { sut, exerciseChoices } = setUpCapsArchiver(
+      CapsCapsuleArchiverCantonContractAdapter,
       CAPSULE_INTERFACE,
       [
         makeCapsContract(STALE_CAPSULE_ID, 1, CAPS_OLD_AGE_MS),
@@ -37,19 +34,7 @@ describe("CapsCapsuleArchiverCantonContractAdapter", () => {
       ],
       POINTER_ROUND_NUMBER
     );
-    sut = new CapsCapsuleArchiverCantonContractAdapter(
-      client,
-      CAPS_OPERATOR_PARTY_ID,
-      CAPS_ARCHIVE_INTERVAL_MS,
-      CAPS_DEFINITION
-    );
-  });
 
-  afterEach(() => {
-    jest.restoreAllMocks();
-  });
-
-  it("archives the stale capsules with the capsule archiver choice", async () => {
     await sut.run();
     const [[, [command]]] = exerciseChoices.mock.calls;
 

@@ -1,6 +1,6 @@
-import { CantonClient, JsonCantonApi } from "../src";
+import { CantonClient } from "../src";
 import { CapsDefinitionPluginCantonContractAdapter } from "../src/adapters/CapsDefinitionPluginCantonContractAdapter";
-import { activeContract, spyOnFilteredActiveContracts } from "./test-helpers";
+import { activeContract, makeTestCantonClient, spyOnFilteredActiveContracts } from "./test-helpers";
 
 interface TestPluginArgument {
   definition: string;
@@ -20,7 +20,7 @@ describe("CapsDefinitionPluginCantonContractAdapter", () => {
   });
 
   it("runs on the plugin contract of its definition when the operator has another one", async () => {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     spyOnFilteredActiveContracts(client, "getActiveTemplateContractsData", [
       activeContract(
         "plugin-of-other-definition",

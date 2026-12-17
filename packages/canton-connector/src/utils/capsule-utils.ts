@@ -80,16 +80,6 @@ export function selectStaleCapsContracts(
   );
 }
 
-export function selectMergeableCapsRounds(
-  rounds: TypedCreatedEvent<CapsRoundArgument>[],
-  roundPointer: CapsRoundPointer,
-  keptRounds: number
-) {
-  return rounds.filter(
-    (round) => getCapsRoundNumber(round) + keptRounds <= roundPointer.roundNumber
-  );
-}
-
 export function findLatestCapsContractId(contracts: TypedCreatedEvent<CapsRoundArgument>[]) {
   return _.maxBy(contracts, getCapsRoundNumber)?.contractId;
 }

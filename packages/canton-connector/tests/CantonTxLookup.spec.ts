@@ -1,7 +1,8 @@
-import { CantonClient, JsonCantonApi, WRITE_PRICES_CHOICE } from "../src";
+import { WRITE_PRICES_CHOICE } from "../src";
 import { PUBLISH_CHOICE } from "../src/adapters/CapsOracleCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
 import { CantonTxLookup } from "../src/CantonTxLookup";
+import { makeTestCantonClient } from "./test-helpers";
 
 const Defs = contracts.devnet;
 const UPDATER_PARTY_ID = "RedStoneOracleUpdater::1220ab";
@@ -43,7 +44,7 @@ describe("CantonTxLookup", () => {
   });
 
   function makeLookup() {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     const getTransactionsForTemplate = jest
       .spyOn(client, "getTransactionsForTemplate")
       .mockResolvedValue([]);

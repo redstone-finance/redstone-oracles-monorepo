@@ -1,7 +1,7 @@
-import { CantonClient, JsonCantonApi } from "../src";
+import { CantonClient } from "../src";
 import { CapsApiCantonContractAdapter } from "../src/adapters/CapsApiCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
-import { activeContract, spyOnFilteredActiveContracts } from "./test-helpers";
+import { activeContract, makeTestCantonClient, spyOnFilteredActiveContracts } from "./test-helpers";
 
 const Defs = contracts.devnet;
 const OPERATOR_PARTY_ID = "RedStoneOracleUpdater::1220ab";
@@ -37,7 +37,7 @@ describe("CapsApiCantonContractAdapter", () => {
   });
 
   function makeAdapter() {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     const getActiveContractsData = spyOnFilteredActiveContracts(client, "getActiveContractsData", [
       activeContract(
         OWN_CONTRACT_ID,

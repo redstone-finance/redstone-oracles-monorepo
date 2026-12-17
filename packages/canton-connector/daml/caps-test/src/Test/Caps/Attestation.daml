@@ -13,8 +13,7 @@ testAttestedRoundPublishes = do
   void $ submit deployment.operator =<<
     publishFirstPayload deployment (Some first_round_attestation)
 
-publishFirstPayload deployment attestation = do
-  let Deployment{oracle, setupRoundHead, license} = deployment
+publishFirstPayload Deployment{oracle, setupRoundHead, license} attestation = do
   setTime $ millisToTime first_data_timestamp
 
   pure $ publishAttested oracle setupRoundHead license first_payload attestation

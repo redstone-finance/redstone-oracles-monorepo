@@ -1,10 +1,9 @@
-import { CantonClient, JsonCantonApi } from "../src";
 import { CapsStateCantonContractAdapter } from "../src/adapters/CapsStateCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
 import { CAPSULE_INTERFACE } from "../src/utils/capsule-utils";
 import { getCantonFeedId } from "../src/utils/conversions";
 import { ActiveContract } from "../src/utils/utils";
-import { activeContract, spyOnFilteredActiveContracts } from "./test-helpers";
+import { activeContract, makeTestCantonClient, spyOnFilteredActiveContracts } from "./test-helpers";
 
 const Defs = contracts.devnet;
 const VIEWER_PARTY_ID = "RedStoneOracleViewer::1220ab";
@@ -99,7 +98,7 @@ describe("CapsStateCantonContractAdapter", () => {
   });
 
   function makeAdapter(capsule: string | null, otherContracts: ActiveContract[] = []) {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     const getActiveTemplateContractsData = spyOnFilteredActiveContracts(
       client,
       "getActiveTemplateContractsData",

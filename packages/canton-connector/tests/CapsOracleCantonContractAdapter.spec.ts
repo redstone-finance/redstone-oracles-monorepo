@@ -1,7 +1,7 @@
 import { utils } from "@redstone-finance/protocol";
 import { keccak256, UniversalSigner } from "@redstone-finance/signing";
 import { FP, RedstoneCommon } from "@redstone-finance/utils";
-import { CantonClient, CantonContractAdapterConfig, DamlFeedData, JsonCantonApi } from "../src";
+import { CantonContractAdapterConfig, DamlFeedData } from "../src";
 import { CapsAdapterPlugin } from "../src/adapters/CapsAdapterPlugin";
 import {
   CapsOracleCantonContractAdapter,
@@ -14,6 +14,7 @@ import {
   activeContract,
   ALL_FEED_IDS,
   makeParamsProvider,
+  makeTestCantonClient,
   spyOnContractUpdate,
   TX_HASH,
 } from "./test-helpers";
@@ -240,7 +241,7 @@ describe("CapsOracleCantonContractAdapter", () => {
 
   function buildAdapter(config: CantonContractAdapterConfig, plugins: CapsAdapterPlugin[] = []) {
     const pluginMeters: CantonTrafficMeter[] = [];
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     jest.spyOn(client, "getTotalConsumedTraffic").mockRejectedValue(TRAFFIC_READ_ERROR);
     const getActiveTemplateContractsData = jest
       .spyOn(client, "getActiveTemplateContractsData")

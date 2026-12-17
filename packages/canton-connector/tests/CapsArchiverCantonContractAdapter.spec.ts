@@ -1,5 +1,5 @@
 import { RedstoneCommon } from "@redstone-finance/utils";
-import { CantonClient, JsonCantonApi } from "../src";
+import { CantonClient } from "../src";
 import { CapsArchiverCantonContractAdapter } from "../src/adapters/CapsArchiverCantonContractAdapter";
 import { CapsCapsuleCantonContractAdapter } from "../src/adapters/CapsCapsuleCantonContractAdapter";
 import { CapsRoundPointer, CAPSULE_INTERFACE } from "../src/utils/capsule-utils";
@@ -13,6 +13,7 @@ import {
   CAPS_OPERATOR_PARTY_ID,
   CAPS_ROUND_POINTER_CREATED_AT_MS,
   makeCapsContract,
+  makeTestCantonClient,
   spyOnCapsArchiverLedger,
 } from "./test-helpers";
 
@@ -77,7 +78,7 @@ describe("CapsArchiverCantonContractAdapter", () => {
   });
 
   function makeAdapter(capsuleAgesMs: number[]) {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     const exerciseChoices = spyOnCapsArchiverLedger(
       client,
       CAPSULE_INTERFACE,

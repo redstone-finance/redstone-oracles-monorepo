@@ -1,7 +1,8 @@
-import { CantonClient, DEFS_KEY_FEATURED_APP_RIGHT, JsonCantonApi } from "../src";
+import { DEFS_KEY_FEATURED_APP_RIGHT } from "../src";
 import { CapsRewardsCantonContractAdapter } from "../src/adapters/CapsRewardsCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
 import { RealCantonTrafficMeter } from "../src/tx/RealCantonTrafficMeter";
+import { makeTestCantonClient } from "./test-helpers";
 import { ResetableCantonTrafficMeter } from "./tx/resetable-canton-traffic-meter";
 
 const Defs = contracts.devnet;
@@ -120,7 +121,7 @@ describe("CapsRewardsCantonContractAdapter", () => {
   });
 
   function makeAdapter(collectedTraffic = COLLECTED_TRAFFIC) {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     const trafficMeter = new RealCantonTrafficMeter(true, () => Promise.resolve(0));
     trafficMeter.addPaidTrafficCost(collectedTraffic);
     const getActiveContractData = jest

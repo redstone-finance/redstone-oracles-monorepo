@@ -1,8 +1,7 @@
-import { CantonClient, JsonCantonApi } from "../src";
+import { ActiveContract } from "../src";
 import { CapsCapsuleCantonContractAdapter } from "../src/adapters/CapsCapsuleCantonContractAdapter";
 import contracts from "../src/canton-defs.json";
-import { ActiveContract } from "../src/utils/utils";
-import { activeContract, spyOnFilteredActiveContracts } from "./test-helpers";
+import { activeContract, makeTestCantonClient, spyOnFilteredActiveContracts } from "./test-helpers";
 
 const Defs = contracts.devnet;
 const CAPSULE_INTERFACE_ID = `${Defs.capsInterfaceId}:Caps.Api.CoreV1:Capsule`;
@@ -95,7 +94,7 @@ describe("CapsCapsuleCantonContractAdapter", () => {
   });
 
   function makeAdapter(capsules: ActiveContract[]) {
-    const client = new CantonClient(new JsonCantonApi("http://localhost:7575"));
+    const client = makeTestCantonClient();
     spyOnFilteredActiveContracts(client, "getActiveContractsData", capsules);
     const getCreatedContractData = jest.spyOn(client, "getCreatedContractData").mockResolvedValue({
       contractId: CAPSULE_ID,

@@ -1,7 +1,5 @@
 import {
-  CantonClient,
   CantonNetwork,
-  JsonCantonApi,
   makeCantonContractAdapter,
   makeCapsRoundArchiver,
   PricesCantonContractAdapter,
@@ -15,11 +13,11 @@ import {
   CAPS_ARCHIVE_INTERVAL_MS,
   CAPS_DEFINITION,
   CAPS_OPERATOR_PARTY_ID,
+  makeTestCantonClient,
   SIGNATORY,
 } from "./test-helpers";
 
 const Defs = contracts.devnet;
-const JSON_API_URL = "http://localhost:7575";
 const REQUESTED_INTERFACE_ID = "#redstone-interface-requested";
 const ADAPTER_CONTRACT_ID = "adapter-1";
 
@@ -61,7 +59,7 @@ describe("makeCantonContractAdapter", () => {
   });
 
   function makeClient() {
-    const client = new CantonClient(new JsonCantonApi(JSON_API_URL));
+    const client = makeTestCantonClient();
     const getActiveContractData = jest
       .spyOn(client, "getActiveContractData")
       .mockResolvedValue({ contractId: ADAPTER_CONTRACT_ID, createArgument: {} });
@@ -85,7 +83,7 @@ describe("makeCapsRoundArchiver", () => {
 
   function makeRoundArchiver(network: CantonNetwork) {
     return makeCapsRoundArchiver(
-      new CantonClient(new JsonCantonApi(JSON_API_URL), network),
+      makeTestCantonClient(network),
       CAPS_OPERATOR_PARTY_ID,
       CAPS_ARCHIVE_INTERVAL_MS,
       CAPS_DEFINITION
