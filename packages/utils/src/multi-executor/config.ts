@@ -27,6 +27,7 @@ export type MultiExecutorConfig = {
   singleExecutionTimeoutMs?: number;
   allExecutionsTimeoutMs?: number;
   multiAgreementShouldResolveUnagreedToUndefined: boolean;
+  waitAfterAgreementMs: number;
 } & FnDelegateConfig;
 
 export type FnDelegateConfig = {
@@ -34,11 +35,13 @@ export type FnDelegateConfig = {
   delegate?: FnDelegate;
 };
 
+export const WAIT_AFTER_AGREEMENT_MS = 300;
 export const DEFAULT_CONFIG: MultiExecutorConfig = {
   agreementQuorumNumber: 2,
   consensusQuorumRatio: 3 / 5,
   defaultMode: ExecutionMode.FALLBACK,
   multiAgreementShouldResolveUnagreedToUndefined: false,
+  waitAfterAgreementMs: WAIT_AFTER_AGREEMENT_MS,
 };
 
 export function makeBaseConfig(
