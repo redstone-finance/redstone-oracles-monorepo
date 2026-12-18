@@ -14,6 +14,7 @@ export interface StellarTxDeliveryManConfig {
   gasLimit: number;
   maxTxSendAttempts: number;
   expectedTxDeliveryTimeInMs: number;
+  onInsufficientFunds?: (address: string) => Promise<void>;
 }
 
 export function configFromPartial(config?: Partial<StellarTxDeliveryManConfig>) {
@@ -24,5 +25,6 @@ export function configFromPartial(config?: Partial<StellarTxDeliveryManConfig>) 
     maxTxSendAttempts: config?.maxTxSendAttempts ?? DEFAULT_MAX_TX_SEND_ATTEMPTS,
     expectedTxDeliveryTimeInMs:
       config?.expectedTxDeliveryTimeInMs ?? DEFAULT_EXPECTED_TX_DELIVERY_TIME_IN_MS,
+    onInsufficientFunds: config?.onInsufficientFunds,
   };
 }

@@ -15,6 +15,7 @@ export interface SuiConfig {
   gasMultiplier: number;
   maxTxSendAttempts: number;
   expectedTxDeliveryTimeInMs: number;
+  onInsufficientFunds?: (address: string) => Promise<void>;
 }
 
 export function makeSuiConfig(
@@ -28,5 +29,6 @@ export function makeSuiConfig(
     maxTxSendAttempts: args.maxTxSendAttempts ?? DEFAULT_MAX_TX_SEND_ATTEMPTS,
     expectedTxDeliveryTimeInMs:
       args.expectedTxDeliveryTimeInMs ?? DEFAULT_EXPECTED_DELIVERY_TIME_MS,
+    onInsufficientFunds: args.onInsufficientFunds,
   };
 }

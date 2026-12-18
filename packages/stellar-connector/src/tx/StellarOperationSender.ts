@@ -31,14 +31,7 @@ export class StellarOperationSender {
       },
       "stellar-tx-delivery-man"
     );
-    this.executor = new StellarTransactionExecutor(
-      signer,
-      client,
-      fullConfig.gasBase,
-      fullConfig.gasMultiplier,
-      fullConfig.gasLimit,
-      fullConfig.expectedTxDeliveryTimeInMs
-    );
+    this.executor = new StellarTransactionExecutor(signer, client, fullConfig);
   }
 
   getExecutor() {

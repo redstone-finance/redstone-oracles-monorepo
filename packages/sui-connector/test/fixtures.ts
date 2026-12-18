@@ -20,6 +20,9 @@ export const FEED_ID = "BTC";
 export const OTHER_FEED_ID = "ETH";
 export const FEED_IDS = [FEED_ID, OTHER_FEED_ID];
 export const GRAPHQL_ERROR = "Query timed out";
+export const RPC_ERROR = "Connection refused";
+export const INSUFFICIENT_ADDRESS_BALANCE_ERROR =
+  "Invalid%20withdraw%20reservation:%20Insufficient%20address%20balance%20of%20coin%20type%200x2::sui::SUI";
 export const CURSOR = "cursor";
 export const TIMESTAMP_ERROR = "Timestamp too old";
 export const ADAPTER_MODULE = "price_adapter";

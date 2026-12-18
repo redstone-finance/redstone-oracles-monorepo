@@ -1,5 +1,5 @@
 export const MICRO_LAMPORTS_PER_LAMPORT = 1_000_000;
-
+export const LAMPORTS_PER_SIGNATURE = 5_000;
 export const DEFAULT_SOLANA_CONFIG: SolanaConfig = {
   maxPriorityFeePerTxInLamports: 60_000_000,
   basePricePerComputeUnit: 100_000,
@@ -22,6 +22,7 @@ export interface SolanaConfig {
   percentileOfPriorityFee: number;
   canSendViaJito: boolean;
   alternativeSenderMaxAttempts: number;
+  onInsufficientFunds?: (address: string) => Promise<void>;
 }
 
 export function createSolanaConfig(args: {
@@ -34,6 +35,7 @@ export function createSolanaConfig(args: {
   percentileOfPriorityFee?: number;
   canSendViaJito?: boolean;
   alternativeSenderMaxAttempts?: number;
+  onInsufficientFunds?: (address: string) => Promise<void>;
 }) {
   const gasMultiplier = args.gasMultiplier ?? DEFAULT_SOLANA_CONFIG.gasMultiplier;
   const maxTxAttempts = args.maxTxSendAttempts ?? DEFAULT_SOLANA_CONFIG.maxTxAttempts;
@@ -62,6 +64,7 @@ export function createSolanaConfig(args: {
     percentileOfPriorityFee,
     canSendViaJito,
     alternativeSenderMaxAttempts,
+    onInsufficientFunds: args.onInsufficientFunds,
   };
 }
 

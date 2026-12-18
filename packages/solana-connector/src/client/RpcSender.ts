@@ -7,6 +7,7 @@ const FEEDS_PER_TRANSACTION = 1;
 
 export class RpcSender implements SolanaTxSender {
   readonly maxFeeds = FEEDS_PER_TRANSACTION;
+  readonly feeOverheadLamports = 0;
 
   constructor(private readonly client: SolanaClient) {}
 

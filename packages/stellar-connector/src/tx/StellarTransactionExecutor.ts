@@ -4,6 +4,7 @@ import { FeeBumpTransaction, Operation, rpc, Transaction, xdr } from "@stellar/s
 import { StellarClient } from "../client/StellarClient";
 import { StellarSigner } from "../stellar/StellarSigner";
 import { getLedgerCloseDate } from "../utils";
+import { StellarTxDeliveryManConfig } from "./StellarTxDeliveryManConfig";
 
 export type StellarOperationContext = { baseTxHash?: string; pendingTx?: Transaction };
 export type StellarContractUpdateContext = ContractUpdateContext & StellarOperationContext;
@@ -12,6 +13,7 @@ type StellarOperation = xdr.Operation<Operation.InvokeHostFunction>;
 const SLEEP_TIME_MS = 1_000;
 const ACCEPTED_STATUSES = ["PENDING", "DUPLICATE"];
 const MIN_FEE_BUMP_MULTIPLIER = 10;
+const INSUFFICIENT_BALANCE = xdr.TransactionResultCode.txInsufficientBalance().name;
 
 export class StellarTransactionExecutor {
   private readonly logger = loggerFactory("stellar-transaction-executor");
@@ -19,14 +21,11 @@ export class StellarTransactionExecutor {
   constructor(
     private readonly signer: StellarSigner,
     private readonly client: StellarClient,
-    private readonly gasBase: number,
-    private readonly gasMultiplier: number,
-    private readonly gasLimit: number,
-    private readonly confirmationTimeoutMs: number
+    private readonly config: StellarTxDeliveryManConfig
   ) {
     RedstoneCommon.assert(
-      gasMultiplier >= MIN_FEE_BUMP_MULTIPLIER,
-      `gasMultiplier ${gasMultiplier} is below ${MIN_FEE_BUMP_MULTIPLIER}, the minimum fee bump the network accepts`
+      config.gasMultiplier >= MIN_FEE_BUMP_MULTIPLIER,
+      `gasMultiplier ${config.gasMultiplier} is below ${MIN_FEE_BUMP_MULTIPLIER}, the minimum fee bump the network accepts`
     );
   }
 
@@ -62,7 +61,9 @@ export class StellarTransactionExecutor {
   }
 
   private computeFee(attempt: number) {
-    return Math.ceil(Math.min(this.gasBase * this.gasMultiplier ** attempt, this.gasLimit));
+    const { gasBase, gasMultiplier, gasLimit } = this.config;
+
+    return Math.ceil(Math.min(gasBase * gasMultiplier ** attempt, gasLimit));
   }
 
   private async bumpOrSend(
@@ -135,6 +136,12 @@ export class StellarTransactionExecutor {
       `RPC returned hash ${response.hash} for transaction ${transactionHash}`
     );
 
+    if (response.errorResult?.result().switch().name === INSUFFICIENT_BALANCE) {
+      void this.config.onInsufficientFunds?.(
+        "feeSource" in transaction ? transaction.feeSource : transaction.source
+      );
+    }
+
     return response;
   }
 
@@ -158,7 +165,10 @@ export class StellarTransactionExecutor {
   }
 
   private async waitForConfirmation(hash: string) {
-    const maxRetries = Math.max(1, Math.floor(this.confirmationTimeoutMs / SLEEP_TIME_MS));
+    const maxRetries = Math.max(
+      1,
+      Math.floor(this.config.expectedTxDeliveryTimeInMs / SLEEP_TIME_MS)
+    );
 
     return await RedstoneCommon.retry({
       fn: async () => {

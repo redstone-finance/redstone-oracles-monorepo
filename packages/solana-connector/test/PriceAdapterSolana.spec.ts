@@ -1,15 +1,24 @@
 import { MultiExecutor } from "@redstone-finance/utils";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { execSync } from "child_process";
+import _ from "lodash";
 import {
   DEFAULT_SOLANA_CONFIG,
+  LAMPORTS_PER_SIGNATURE,
   makeSolanaUpdater,
   SolanaClient,
+  SolanaConfig,
   SolanaWriteContractAdapter,
 } from "../src";
 import { ConnectionStateScenario, LiteSVMConnection } from "./LiteSVMConnection";
 import { setUpEnv } from "./setup-env";
 import { testSample } from "./test-data";
 
+const EMPTY_BALANCE_LAMPORTS = 0;
+const RENT_EXEMPT_MINIMUM_LAMPORTS = 890_880;
+const BALANCE_ABOVE_FEES_LAMPORTS =
+  DEFAULT_SOLANA_CONFIG.maxPriorityFeePerTxInLamports + LAMPORTS_PER_SIGNATURE + 1;
+const BALANCE_ERROR = "Balance not available";
 const MULTI_CONNECTION_METHOD_CONFIG = {
   getMultipleAccountsInfo: MultiExecutor.ExecutionMode.MULTI_AGREEMENT,
   sendTransaction: MultiExecutor.ExecutionMode.RACE,
@@ -20,7 +29,10 @@ const MULTI_CONNECTION_EXECUTOR_CONFIG = {
   multiAgreementShouldResolveUnagreedToUndefined: true,
 };
 
-function getSolanaPricesContractAdapter(trusted: "trusted" | "untrusted") {
+function getSolanaPricesContractAdapter(
+  trusted: "trusted" | "untrusted",
+  config: SolanaConfig = DEFAULT_SOLANA_CONFIG
+) {
   const { svm, trustedSigner, untrustedSigner, programId } = setUpEnv();
   const signer = trusted === "trusted" ? trustedSigner : untrustedSigner;
 
@@ -28,12 +40,14 @@ function getSolanaPricesContractAdapter(trusted: "trusted" | "untrusted") {
   const connection = new LiteSVMConnection(state);
 
   const client = new SolanaClient(connection);
-  const updater = makeSolanaUpdater({ client }, programId.toBase58(), signer);
+  const updater = makeSolanaUpdater({ client }, programId.toBase58(), signer, config);
   const writePriceAdapter = new SolanaWriteContractAdapter(client, updater);
 
   return {
     svm,
     connection,
+    client,
+    signer,
     priceAdapter: writePriceAdapter,
     state,
   };
@@ -106,6 +120,38 @@ describe("SolanaPricesContractAdapter tests", () => {
       async () => await priceAdapter.writePricesFromPayloadToContract(provider)
     ).rejects.toThrow();
   });
+
+  it.each([
+    { getBalance: () => Promise.resolve(EMPTY_BALANCE_LAMPORTS), asksForFunds: true },
+    { getBalance: () => Promise.resolve(BALANCE_ABOVE_FEES_LAMPORTS), asksForFunds: true },
+    { getBalance: () => Promise.resolve(LAMPORTS_PER_SOL), asksForFunds: false },
+    { getBalance: () => Promise.reject(new Error(BALANCE_ERROR)), asksForFunds: false },
+  ])(
+    "writePricesFromPayloadToContract asks for funds after failed attempts only when the balance does not cover their fees: $asksForFunds",
+    async ({ getBalance, asksForFunds }) => {
+      const requestedAddresses: string[] = [];
+      const { priceAdapter, state, client, signer } = getSolanaPricesContractAdapter("trusted", {
+        ...DEFAULT_SOLANA_CONFIG,
+        onInsufficientFunds: (address) => {
+          requestedAddresses.push(address);
+
+          return Promise.resolve();
+        },
+      });
+      const { timestamp, provider } = testSample("default");
+      jest.spyOn(client, "getBalance").mockImplementation(getBalance);
+      jest
+        .spyOn(client, "getMinimumBalanceForRentExemption")
+        .mockResolvedValue(RENT_EXEMPT_MINIMUM_LAMPORTS);
+
+      state.setClock(timestamp).thenDontSubmitAndErrorFor(DEFAULT_SOLANA_CONFIG.maxTxAttempts);
+
+      await expect(
+        async () => await priceAdapter.writePricesFromPayloadToContract(provider)
+      ).rejects.toThrow();
+      expect(_.uniq(requestedAddresses)).toEqual(asksForFunds ? [signer.publicKey.toBase58()] : []);
+    }
+  );
 
   it("writePricesFromPayloadToContract should bump fee upon errors", async () => {
     const { priceAdapter, state } = getSolanaPricesContractAdapter("trusted");

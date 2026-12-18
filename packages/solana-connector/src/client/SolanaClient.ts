@@ -88,6 +88,10 @@ export class SolanaClient {
     });
   }
 
+  async getMinimumBalanceForRentExemption(dataLength: number) {
+    return await this.connection.getMinimumBalanceForRentExemption(dataLength);
+  }
+
   async viewMethod<T>(
     method: { view: (options?: ConfirmOptions) => Promise<unknown> },
     slot?: number,

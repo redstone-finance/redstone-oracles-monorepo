@@ -1,6 +1,11 @@
 import { ContractParamsProvider } from "@redstone-finance/sdk";
 import { Contract, Keypair, rpc } from "@stellar/stellar-sdk";
-import { StellarClient, StellarContractUpdater, StellarTransactionExecutor } from "../../src";
+import {
+  configFromPartial,
+  StellarClient,
+  StellarContractUpdater,
+  StellarTransactionExecutor,
+} from "../../src";
 import { StellarSigner } from "../../src/stellar/StellarSigner";
 
 const GAS_BASE = 100;
@@ -21,10 +26,12 @@ describe("StellarContractUpdater", () => {
     executor = new StellarTransactionExecutor(
       new StellarSigner(keypair),
       new StellarClient(new rpc.Server("https://rpc.stellar.test")),
-      GAS_BASE,
-      GAS_MULTIPLIER,
-      GAS_LIMIT,
-      CONFIRMATION_TIMEOUT_MS
+      configFromPartial({
+        gasBase: GAS_BASE,
+        gasMultiplier: GAS_MULTIPLIER,
+        gasLimit: GAS_LIMIT,
+        expectedTxDeliveryTimeInMs: CONFIRMATION_TIMEOUT_MS,
+      })
     );
     sut = new StellarContractUpdater(executor, CONTRACT);
     paramsProvider = new ContractParamsProvider({

@@ -1,13 +1,16 @@
 import { utils } from "@coral-xyz/anchor";
 import { loggerFactory, RedstoneCommon } from "@redstone-finance/utils";
 import { Keypair, VersionedTransaction } from "@solana/web3.js";
+import { LAMPORTS_PER_SIGNATURE } from "../../config";
 import { SolanaTxSender } from "../SolanaTxSender";
-import { JitoBundleClient } from "./JitoBundleClient";
+import { JITO_TIP_JITTER_LAMPORTS, JITO_TIP_LAMPORTS, JitoBundleClient } from "./JitoBundleClient";
 
 const MAX_FEEDS_PER_BUNDLE = 4;
+const JITO_MAX_TIP_LAMPORTS = JITO_TIP_LAMPORTS + JITO_TIP_JITTER_LAMPORTS;
 
 export class JitoBundleSender implements SolanaTxSender {
   readonly maxFeeds = MAX_FEEDS_PER_BUNDLE;
+  readonly feeOverheadLamports = JITO_MAX_TIP_LAMPORTS + LAMPORTS_PER_SIGNATURE;
   private readonly logger = loggerFactory("jito-bundle-sender");
 
   constructor(

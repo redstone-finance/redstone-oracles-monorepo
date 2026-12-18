@@ -8,7 +8,7 @@ import {
   TransactionBuilder,
   xdr,
 } from "@stellar/stellar-sdk";
-import { StellarClient, StellarTransactionExecutor } from "../../src";
+import { configFromPartial, StellarClient, StellarTransactionExecutor } from "../../src";
 import { StellarSigner } from "../../src/stellar/StellarSigner";
 
 const GAS_BASE = 101;
@@ -22,6 +22,7 @@ const HASH_ENCODING = "hex";
 const SEQUENCE = "1";
 const FRESH_SEQUENCE = "2";
 const FOREIGN_HASH = "ab".repeat(32);
+const ERROR_STATUS = "ERROR";
 const OPERATION = new Contract("CA526Y2NQWGWVVQ7RFFPGAZMU66PSYJ3UC2MTVAV4ZU7OM5BOPHDXUSG").call(
   "write_prices"
 );
@@ -32,21 +33,30 @@ describe("StellarTransactionExecutor", () => {
   let keypair: Keypair;
   let transaction: Transaction;
   let ownHash: string;
+  let requestedAddresses: string[];
 
   beforeEach(() => {
     keypair = Keypair.random();
     transaction = buildTransaction(SEQUENCE);
     ownHash = transaction.hash().toString(HASH_ENCODING);
+    requestedAddresses = [];
 
     const server = new rpc.Server("https://rpc.stellar.test");
     client = new StellarClient(server);
     sut = new StellarTransactionExecutor(
       new StellarSigner(keypair),
       client,
-      GAS_BASE,
-      GAS_MULTIPLIER,
-      GAS_LIMIT,
-      CONFIRMATION_TIMEOUT_MS
+      configFromPartial({
+        gasBase: GAS_BASE,
+        gasMultiplier: GAS_MULTIPLIER,
+        gasLimit: GAS_LIMIT,
+        expectedTxDeliveryTimeInMs: CONFIRMATION_TIMEOUT_MS,
+        onInsufficientFunds: (address) => {
+          requestedAddresses.push(address);
+
+          return Promise.resolve();
+        },
+      })
     );
     stubPreparedTransaction(transaction);
     jest.spyOn(client, "getNetworkStats").mockResolvedValue(undefined);
@@ -95,10 +105,12 @@ describe("StellarTransactionExecutor", () => {
         new StellarTransactionExecutor(
           new StellarSigner(keypair),
           client,
-          GAS_BASE,
-          TOO_LOW_GAS_MULTIPLIER,
-          GAS_LIMIT,
-          CONFIRMATION_TIMEOUT_MS
+          configFromPartial({
+            gasBase: GAS_BASE,
+            gasMultiplier: TOO_LOW_GAS_MULTIPLIER,
+            gasLimit: GAS_LIMIT,
+            expectedTxDeliveryTimeInMs: CONFIRMATION_TIMEOUT_MS,
+          })
         )
     ).toThrow(String(TOO_LOW_GAS_MULTIPLIER));
   });
@@ -116,13 +128,33 @@ describe("StellarTransactionExecutor", () => {
     const freshTransaction = buildTransaction(FRESH_SEQUENCE);
     const freshHash = freshTransaction.hash().toString(HASH_ENCODING);
     stubPreparedTransaction(freshTransaction);
-    stubPendingResponse(freshHash).mockResolvedValueOnce(sendResponse("ERROR", feeBumpHash()));
+    stubPendingResponse(freshHash).mockResolvedValueOnce(sendResponse(ERROR_STATUS, feeBumpHash()));
     stubConfirmation();
 
     const { hash } = await sut.executeOperation(OPERATION, pendingContext(), 1);
 
     expect(hash).toBe(freshHash);
   });
+
+  it.each([
+    { result: xdr.TransactionResultResult.txInsufficientBalance(), asksForFunds: true },
+    { result: xdr.TransactionResultResult.txBadSeq(), asksForFunds: false },
+  ])(
+    "asks for funds with the transaction source only on an insufficient balance: $asksForFunds",
+    async ({ result, asksForFunds }) => {
+      stubSendResponse({
+        ...sendResponse(ERROR_STATUS, ownHash),
+        errorResult: new xdr.TransactionResult({
+          feeCharged: new xdr.Int64(GAS_BASE),
+          result,
+          ext: new xdr.TransactionResultExt(0),
+        }),
+      });
+
+      await expect(sut.executeOperation(OPERATION, {})).rejects.toThrow(result.switch().name);
+      expect(requestedAddresses).toEqual(asksForFunds ? [keypair.publicKey()] : []);
+    }
+  );
 
   function stubConfirmation() {
     return jest.spyOn(client, "getTransaction").mockResolvedValue({
@@ -133,7 +165,11 @@ describe("StellarTransactionExecutor", () => {
   }
 
   function stubPendingResponse(hash: string) {
-    return jest.spyOn(client, "sendTransaction").mockResolvedValue(sendResponse("PENDING", hash));
+    return stubSendResponse(sendResponse("PENDING", hash));
+  }
+
+  function stubSendResponse(response: rpc.Api.SendTransactionResponse) {
+    return jest.spyOn(client, "sendTransaction").mockResolvedValue(response);
   }
 
   function stubPreparedTransaction(preparedTransaction: Transaction) {

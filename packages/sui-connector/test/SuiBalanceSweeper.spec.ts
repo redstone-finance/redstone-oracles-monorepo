@@ -6,12 +6,11 @@ import { fromBase64, MIST_PER_SUI, normalizeSuiAddress } from "@mysten/sui/utils
 import { makeSuiClient } from "../src";
 import { GrpcSuiClient } from "../src/client/GrpcSuiClient";
 import { SuiBalanceSweeper } from "../src/SuiBalanceSweeper";
-import { DIGEST, GAS_SUMMARY, NETWORK } from "./fixtures";
+import { DIGEST, GAS_SUMMARY, NETWORK, RPC_ERROR } from "./fixtures";
 
 const SWEEP_TX_GAS_BUDGET = MIST_PER_SUI / 100n;
 const MAX_GAS_PAYMENT_OBJECTS = 250;
 const INTERVAL_MS = 1_000;
-const RPC_ERROR = "Connection refused";
 
 describe("SuiBalanceSweeper", () => {
   const keypair = Secp256k1Keypair.generate();

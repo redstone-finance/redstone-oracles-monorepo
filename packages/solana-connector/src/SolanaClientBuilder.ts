@@ -52,6 +52,7 @@ export class SolanaClientBuilder extends MultiExecutor.ClientBuilder<SolanaClien
         viewMethod: MultiExecutor.ExecutionMode.AGREEMENT,
         getBlockhash: MultiExecutor.ExecutionMode.AGREEMENT,
         getBalance: MultiExecutor.ExecutionMode.AGREEMENT,
+        getMinimumBalanceForRentExemption: MultiExecutor.ExecutionMode.AGREEMENT,
         getSignatureStatus: MultiExecutor.ExecutionMode.AGREEMENT,
         getAccountInfo: MultiExecutor.ExecutionMode.AGREEMENT,
         getMultipleAccountsInfo: MultiExecutor.ExecutionMode.MULTI_AGREEMENT,

@@ -10,6 +10,7 @@ import {
   FEED_ID,
   FEED_IDS,
   GAS_SUMMARY,
+  INSUFFICIENT_ADDRESS_BALANCE_ERROR,
   makeParamsProvider,
   makePriceWriteEvent,
   makeUpdateErrorEvent,
@@ -18,6 +19,7 @@ import {
   PACKAGE_ID,
   PAYLOAD_HEX,
   REFERENCE_GAS_PRICE,
+  RPC_ERROR,
   VALID_DURING_EXPIRATION,
 } from "./fixtures";
 
@@ -25,9 +27,6 @@ const UPDATE_START_TIME_MS = 1790080056000;
 const FIRST_ATTEMPT = 0;
 const NEXT_ATTEMPT = 1;
 const GAS_ERROR = "Out of gas";
-const INSUFFICIENT_ADDRESS_BALANCE_ERROR =
-  "Invalid%20withdraw%20reservation:%20Insufficient%20address%20balance%20of%20coin%20type%200x2::sui::SUI";
-const RPC_ERROR = "Connection refused";
 
 describe("SuiContractUpdater", () => {
   let paramsProvider: ContractParamsProvider;

@@ -80,7 +80,10 @@ export class SuiWriteContractAdapter extends SuiContractAdapter implements Write
       keypair,
       client,
       config,
-      balanceSweeper.sweep.bind(balanceSweeper)
+      async () => {
+        void config.onInsufficientFunds?.(keypair.toSuiAddress());
+        await balanceSweeper.sweep();
+      }
     );
   }
 

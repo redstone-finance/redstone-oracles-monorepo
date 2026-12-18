@@ -13,7 +13,8 @@ import {
   TransactionInstruction,
   TransactionMessage,
 } from "@solana/web3.js";
-import { MICRO_LAMPORTS_PER_LAMPORT, SolanaConfig } from "../config";
+import _ from "lodash";
+import { LAMPORTS_PER_SIGNATURE, MICRO_LAMPORTS_PER_LAMPORT, SolanaConfig } from "../config";
 import { AggressiveSolanaGasOracle } from "../gas-oracles/AggressiveSolanaGasOracle";
 import { ISolanaGasOracle } from "../gas-oracles/ISolanaGasOracle";
 import { RegularSolanaGasOracle } from "../gas-oracles/RegularSolanaGasOracle";
@@ -26,11 +27,18 @@ import { SolanaClient } from "./SolanaClient";
 import { SolanaTxSender } from "./SolanaTxSender";
 
 const COMPUTE_UNITS_PER_SIGNER = 40_000;
+const EMPTY_ACCOUNT_DATA_LENGTH = 0;
+const RENT_EXEMPT_MINIMUM_TTL_MS = RedstoneCommon.hourToMs(1);
 
 export class SolanaContractUpdater implements ContractUpdater {
   protected readonly logger = loggerFactory("solana-contract-updater");
   private readonly gasOracle: ISolanaGasOracle;
   private readonly txDeliveryMan: TxDeliveryMan;
+  private readonly getRentExemptMinimum = RedstoneCommon.memoize({
+    functionToMemoize: () =>
+      this.client.getMinimumBalanceForRentExemption(EMPTY_ACCOUNT_DATA_LENGTH),
+    ttl: RENT_EXEMPT_MINIMUM_TTL_MS,
+  });
 
   constructor(
     private readonly client: SolanaClient,
@@ -86,13 +94,44 @@ export class SolanaContractUpdater implements ContractUpdater {
     attempt = 0
   ) {
     return await FP.tryCallAsyncStringifyError(async () => {
-      const transactions = await this.buildFeedTransactions(paramsProvider, context, attempt);
-      const signature = await this.sender.send(transactions);
+      const feedTransactions = await this.buildFeedTransactions(paramsProvider, context, attempt);
 
-      await this.waitForTransaction(signature, paramsProvider.getDataFeedIds().join(","));
+      try {
+        const signature = await this.sender.send(
+          feedTransactions.map(({ transaction }) => transaction)
+        );
 
-      return { transactionHash: signature };
+        await this.waitForTransaction(signature, paramsProvider.getDataFeedIds().join(","));
+
+        return { transactionHash: signature };
+      } catch (error) {
+        void this.checkBalanceCoversFees(
+          _.sumBy(feedTransactions, "feeLamports") + this.sender.feeOverheadLamports
+        );
+
+        throw error;
+      }
     });
+  }
+
+  private async checkBalanceCoversFees(feeLamports: number) {
+    const { onInsufficientFunds } = this.config;
+    if (!onInsufficientFunds) {
+      return;
+    }
+
+    try {
+      const [balance, rentExemptMinimum] = await Promise.all([
+        this.client.getBalance(this.keypair.publicKey),
+        this.getRentExemptMinimum(),
+      ]);
+
+      if (balance < feeLamports + rentExemptMinimum) {
+        void onInsufficientFunds(this.keypair.publicKey.toBase58());
+      }
+    } catch (error) {
+      this.logger.warn(`Could not check the balance: ${RedstoneCommon.stringifyError(error)}`);
+    }
   }
 
   private payloadMetadata(context: ContractUpdateContext) {
@@ -141,7 +180,7 @@ export class SolanaContractUpdater implements ContractUpdater {
     );
     const computeUnits = COMPUTE_UNITS_PER_SIGNER * uniqueSignerCount;
 
-    const message = await this.wrapWithGas(
+    const { message, feeLamports } = await this.wrapWithGas(
       priceInstruction,
       attempt,
       computeUnits,
@@ -150,7 +189,7 @@ export class SolanaContractUpdater implements ContractUpdater {
     const tx = makeVersionedTransaction(message);
     tx.sign([this.keypair]);
 
-    return tx;
+    return { transaction: tx, feeLamports };
   }
 
   private async wrapWithGas(
@@ -176,20 +215,22 @@ export class SolanaContractUpdater implements ContractUpdater {
 
     const instructions = [computeUnitsInstruction, setComputeUnitPriceInstruction, ix];
 
+    const additionalCostInLamports =
+      (computeUnits * priorityFeeUnitPriceCostInMicroLamports) / MICRO_LAMPORTS_PER_LAMPORT;
+
     this.logger.trace(`Setting transaction compute units to ${computeUnits}`);
     if (priorityFeeUnitPriceCostInMicroLamports) {
-      const additionalCostInSol =
-        (computeUnits * priorityFeeUnitPriceCostInMicroLamports) /
-        MICRO_LAMPORTS_PER_LAMPORT /
-        LAMPORTS_PER_SOL;
+      const additionalCostInSol = additionalCostInLamports / LAMPORTS_PER_SOL;
       this.logger.info(`Additional cost of transaction: ${additionalCostInSol} SOL`);
     }
 
-    return new TransactionMessage({
+    const message = new TransactionMessage({
       payerKey: this.keypair.publicKey,
       recentBlockhash,
       instructions,
     });
+
+    return { message, feeLamports: LAMPORTS_PER_SIGNATURE + additionalCostInLamports };
   }
 
   private async waitForTransaction(txSignature: string, id: string) {
