@@ -135,6 +135,14 @@
         "rwa"
       ]
     },
+    "USDKRW_FX": {
+      "source": [],
+      "denomination": "KRW",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
     "JPY_FX": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -235,6 +243,14 @@
         "rwa"
       ]
     },
+    "USDBRL_FX": {
+      "source": [],
+      "denomination": "BRL",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
     "INR_FX": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -266,6 +282,14 @@
         "priceValidationSources": []
       },
       "denomination": "USD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
+    "USDHKD_FX": {
+      "source": [],
+      "denomination": "HKD",
       "rateFeed": false,
       "types": [
         "rwa"
@@ -11378,18 +11402,6 @@
         "ui-no-display"
       ]
     },
-    "GAS.T": {
-      "source": [],
-      "denomination": "USD",
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "GAS.Y": {
       "source": [],
       "denomination": "USD",
@@ -11446,18 +11458,6 @@
       "types": [
         "rwa",
         "ui-no-display"
-      ]
-    },
-    "WTI.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
       ]
     },
     "WTI.Y": {
@@ -11590,18 +11590,6 @@
         "rwa"
       ]
     },
-    "XAG.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "XAU_CURRENT": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -11694,18 +11682,6 @@
     },
     "XAU---24_7": {
       "source": [],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
-    "XAU.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -11823,18 +11799,6 @@
         "rwa"
       ]
     },
-    "XPT.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "XCU_CURRENT": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -11902,18 +11866,6 @@
       "types": [
         "rwa",
         "ui-no-display"
-      ]
-    },
-    "XCU.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
       ]
     },
     "XCU.Y": {
@@ -12023,18 +11975,6 @@
         }
       }
     },
-    "USA100.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "USA100.Y": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -12107,18 +12047,6 @@
     "USA500_FRONT_SYMBOL": {
       "source": [],
       "broadcasters": [],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
-    "USA500.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -13368,6 +13296,19 @@
         "rwa"
       ]
     },
+    "JINGDONG": {
+      "source": [],
+      "priceAggregator": "redstoneX",
+      "redstoneXAggregatorConfig": {
+        "priceValidationSources": [],
+        "disableRebasing": true
+      },
+      "denomination": "HKD",
+      "rateFeed": false,
+      "types": [
+        "rwa"
+      ]
+    },
     "TSMC": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -13855,10 +13796,6 @@
         "upperClampPercent": 0.1,
         "includePrimaryInMedian": true
       },
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "denomination": "KRW",
       "rateFeed": false,
       "types": [

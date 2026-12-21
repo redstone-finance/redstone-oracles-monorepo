@@ -10926,18 +10926,6 @@
         "ui-no-display"
       ]
     },
-    "GAS.T": {
-      "source": [],
-      "denomination": "USD",
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "GAS.Y": {
       "source": [],
       "denomination": "USD",
@@ -10984,18 +10972,6 @@
       "types": [
         "rwa",
         "ui-no-display"
-      ]
-    },
-    "WTI.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
       ]
     },
     "WTI.Y": {
@@ -11113,18 +11089,6 @@
         "rwa"
       ]
     },
-    "XAG.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "XAU_CURRENT": {
       "source": [],
       "broadcasters": [],
@@ -11202,18 +11166,6 @@
     },
     "XAU---24_7": {
       "source": [],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
-    "XAU.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
       "denomination": "USD",
       "rateFeed": false,
       "types": [
@@ -11302,18 +11254,6 @@
         "rwa"
       ]
     },
-    "XPT.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "XCU_CURRENT": {
       "source": [],
       "denomination": "USD",
@@ -11366,18 +11306,6 @@
       "types": [
         "rwa",
         "ui-no-display"
-      ]
-    },
-    "XCU.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
       ]
     },
     "XCU.Y": {
@@ -11477,18 +11405,6 @@
         }
       }
     },
-    "USA100.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
     "USA100.Y": {
       "source": [],
       "priceAggregator": "redstoneX",
@@ -11551,18 +11467,6 @@
     "USA500_FRONT_SYMBOL": {
       "source": [],
       "broadcasters": [],
-      "denomination": "USD",
-      "rateFeed": false,
-      "types": [
-        "rwa"
-      ]
-    },
-    "USA500.T": {
-      "source": [],
-      "priceAggregator": "redstoneX",
-      "redstoneXAggregatorConfig": {
-        "priceValidationSources": []
-      },
       "denomination": "USD",
       "rateFeed": false,
       "types": [
