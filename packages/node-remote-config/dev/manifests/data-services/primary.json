@@ -1796,7 +1796,6 @@
       "source": [
         "binance-usdc",
         "binance-usdt",
-        "bingx-usdt",
         "gate-usdt",
         "mexc-usdt",
         "xt-usdt",
@@ -3945,7 +3944,6 @@
       "source": [
         "binance-usdc",
         "binance-usdt",
-        "bingx-usdt",
         "bitget-usdt",
         "bybit-usdt",
         "gate-usdt",
