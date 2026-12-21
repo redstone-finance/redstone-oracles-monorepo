@@ -1455,7 +1455,7 @@
     },
     "zenithTestnet": {
       "name": "Zenith EVM Testnet",
-      "networkId": 936485,
+      "networkId": 936486,
       "currencySymbol": "ZTH",
       "publicRpcUrls": ["https://rpc.testnet.zenith.network"],
       "avgBlockTimeMs": 7000,
