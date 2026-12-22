@@ -13992,7 +13992,8 @@
         "ws-spot-bybit-usdt",
         "ws-spot-coinbase-usd",
         "ws-spot-kraken-usd",
-        "ws-spot-kucoin-usdt"
+        "ws-spot-kucoin-usdt",
+        "ws-spot-xt-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -14630,7 +14631,8 @@
         "ws-spot-bitget-usdt",
         "ws-spot-gate-usdt",
         "ws-spot-kucoin-usdt",
-        "ws-spot-kraken-usd"
+        "ws-spot-kraken-usd",
+        "ws-spot-xt-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -20066,7 +20068,8 @@
         "ws-spot-gate-usdt",
         "ws-spot-kraken-usd",
         "ws-spot-okx-usdt",
-        "ws-spot-htx-usdt"
+        "ws-spot-htx-usdt",
+        "ws-spot-kucoin-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
