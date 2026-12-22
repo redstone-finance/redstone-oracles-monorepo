@@ -195,7 +195,8 @@
         "mexc-usdt",
         "okx-usdc",
         "xt-usdc",
-        "xt-usdt"
+        "xt-usdt",
+        "gate-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
