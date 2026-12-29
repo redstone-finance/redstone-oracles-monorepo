@@ -48,7 +48,7 @@
     "global:object-pushToBucket": "cd $INIT_CWD && aws s3api put-object --bucket $BUCKET_NAME --key $KEY_NAME --body $FILENAME",
     "global:ts-clean": "cd $INIT_CWD && rm -rf dist bundle coverage \"*.tsbuildinfo\"",
     "global:ts-hardhat-clean": "cd $INIT_CWD && yarn global:ts-clean && rm -rf artifacts cache typechain-types",
-    "knip": "knip --dependencies --no-config-hints",
+    "knip": "knip",
     "generate-paths-to-include-in-public-repo": "yarn global:tsx scripts/generate-paths-to-include-in-public-repo.ts",
     "validate-paths-to-include-in-public-repo": "yarn global:tsx scripts/validate-paths-to-include-in-public-repo.ts"
   },

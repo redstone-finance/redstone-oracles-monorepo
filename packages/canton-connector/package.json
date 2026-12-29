@@ -34,6 +34,7 @@
     "@redstone-finance/sdk": "workspace:*",
     "@redstone-finance/signing": "workspace:*",
     "@redstone-finance/utils": "workspace:*",
+    "@types/lodash": "^4.14.195",
     "decimal.js": "^10.6.0",
     "form-data": "^4",
     "lodash": "^4.17.23"

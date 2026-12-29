@@ -8030,6 +8030,7 @@ __metadata:
     "@redstone-finance/sdk": "workspace:*"
     "@redstone-finance/signing": "workspace:*"
     "@redstone-finance/utils": "workspace:*"
+    "@types/lodash": "npm:^4.14.195"
     axios: "npm:^1.20"
     decimal.js: "npm:^10.6.0"
     dotenv: "npm:^16.0.3"
