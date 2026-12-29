@@ -3268,7 +3268,6 @@
       "source": [
         "binance-usdc",
         "binance-usdt",
-        "bingx-usdt",
         "bitget-usdt",
         "bybit-usdt",
         "gate-usdt",
@@ -3469,7 +3468,6 @@
     },
     "MEW": {
       "source": [
-        "bingx-usdt",
         "bitget-usdt",
         "bitrue-usdt",
         "bitstamp-usd",
