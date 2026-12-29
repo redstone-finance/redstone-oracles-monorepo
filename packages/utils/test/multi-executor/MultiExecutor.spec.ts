@@ -26,6 +26,19 @@ const FAILING_AND_CLIENTS_AND_FAILING = [
   new MockClient(9, 2.5 * EXEC_TIME, true),
 ];
 
+async function withFakeTimers<T>(fn: () => Promise<T>): Promise<T> {
+  jest.useFakeTimers();
+  try {
+    const result = fn();
+    result.catch(() => {});
+    await jest.runAllTimersAsync();
+
+    return await result;
+  } finally {
+    jest.useRealTimers();
+  }
+}
+
 describe("MultiExecutor", () => {
   const config: NestedMethodConfig<MockClient> = {
     someAsyncFunction: ExecutionMode.RACE,
@@ -79,7 +92,7 @@ describe("MultiExecutor", () => {
         }
       );
 
-      const result = await sut.someAsyncFunction("xxx");
+      const result = await withFakeTimers(() => sut.someAsyncFunction("xxx"));
       expect(result).toEqual("1#xxx");
 
       instances.forEach((instance, index) => {
@@ -289,7 +302,7 @@ describe("MultiExecutor", () => {
       singleExecutionTimeoutMs: EXEC_TIME - 2,
     });
 
-    await expect(sut.someHexFunction("1234")).rejects.toThrow(
+    await expect(withFakeTimers(() => sut.someHexFunction("1234"))).rejects.toThrow(
       `Consensus failed: got 0 successful results`
     );
   });
@@ -300,7 +313,9 @@ describe("MultiExecutor", () => {
       allExecutionsTimeoutMs: EXEC_TIME + 2,
     });
 
-    await expect(sut.someHexFunction("1234")).rejects.toThrow(`Timeout error 22 [MS]`);
+    await expect(withFakeTimers(() => sut.someHexFunction("1234"))).rejects.toThrow(
+      `Timeout error 22 [MS]`
+    );
   });
 
   it("Race should fail with total executions timeout", async () => {
@@ -309,7 +324,9 @@ describe("MultiExecutor", () => {
       allExecutionsTimeoutMs: EXEC_TIME - 2,
     });
 
-    await expect(sut.someAsyncFunction("xxx")).rejects.toThrow(`Timeout error 18 [MS]`);
+    await expect(withFakeTimers(() => sut.someAsyncFunction("xxx"))).rejects.toThrow(
+      `Timeout error 18 [MS]`
+    );
   });
 
   it("Fallback should fail with total executions timeout", async () => {
@@ -322,7 +339,9 @@ describe("MultiExecutor", () => {
       }
     );
 
-    await expect(sut.someAsyncFunction("xxx")).rejects.toThrow(`Timeout error 22 [MS]`);
+    await expect(withFakeTimers(() => sut.someAsyncFunction("xxx"))).rejects.toThrow(
+      `Timeout error 22 [MS]`
+    );
   });
 
   it("Agreement should fail with total executions timeout", async () => {
@@ -336,7 +355,9 @@ describe("MultiExecutor", () => {
       }
     );
 
-    await expect(sut.someNumberFunction(234)).rejects.toThrow(`Timeout error 18 [MS]`);
+    await expect(withFakeTimers(() => sut.someNumberFunction(234))).rejects.toThrow(
+      `Timeout error 18 [MS]`
+    );
   });
 
   it("Custom executor should pick proper value", async () => {
