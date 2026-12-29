@@ -34390,6 +34390,18 @@
       "types": [
         "rwa"
       ]
+    },
+    "US_TNOTE_91282CMH1": {
+      "source": [],
+      "denomination": "USD",
+      "rateFeed": false,
+      "broadcasters": [
+        "influx",
+        "s3"
+      ],
+      "types": [
+        "rwa"
+      ]
     }
   },
   "multiPointPackages": {
