@@ -85,7 +85,7 @@
     "syncpack": "^15",
     "ts-node": "^10.9.2",
     "tsx": "^4.23",
-    "turbo": "^2.10",
+    "turbo": "^2.11",
     "typescript": "^6"
   },
   "overrides": {
