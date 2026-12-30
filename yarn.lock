@@ -8535,6 +8535,7 @@ __metadata:
     "@aws-sdk/client-lambda": "npm:^3.696.0"
     "@aws-sdk/client-s3": "npm:^3.696.0"
     "@aws-sdk/client-ssm": "npm:^3.696.0"
+    "@aws-sdk/client-sts": "npm:^3.696.0"
     "@aws-sdk/lib-dynamodb": "npm:^3.696.0"
     "@aws-sdk/util-arn-parser": "npm:^3.696.0"
     "@clickhouse/client": "npm:^1.23.1"
@@ -8636,7 +8637,7 @@ __metadata:
   dependencies:
     "@aws-sdk/client-api-gateway": "npm:^3.696.0"
     "@aws-sdk/client-ssm": "npm:^3.696.0"
-    "@aws-sdk/client-sts": "npm:^3.696.0"
+    "@redstone-finance/internal-utils": "workspace:*"
     dotenv: "npm:^16.0.3"
     zod: "npm:^4.1.12"
   languageName: unknown
