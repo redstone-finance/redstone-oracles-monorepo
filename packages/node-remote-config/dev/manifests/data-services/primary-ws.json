@@ -12251,7 +12251,8 @@
         "ws-spot-kucoin-usdt",
         "ws-spot-okx-usdt",
         "ws-spot-xt-usdt",
-        "hyperliquid-api-fetcher-usdc-deferred"
+        "hyperliquid-api-fetcher-usdc-deferred",
+        "ws-spot-binance-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -12393,7 +12394,8 @@
         "ws-spot-kraken-usd",
         "ws-spot-kucoin-usdt",
         "ws-spot-okx-usdt",
-        "ws-spot-xt-usdt"
+        "ws-spot-xt-usdt",
+        "ws-spot-binance-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -15348,7 +15350,8 @@
         "ws-spot-htx-usdt",
         "ws-spot-xt-usdt",
         "ws-spot-kraken-usd",
-        "ws-spot-gate-usdt"
+        "ws-spot-gate-usdt",
+        "ws-spot-bitget-usdt"
       ],
       "priceAggregator": "primarySource",
       "primarySourceAggregatorConfig": {
@@ -15453,7 +15456,8 @@
         "ws-spot-binance-usdt",
         "ws-spot-bitget-usdt",
         "ws-spot-kucoin-usdt",
-        "ws-spot-gate-usdt"
+        "ws-spot-gate-usdt",
+        "ws-spot-kraken-usd"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -15754,7 +15758,8 @@
         "ws-spot-htx-usdt",
         "ws-spot-xt-usdt",
         "ws-spot-kraken-usd",
-        "ws-spot-gate-usdt"
+        "ws-spot-gate-usdt",
+        "ws-spot-bitget-usdt"
       ],
       "priceAggregator": "primarySource",
       "primarySourceAggregatorConfig": {
@@ -19621,7 +19626,8 @@
         "ws-spot-binance-usdt",
         "ws-spot-bybit-usdt",
         "ws-spot-gate-usdt",
-        "ws-spot-htx-usdt"
+        "ws-spot-htx-usdt",
+        "ws-spot-bitget-usdt"
       ],
       "priceAggregator": "primarySource",
       "primarySourceAggregatorConfig": {
@@ -19820,7 +19826,8 @@
         "lbank_deferred-usdt",
         "ws-spot-gate-usdt",
         "ws-spot-okx-usdt",
-        "ws-spot-xt-usdt"
+        "ws-spot-xt-usdt",
+        "ws-spot-kraken-usd"
       ],
       "priceAggregator": "primarySource",
       "primarySourceAggregatorConfig": {
@@ -19896,7 +19903,8 @@
         "ws-spot-gate-usdt",
         "ws-spot-htx-usdt",
         "ws-spot-kraken-usd",
-        "ws-spot-xt-usdt"
+        "ws-spot-xt-usdt",
+        "ws-spot-kucoin-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -19913,7 +19921,8 @@
         "ws-spot-htx-usdt",
         "ws-spot-kraken-usd",
         "ws-spot-okx-usdt",
-        "ws-spot-xt-usdt"
+        "ws-spot-xt-usdt",
+        "ws-spot-kucoin-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false,
@@ -20030,7 +20039,8 @@
         "ws-spot-gate-usdt",
         "ws-spot-kraken-usd",
         "ws-spot-kucoin-usdt",
-        "ws-spot-okx-usdt"
+        "ws-spot-okx-usdt",
+        "ws-spot-bybit-usdt"
       ],
       "deviationCheck": {
         "deviationWithRecentValues": {
