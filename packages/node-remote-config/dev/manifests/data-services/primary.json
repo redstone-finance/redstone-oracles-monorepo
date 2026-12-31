@@ -1211,7 +1211,8 @@
         "curve-ethereum-crvfrax",
         "curve-ethereum-rsr",
         "curve-ethereum-usdc-2",
-        "curve-ethereum-crvusd"
+        "curve-ethereum-crvusd",
+        "aero-cl-ethereum-usdc"
       ],
       "deviationCheck": {
         "deviationWithRecentValues": {
@@ -1865,7 +1866,8 @@
         "gate-usdt",
         "kraken-usd",
         "kucoin-usdt",
-        "lbank_deferred-usdt"
+        "lbank_deferred-usdt",
+        "pancake-swap-bnb-wbnb-100"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -3653,7 +3655,8 @@
         "project-x-hyperevm-ubtc-3000",
         "project-x-hyperevm-usdt0-3000",
         "project-x-hyperevm-usdt0-500",
-        "project-x-hyperevm-whype-100"
+        "project-x-hyperevm-whype-100",
+        "uniswap-v4-elysium-hype-100"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -5128,7 +5131,8 @@
         "lbank_deferred-usdt",
         "okx-usdt",
         "kraken-usd",
-        "xt-usdt"
+        "xt-usdt",
+        "uniswap-v3-base-weth-3000"
       ],
       "denomination": "USD",
       "rateFeed": false
