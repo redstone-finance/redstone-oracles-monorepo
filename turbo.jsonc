@@ -6,6 +6,11 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/packages/typescript-config/tsconfig-build-common.json",
+        // Lambda builds run global:lambda-* scripts from the root package.json, and those copy native addons
+        // into lambda-dist. With yarn.lock present turbo ignores root package.json script changes.
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/scripts/lambda-add-secp256k1.sh",
+        "$TURBO_ROOT$/scripts/native/*.node",
         "!test*/**",
         "!scripts/**",
         "!tsconfig.json"
