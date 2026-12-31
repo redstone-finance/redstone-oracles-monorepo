@@ -296,7 +296,8 @@
         "uniswap-v3-ethereum-weth-10000",
         "uniswap-v4-ethereum-eth-800",
         "gate-usdt",
-        "mexc-usdt"
+        "mexc-usdt",
+        "bybit-eur"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -4297,7 +4298,9 @@
         "xt-usdt",
         "uniswap-v4-monad-usdc-500",
         "uniswap-v4-monad-wbtc-500",
-        "bitstamp-usd"
+        "bitstamp-usd",
+        "binance-usdt",
+        "binance-usdc"
       ],
       "denomination": "USD",
       "rateFeed": false
@@ -4833,7 +4836,8 @@
         "okx-usdc",
         "okx-usdt",
         "xt-usdt",
-        "bitstamp-usd"
+        "bitstamp-usd",
+        "bitstamp-eur"
       ],
       "rateFeed": false,
       "denomination": "USD"
@@ -5600,7 +5604,8 @@
         "uniswap-v4-ethereum-usdc-8388608",
         "uniswap-v4-ethereum-usdc-98",
         "uniswap-v4-ethereum-usdt-100",
-        "lbank_deferred-usdt"
+        "lbank_deferred-usdt",
+        "bybit-usdt"
       ],
       "denomination": "USD",
       "rateFeed": false
