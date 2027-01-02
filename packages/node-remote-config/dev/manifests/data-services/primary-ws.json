@@ -34369,10 +34369,6 @@
       "source": [],
       "denomination": "USD",
       "rateFeed": false,
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "types": [
         "rwa"
       ]
@@ -34381,10 +34377,6 @@
       "source": [],
       "denomination": "USD",
       "rateFeed": false,
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "types": [
         "rwa"
       ]
@@ -34393,10 +34385,6 @@
       "source": [],
       "denomination": "USD",
       "rateFeed": false,
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "types": [
         "rwa"
       ]
@@ -34405,10 +34393,6 @@
       "source": [],
       "denomination": "USD",
       "rateFeed": false,
-      "broadcasters": [
-        "influx",
-        "s3"
-      ],
       "types": [
         "rwa"
       ]
