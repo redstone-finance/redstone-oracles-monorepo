@@ -1,7 +1,11 @@
 import { loggerFactory } from "@redstone-finance/utils";
 import _ from "lodash";
 import { DataPackagesRequestParams } from "./request-data-packages";
-import { DataPackagesResponse, getResponseFeedIds } from "./request-data-packages-common";
+import {
+  DataPackagesResponse,
+  filterRetainingPackagesForDataFeedIds,
+  getResponseFeedIds,
+} from "./request-data-packages-common";
 
 export class DataPackagesResponseCache {
   private readonly logger = loggerFactory("data-packages-response-cache");
@@ -134,7 +138,7 @@ export class DataPackagesResponseCache {
     const isRequestConformingToTheCachedValue = isConforming(
       this.requestParams,
       requestParams,
-      getResponseFeedIds(this.response)
+      getServableIds(this.response)
     );
     if (!isRequestConformingToTheCachedValue) {
       this.logger.debug("The request params are not conforming to the cached value", {
@@ -216,6 +220,14 @@ function makeComparableRequestParams(requestParams: DataPackagesRequestParams) {
   };
 }
 
+/**
+ * Ids the cached response can serve: its own data package ids (including multi-point ones,
+ * such as `__FAST__`) and the data feed ids carried inside its packages.
+ */
+function getServableIds(response: DataPackagesResponse) {
+  return _.uniq([...Object.keys(response), ...getResponseFeedIds(response)]);
+}
+
 function filterDataPackages(
   currentResponse: DataPackagesResponse,
   dataPackageIdsToInclude: string[]
@@ -224,5 +236,16 @@ function filterDataPackages(
     return currentResponse;
   }
 
-  return _.pick(currentResponse, dataPackageIdsToInclude);
+  const packagesById = _.pick(currentResponse, dataPackageIdsToInclude);
+  const feedIdsOnlyInMultiPointPackages = dataPackageIdsToInclude.filter(
+    (id) => !(id in currentResponse)
+  );
+  if (!feedIdsOnlyInMultiPointPackages.length) {
+    return packagesById;
+  }
+
+  return {
+    ...filterRetainingPackagesForDataFeedIds(currentResponse, feedIdsOnlyInMultiPointPackages),
+    ...packagesById,
+  };
 }

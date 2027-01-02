@@ -4,7 +4,11 @@ import {
   getSignersForDataServiceId,
   isConforming,
 } from "../src";
-import { mockSignedDataPackagesResponse } from "./mocks/mock-packages";
+import {
+  MOCK_FAST_PACKAGE_ID,
+  mockFastMediumPackages,
+  mockSignedDataPackagesResponse,
+} from "./mocks/mock-packages";
 
 describe("DataPackagesResponseCache tests", () => {
   let sut: DataPackagesResponseCache;
@@ -212,6 +216,54 @@ describe("DataPackagesResponseCache tests", () => {
     });
 
     expect(result).toEqual(mockSignedDataPackagesResponse);
+  });
+
+  describe("with multi-point packages", () => {
+    const fastResponse = {
+      ...mockSignedDataPackagesResponse,
+      [MOCK_FAST_PACKAGE_ID]: mockFastMediumPackages,
+    };
+    const fastRequestParams = {
+      ...mockRequestParams,
+      dataPackagesIds: [MOCK_FAST_PACKAGE_ID, "ETH", "BTC"],
+    };
+
+    it("should serve the same request it was filled with", () => {
+      sut.update(fastResponse, fastRequestParams);
+
+      expect(sut.get(fastRequestParams)).toEqual(fastResponse);
+    });
+
+    it("should serve a batch that keeps the multi-point package id", () => {
+      sut.update(fastResponse, fastRequestParams);
+
+      const result = sut.get({
+        ...mockRequestParams,
+        dataPackagesIds: [MOCK_FAST_PACKAGE_ID, "ETH"],
+      });
+
+      expect(result).toEqual({
+        [MOCK_FAST_PACKAGE_ID]: mockFastMediumPackages,
+        ETH: mockSignedDataPackagesResponse["ETH"],
+      });
+    });
+
+    it("should serve a feed only carried by a multi-point package with that package", () => {
+      sut.update(
+        { [MOCK_FAST_PACKAGE_ID]: mockFastMediumPackages },
+        { ...mockRequestParams, dataPackagesIds: [MOCK_FAST_PACKAGE_ID] }
+      );
+
+      const result = sut.get({ ...mockRequestParams, dataPackagesIds: ["ETH"] });
+
+      expect(result).toEqual({ [MOCK_FAST_PACKAGE_ID]: mockFastMediumPackages });
+    });
+
+    it("should not serve a feed carried by no cached package", () => {
+      sut.update(fastResponse, fastRequestParams);
+
+      expect(sut.get({ ...mockRequestParams, dataPackagesIds: ["LINK"] })).toBeUndefined();
+    });
   });
 });
 

@@ -223,6 +223,25 @@ describe("ContractParamsProvider tests", () => {
     expect(requestDataPackages).not.toHaveBeenCalled();
   });
 
+  it("should serve batches requesting multi-point packages from the cache", async () => {
+    const fastResponse = {
+      ...mockSignedDataPackagesResponse,
+      [MOCK_FAST_PACKAGE_ID]: mockFastMediumPackages,
+    };
+    (requestDataPackages as jest.Mock).mockResolvedValueOnce(fastResponse);
+    const cache = new DataPackagesResponseCache();
+    sut = new ContractParamsProvider(fastRequestParams, cache, RESPONSE_FEED_IDS);
+    await sut.requestDataPackages(true);
+
+    const batches = sut.splitIntoFeedBatches(1, true);
+    const results = await Promise.all(batches.map((batch) => batch.requestDataPackages()));
+
+    expect(requestDataPackages).toHaveBeenCalledTimes(1);
+    expect(results).toEqual(
+      RESPONSE_FEED_IDS.map(() => ({ [MOCK_FAST_PACKAGE_ID]: mockFastMediumPackages }))
+    );
+  });
+
   it("should request data packages if not cached", async () => {
     const result = await sut.requestDataPackages();
     expect(requestDataPackages).toHaveBeenCalledWith(mockRequestParams);
